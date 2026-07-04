@@ -206,23 +206,23 @@
                         </div>
                     </div>
                 </div>
-                <form class="space-y-4" onsubmit="event.preventDefault(); alert('Message envoyé avec succès !');">
-                    <div>
-                        <label class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Nom Complet</label>
-                        <input class="w-full px-4 py-3 rounded-lg bg-white border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all outline-none" placeholder="Votre nom" type="text">
-                    </div>
-                    <div>
-                        <label class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Email Professionnel</label>
-                        <input class="w-full px-4 py-3 rounded-lg bg-white border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all outline-none" placeholder="nom@entreprise.fr" type="email">
-                    </div>
-                    <div>
-                        <label class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Message</label>
-                        <textarea class="w-full px-4 py-3 rounded-lg bg-white border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all outline-none resize-none" placeholder="Décrivez votre projet..." rows="4"></textarea>
-                    </div>
-                    <button class="w-full electric-gradient text-on-primary py-4 rounded-lg font-bold text-label-md ambient-shadow hover:opacity-90 active:scale-95 transition-all" type="submit">
-                        Envoyer ma demande
-                    </button>
-                </form>
+                <form id="contactForm" class="space-y-4">
+    <div>
+        <label for="nom" class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Nom Complet</label>
+        <input id="nom" class="w-full px-4 py-3 rounded-lg bg-white border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all outline-none" placeholder="Votre nom" type="text" required>
+    </div>
+    <div>
+        <label for="email" class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Email Professionnel</label>
+        <input id="email" class="w-full px-4 py-3 rounded-lg bg-white border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all outline-none" placeholder="nom@entreprise.fr" type="email" required>
+    </div>
+    <div>
+        <label for="message" class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Message</label>
+        <textarea id="message" class="w-full px-4 py-3 rounded-lg bg-white border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all outline-none resize-none" placeholder="Décrivez votre projet..." rows="4" required></textarea>
+    </div>
+    <button class="w-full bg-primary text-on-primary py-4 rounded-lg font-bold text-label-md shadow-md hover:opacity-90 active:scale-95 transition-all" type="submit">
+        Envoyer ma demande
+    </button>
+</form>
             </div>
         </section>
     </main>
@@ -232,7 +232,7 @@
         <div class="flex flex-col md:flex-row justify-between items-center px-margin-mobile py-stack-lg gap-stack-md max-w-container-max mx-auto md:px-margin-desktop">
             <div class="flex flex-col items-center md:items-start gap-stack-sm">
                 <div class="flex items-center gap-2">
-                    <img alt="Logo Loouis" class="h-6 w-6" src="https://lh3.googleusercontent.com/aida/AP1WRLu0XaC8Zmg7s8HOlDDnCxhh_81DZkvKYlvayaHLT_qAyC8wV-4JKhRIs1qzdOl1_rZkPSJBhBWNPlEC4NdOufGMbr2P0x8QzdmBXL22cI5F9tj9pZWI0UwqNYDp-GACLyi19gIpQAszWOvVRhvgx8TfkOQMPihfnHjfHvSyj8QHGnsQChSliSOIWuPXYnQREXLU4hUxixjRErbrgCYuZ603uRgTgw2NfenaAtugDzaL8wy-D7NVEYJxUHXA">
+                    <img alt="Logo Loouis" class="h-6 w-6" src="logo.svg">
                     <span class="font-headline-md text-headline-md font-bold text-on-surface">Loouis</span>
                 </div>
                 <p class="font-body-sm text-body-sm text-on-secondary-fixed-variant">© 2026 Loouis</p>
@@ -252,6 +252,32 @@
     </footer>
 
     <script>
+        // Gestion de l'envoi du formulaire via mailto
+document.getElementById('contactForm').addEventListener('submit', function(event) {
+    // Empêche le rechargement de la page qui annulerait l'action
+    event.preventDefault(); 
+
+    // Récupération des valeurs entrées par l'utilisateur
+    const nom = document.getElementById('nom').value;
+    const email = document.getElementById('email').value;
+    const message = document.getElementById('message').value;
+
+    // Configuration de l'email de destination
+    const emailDestinataire = 'loouisdev@proton.me';
+    
+    // Encodage du sujet pour éviter les bugs avec les espaces et caractères spéciaux
+    const sujet = encodeURIComponent('Nouvelle demande de projet - ' + nom);
+    
+    // Construction du corps de l'email avec des sauts de ligne
+    const corpsMessage = encodeURIComponent(
+        "Nom : " + nom + "\n" +
+        "Email : " + email + "\n\n" +
+        "Message :\n" + message
+    );
+
+    // Déclenchement de l'ouverture de l'application de messagerie par défaut
+    window.location.href = `mailto:${emailDestinataire}?subject=${sujet}&body=${corpsMessage}`;
+});
         // Form micro-interactions
         document.querySelectorAll('input, textarea').forEach(el => {
             el.addEventListener('focus', () => {
