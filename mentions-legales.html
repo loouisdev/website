@@ -1,45 +1,92 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html class="light" lang="fr">
 <head>
-<meta charset="utf-8">
-<title>Mentions légales - Loouis</title>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Mentions Légales - Loouis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="/logo.svg">
 </head>
-<body style="font-family: sans-serif; max-width: 700px; margin: 40px auto; padding: 0 20px; line-height: 1.6;">
+<body class="antialiased bg-background text-on-surface">
+    <header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md shadow-sm">
+        <nav class="flex items-center justify-between px-margin-mobile py-stack-md max-w-container-max mx-auto md:px-margin-desktop">
+            <a href="index.html" class="flex items-center gap-2 cursor-pointer active:scale-95 transition-transform">
+                <span class="font-headline-md text-headline-md font-bold tracking-tight text-primary">Loouis</span>
+            </a>
+        </nav>
+    </header>
 
-<h1>Mentions légales</h1>
+    <main class="pt-32 pb-20 px-margin-mobile md:px-margin-desktop max-w-4xl mx-auto">
+        <h1 class="font-headline-xl text-headline-lg-mobile md:text-headline-xl text-on-surface mb-stack-lg">Mentions légales</h1>
 
-<h2>Éditeur du site</h2>
-<p>
-Ce site est édité à titre bénévole par loouis.<br>
-Contact : loouisdev@proton.me
-</p>
+        <div class="space-y-stack-lg">
+            <section>
+                <h2 class="font-headline-md text-headline-md text-primary mb-stack-sm">Éditeur du site</h2>
+                <p class="font-body-md text-body-md text-on-surface-variant">
+                    Ce site est édité à titre bénévole par loouis.<br>
+                    Contact : <a href="mailto:loouisdev@proton.me" class="text-primary hover:underline">loouisdev@proton.me</a>
+                </p>
+            </section>
 
-<h2>Nature de l'activité</h2>
-<p>
-Loouis est un projet bénévole de création de sites web. Les sites sont réalisés sans obligation de contrepartie financière ; les personnes qui le souhaitent peuvent proposer un don libre (argent, service, ou autre) en remerciement, sans prix imposé ni facturation.
-</p>
+            <section>
+                <h2 class="font-headline-md text-headline-md text-primary mb-stack-sm">Nature de l'activité</h2>
+                <p class="font-body-md text-body-md text-on-surface-variant">
+                    Loouis est un projet bénévole de création de sites web. Les sites sont réalisés sans obligation de contrepartie financière ; les personnes qui le souhaitent peuvent proposer un don libre (argent, service, ou autre) en remerciement, sans prix imposé ni facturation.
+                </p>
+            </section>
 
-<h2>Hébergement</h2>
-<p>
-Ce site est hébergé par Vercel.
-</p>
+            <section>
+                <h2 class="font-headline-md text-headline-md text-primary mb-stack-sm">Hébergement</h2>
+                <p class="font-body-md text-body-md text-on-surface-variant">
+                    Ce site est hébergé par Vercel Inc., situé au 340 S Lemon Ave #4133, Walnut, CA 91789, USA.
+                </p>
+            </section>
 
-<h2>Propriété intellectuelle</h2>
-<p>
-L'ensemble des contenus de ce site (textes, visuels, code) est la propriété de son éditeur, sauf mention contraire. Toute reproduction sans autorisation est interdite.
-</p>
+            <section>
+                <h2 class="font-headline-md text-headline-md text-primary mb-stack-sm">Propriété intellectuelle</h2>
+                <p class="font-body-md text-body-md text-on-surface-variant">
+                    L'ensemble des contenus de ce site (textes, visuels, code) est la propriété de son éditeur, sauf mention contraire. Toute reproduction sans autorisation est interdite.
+                </p>
+            </section>
 
-<h2>Protection des données</h2>
-<p>
-Les informations transmises via le formulaire de contact (nom, email, message) sont envoyées directement par email à loouisdev@proton.me via l'application email de votre appareil. Elles ne sont ni stockées, ni partagées avec un tiers, et sont utilisées uniquement pour répondre à votre demande. Vous pouvez à tout moment demander la suppression d'un email envoyé en nous contactant à la même adresse.
-</p>
+            <section>
+                <h2 class="font-headline-md text-headline-md text-primary mb-stack-sm">Protection des données (RGPD)</h2>
+                <p class="font-body-md text-body-md text-on-surface-variant">
+                    Les informations transmises via le formulaire de contact (nom, email, message) sont envoyées directement par email à loouisdev@proton.me via l'application email de votre appareil. Elles ne sont ni stockées en base de données, ni partagées avec un tiers, et sont utilisées uniquement pour répondre à votre demande.
+                </p>
+                <p class="font-body-md text-body-md text-on-surface-variant mt-2">
+                    Conformément au RGPD, vous disposez d'un droit d'accès, de rectification et de suppression de vos données. Vous pouvez exercer ce droit en nous contactant à l'adresse mentionnée ci-dessus.
+                </p>
+            </section>
 
-<h2>Autorité de contrôle</h2>
-<p>
-En cas de question relative à vos données personnelles, vous pouvez contacter l'Autorité de protection des données belge : <a href="https://www.autoriteprotectiondonnees.be">www.autoriteprotectiondonnees.be</a>.
-</p>
+            <section>
+                <h2 class="font-headline-md text-headline-md text-primary mb-stack-sm">Politique de Sécurité</h2>
+                <p class="font-body-md text-body-md text-on-surface-variant">
+                    La sécurité de nos utilisateurs est une priorité. Nous avons mis en place des en-têtes de sécurité stricts (CSP, HSTS, etc.) et des mécanismes de protection contre le spam. Si vous découvrez une vulnérabilité, nous vous invitons à consulter notre fichier <a href="/.well-known/security.txt" class="text-primary hover:underline">security.txt</a> pour nous la signaler de manière sécurisée.
+                </p>
+            </section>
 
-<p><a href="index.html">← Retour à l'accueil</a></p>
+            <section>
+                <h2 class="font-headline-md text-headline-md text-primary mb-stack-sm">Autorité de contrôle</h2>
+                <p class="font-body-md text-body-md text-on-surface-variant">
+                    En cas de question relative à vos données personnelles, vous pouvez contacter l'Autorité de protection des données belge : <a href="https://www.autoriteprotectiondonnees.be" class="text-primary hover:underline" target="_blank" rel="noopener noreferrer">www.autoriteprotectiondonnees.be</a>.
+                </p>
+            </section>
+        </div>
 
+        <div class="mt-stack-lg pt-stack-md border-t border-outline-variant">
+            <a href="index.html" class="inline-flex items-center gap-2 text-primary hover:underline font-label-md">
+                <span class="material-symbols-outlined text-sm">arrow_back</span>
+                Retour à l'accueil
+            </a>
+        </div>
+    </main>
+
+    <footer class="w-full bg-surface-container-lowest border-t border-outline-variant py-stack-lg">
+        <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop text-center">
+            <p class="font-body-sm text-body-sm text-on-secondary-fixed-variant">© 2026 Loouis</p>
+        </div>
+    </footer>
 </body>
 </html>

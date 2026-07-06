@@ -3,107 +3,31 @@
     <head>
         <meta charset="utf-8">
         <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+        <!-- SEO -->
+        <title>Loouis | Agence Web Creative - Sites Web & Design Digital</title>
+        <meta name="description" content="Loouis est une agence web créative spécialisée dans la conception de sites web modernes et performants. Donnez vie à vos projets digitaux.">
+        <meta name="keywords" content="agence web, design digital, portfolio, création de site web, Loouis, développement web">
+
+        <!-- Open Graph / Facebook -->
+        <meta property="og:type" content="website">
+        <meta property="og:url" content="https://loouis.vercel.app/">
+        <meta property="og:title" content="Loouis | Agence Web Creative">
+        <meta property="og:description" content="Concevons votre prochain chef-d'œuvre digital. Sites web modernes et performants.">
+        <meta property="og:image" content="https://loouis.vercel.app/screen/multilink.png">
+
+        <!-- Twitter -->
+        <meta property="twitter:card" content="summary_large_image">
+        <meta property="twitter:url" content="https://loouis.vercel.app/">
+        <meta property="twitter:title" content="Loouis | Agence Web Creative">
+        <meta property="twitter:description" content="Concevons votre prochain chef-d'œuvre digital. Sites web modernes et performants.">
+        <meta property="twitter:image" content="https://loouis.vercel.app/screen/multilink.png">
+
         <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
         <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-        <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+        <link rel="stylesheet" href="style.css">
         <link rel="icon" type="image/svg+xml" href="/logo.svg">
-        <title>LOOUIS</title>
-        <script id="tailwind-config">try{
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    "colors": {
-                        "primary-container": "#0052ff",
-                        "secondary-fixed-dim": "#b7c8e1",
-                        "secondary": "#505f76",
-                        "on-secondary-fixed": "#0b1c30",
-                        "tertiary-container": "#006d9c",
-                        "tertiary-fixed": "#c9e6ff",
-                        "on-tertiary-container": "#cee9ff",
-                        "surface-bright": "#f7f9fb",
-                        "surface-variant": "#e0e3e5",
-                        "on-tertiary-fixed-variant": "#004c6e",
-                        "error-container": "#ffdad6",
-                        "surface-container": "#eceef0",
-                        "on-secondary-fixed-variant": "#38485d",
-                        "secondary-container": "#d0e1fb",
-                        "on-error": "#ffffff",
-                        "tertiary": "#005479",
-                        "inverse-primary": "#b7c4ff",
-                        "outline": "#737688",
-                        "on-tertiary-fixed": "#001e2f",
-                        "surface-container-lowest": "#ffffff",
-                        "on-primary-fixed-variant": "#0038b6",
-                        "on-primary-fixed": "#001452",
-                        "surface-tint": "#004ced",
-                        "primary-fixed": "#dde1ff",
-                        "error": "#ba1a1a",
-                        "background": "#f7f9fb",
-                        "inverse-surface": "#2d3133",
-                        "surface-container-highest": "#e0e3e5",
-                        "on-primary": "#ffffff",
-                        "surface": "#f7f9fb",
-                        "inverse-on-surface": "#eff1f3",
-                        "on-surface": "#191c1e",
-                        "surface-container-low": "#f2f4f6",
-                        "on-secondary-container": "#54647a",
-                        "surface-dim": "#d8dadc",
-                        "tertiary-fixed-dim": "#89ceff",
-                        "on-primary-container": "#dfe3ff",
-                        "secondary-fixed": "#d3e4fe",
-                        "primary": "#003ec7",
-                        "surface-container-high": "#e6e8ea",
-                        "on-secondary": "#ffffff",
-                        "on-error-container": "#93000a",
-                        "on-background": "#191c1e",
-                        "on-tertiary": "#ffffff",
-                        "primary-fixed-dim": "#b7c4ff",
-                        "on-surface-variant": "#434656",
-                        "outline-variant": "#c3c5d9"
-                    },
-                    "borderRadius": {
-                        "DEFAULT": "0.25rem",
-                        "lg": "0.5rem",
-                        "xl": "0.75rem",
-                        "full": "9999px"
-                    },
-                    "spacing": {
-                        "stack-lg": "32px",
-                        "unit": "8px",
-                        "stack-md": "16px",
-                        "container-max": "1280px",
-                        "margin-mobile": "20px",
-                        "margin-desktop": "48px",
-                        "stack-sm": "8px",
-                        "gutter": "24px"
-                    },
-                    "fontFamily": {
-                        "headline-xl": ["Manrope"],
-                        "headline-md": ["Manrope"],
-                        "body-lg": ["Manrope"],
-                        "label-md": ["Manrope"],
-                        "body-md": ["Manrope"],
-                        "label-sm": ["Manrope"],
-                        "headline-lg-mobile": ["Manrope"],
-                        "headline-lg": ["Manrope"],
-                        "body-sm": ["Manrope"]
-                    },
-                    "fontSize": {
-                        "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
-                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
-                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
-                        "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
-                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
-                        "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "600"}],
-                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
-                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
-                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
-                    }
-                },
-            },
-        }
-    }catch(_e){}</script></head><body class="antialiased overflow-x-hidden">
+    </head><body class="antialiased overflow-x-hidden">
     <!-- TopAppBar -->
     <header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md shadow-sm">
         <nav class="flex items-center justify-between px-margin-mobile py-stack-md max-w-container-max mx-auto md:px-margin-desktop">
@@ -195,6 +119,10 @@
         <label for="email" class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Email Professionnel</label>
         <input id="email" class="w-full px-4 py-3 rounded-lg bg-white border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all outline-none" placeholder="nom@entreprise.fr" type="email" required>
     </div>
+    <div class="hidden">
+        <label for="honeypot">Ne pas remplir ce champ</label>
+        <input type="text" id="honeypot" name="honeypot">
+    </div>
     <div>
         <label for="message" class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Message</label>
         <textarea id="message" class="w-full px-4 py-3 rounded-lg bg-white border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all outline-none resize-none" placeholder="Décrivez votre projet..." rows="4" required></textarea>
@@ -240,9 +168,16 @@ document.getElementById('contactForm').addEventListener('submit', function(event
     // Empêche le rechargement de la page qui annulerait l'action
     event.preventDefault(); 
 
-    // Récupération des valeurs entrées par l'utilisateur
-    const nom = document.getElementById('nom').value;
-    const email = document.getElementById('email').value;
+    // Anti-spam honeypot
+    const honeypot = document.getElementById('honeypot').value;
+    if (honeypot) {
+        console.log('Spam détecté');
+        return;
+    }
+
+    // Récupération et assainissement des valeurs (protection CRLF)
+    const nom = document.getElementById('nom').value.replace(/[\r\n]/g, ' ');
+    const email = document.getElementById('email').value.replace(/[\r\n]/g, ' ');
     const message = document.getElementById('message').value;
 
     // Configuration de l'email de destination
@@ -294,4 +229,10 @@ document.getElementById('contactForm').addEventListener('submit', function(event
             });
         }, observerOptions);
 
-        document.querySelectorAll</script></body></html>
+        document.querySelectorAll('.md\\:col-span-4').forEach(card => {
+            card.classList.add('opacity-0', 'translate-y-8', 'transition-all', 'duration-700');
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
