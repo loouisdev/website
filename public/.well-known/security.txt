@@ -1,0 +1,3 @@
+Contact: mailto:loouisdev@proton.me
+Expires: 2027-07-06T00:00:00.000Z
+Preferred-Languages: fr, en
