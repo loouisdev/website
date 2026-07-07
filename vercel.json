@@ -44,6 +44,10 @@
           "value": "same-origin"
         },
         {
+          "key": "Access-Control-Allow-Origin",
+          "value": "https://loouis.vercel.app"
+        },
+        {
           "key": "Content-Security-Policy",
           "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none';"
         }
