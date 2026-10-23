@@ -1,4 +1,4 @@
-const CACHE = 'mes-apps-v5';
+const CACHE = 'mes-apps-v6';
 const CORE = ['/', '/index.html', '/styles.css', '/app.js', '/manifest.webmanifest', '/icon.svg', '/icon-192.png', '/icon-512.png'];
 
 self.addEventListener('install', (event) => {
