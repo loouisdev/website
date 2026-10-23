@@ -152,7 +152,7 @@
   const isAndroid = /Android/i.test(ua);
   const platformMessage = document.getElementById("platformMessage");
   if (isIOS) {
-    platformMessage.textContent = "Sur iPhone ou iPad : ouvre une app dans Safari, touche Partager, puis « Sur l’écran d’accueil ».";
+    platformMessage.textContent = "Sur iPhone ou iPad : ouvre une app dans Safari, touche Partager, puis « Sur l’écran d’accueil »."; 
   } else if (isAndroid) {
     platformMessage.textContent = "Sur Android : ouvre une app dans Chrome, touche ⋮, puis « Installer l’application » ou « Ajouter à l’écran d’accueil ».";
   } else {
@@ -177,7 +177,12 @@
   window.addEventListener("appinstalled", () => showToast("Loouis Apps est installé."));
 
   if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => navigator.serviceWorker.register("/launcher-sw.js").catch(() => {}));
+    navigator.serviceWorker.getRegistrations().then(registrations => {
+      const launcherWorkerUrl = new URL("/launcher-sw.js", location.href).href;
+      registrations
+        .filter(registration => registration.active && registration.active.scriptURL === launcherWorkerUrl)
+        .forEach(registration => registration.unregister());
+    }).catch(() => {});
   }
   render();
 })();
