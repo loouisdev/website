@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "rm -rf public && mkdir -p public && cp index.html 404.html mentions-legales.html site.css site.js robots.txt sitemap.xml launcher.html launcher.webmanifest launcher-icon.svg public/ && cp -r .well-known screen public/"
+    "build": "rm -rf public && mkdir -p public && cp index.html 404.html mentions-legales.html site.css site.js robots.txt sitemap.xml launcher.html launcher.webmanifest launcher-icon.svg launcher-icon-192.png launcher-icon-512.png public/ && cp -r .well-known screen public/"
   },
   "type": "commonjs",
   "devDependencies": {
