@@ -2,7 +2,16 @@
   'use strict';
 
   // Les applications affichées dans le catalogue.
-  const apps = [];
+  const apps = [
+    {
+      name: 'Raclo',
+      category: 'Sport',
+      description: 'Application mobile Raclo pour Android.',
+      icon: 'raclo',
+      href: 'https://expo.dev/accounts/loouisdev/projects/aclo/builds/ac6fe530-7e7c-46db-95e0-4b00cf7ff37d',
+      action: 'Installer'
+    }
+  ];
 
   const grid = document.querySelector('#appGrid');
   const search = document.querySelector('#searchInput');
@@ -15,8 +24,8 @@
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   })[char]);
 
-  const iconMarkup = (app) => app.icon === 'bwp'
-    ? '<span class="tile-icon tile-bwp" aria-hidden="true"><span>B</span><i></i><i></i><i></i></span>'
+  const iconMarkup = (app) => app.icon === 'raclo'
+    ? '<span class="tile-icon tile-raclo" aria-hidden="true">R</span>'
     : '<span class="tile-icon" aria-hidden="true">✦</span>';
 
   const categoryList = ['Tout', ...new Set(apps.map((app) => app.category))];
@@ -44,7 +53,7 @@
             <h2>${escapeHtml(app.name)}</h2>
             <p class="app-category">${escapeHtml(app.category)}</p>
           </div>
-          <a class="open-app" href="${escapeHtml(app.href)}" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir ${escapeHtml(app.name)}">Ouvrir</a>
+          <a class="open-app" href="${escapeHtml(app.href)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(app.action || 'Ouvrir')} ${escapeHtml(app.name)}">${escapeHtml(app.action || 'Ouvrir')}</a>
         </div>
         <p class="app-description">${escapeHtml(app.description)}</p>
       </article>`).join('');
