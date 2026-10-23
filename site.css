@@ -88,7 +88,7 @@ h1 span{color:var(--blue-600)}
 @media(max-width:420px){.topbar-inner{padding:0 15px}.private-label{display:none}main{padding:0 16px}h1{font-size:38px;letter-spacing:-1.9px}.hero{padding-top:45px}.hero-art{height:220px}.chip-apps{right:1%}.chip-safe{left:1%}.section-heading{align-items:flex-start;gap:12px}.count-pill{font-size:10px;padding:8px}.footer{padding-left:16px;padding-right:16px}.footer>a:last-child{font-size:9px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
-.app-grid{grid-template-columns:minmax(0,560px)}
+.app-grid{grid-template-columns:minmax(0,680px);justify-content:center}
 .home-page{background:radial-gradient(ellipse at 80% 35%,#e5efff 0,#f4f8ff 42%,#f4f8ff 75%)}
 .home-main{max-width:1120px;margin:0 auto;padding:64px 30px 46px}
 .welcome-card{position:relative;overflow:hidden;min-height:430px;border-radius:30px;background:linear-gradient(115deg,#fff 0%,#fff 47%,#eff5ff 100%);border:1px solid #e0eafb;box-shadow:0 25px 75px rgba(34,77,145,.1);display:grid;grid-template-columns:1.04fr .96fr;align-items:center;padding:58px 65px}
