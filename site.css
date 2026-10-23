@@ -402,7 +402,7 @@ h1 span{color:var(--blue-600)}
   color:#294e83;box-shadow:0 16px 38px rgba(31,67,121,.13);
 }
 .home-page .welcome-visual::before{
-  content:"L   App web\\A     Disponible dans le launcher";
+  content:none;
   white-space:pre;right:-2%;top:73px;width:224px;height:72px;
   padding-left:17px;border-radius:17px;font-size:11px;line-height:1.65;
   font-weight:800;background:
@@ -410,7 +410,7 @@ h1 span{color:var(--blue-600)}
     rgba(255,255,255,.97);
 }
 .home-page .welcome-visual::after{
-  content:"✦  Installer en un geste";
+  content:none;
   right:1%;bottom:71px;min-height:47px;padding:0 16px;
   border-radius:14px;font-size:10px;font-weight:750;color:#315f9d;
 }
@@ -469,18 +469,18 @@ h1 span{color:var(--blue-600)}
 }
 
 .home-page .welcome-visual::before{
-  content:"L   App web\\A Disponible dans le launcher";
+  content:none;
   width:216px;height:76px;white-space:pre;line-height:1.75;
 }
 @media(max-width:520px){
   .home-page .welcome-visual::before{
-    content:"L   App web\\A Disponible dans le launcher";
+    content:none;
     width:174px;height:64px;
   }
 }
 
 .home-page .welcome-visual::before{
-  content:"App web";
+  content:none;
   width:196px;height:64px;padding:0 12px 0 61px;
   white-space:normal;line-height:1.4;font-size:11px;
   background:
@@ -489,9 +489,13 @@ h1 span{color:var(--blue-600)}
 }
 @media(max-width:520px){
   .home-page .welcome-visual::before{
-    content:"App web";width:158px;height:56px;padding-left:52px;
+    content:none;width:158px;height:56px;padding-left:52px;
     background:
       linear-gradient(#eaf2ff,#eaf2ff) 10px 12px/31px 31px no-repeat,
       rgba(255,255,255,.97);
   }
 }
+
+.home-page .welcome-visual::before,
+.home-page .welcome-visual::after,
+.home-page .welcome-float{display:none!important;content:none!important}
