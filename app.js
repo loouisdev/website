@@ -8,7 +8,7 @@
       category: 'Sport',
       description: 'Ouvre le site de Raclo.',
       icon: 'raclo',
-      href: '/raclo/',
+      href: 'https://racloapp.netlify.app',
       action: 'Ouvrir'
     }
   ];
