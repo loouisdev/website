@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f4f8ff">
-  <meta name="description" content="Accède aux applications Loouis et ajoute le launcher à l’écran d’accueil.">
+  <meta name="description" content="Parcours les applications Loouis et ouvre-les depuis une seule page.">
   <meta name="color-scheme" content="light">
-  <title>Loouis Apps — Launcher</title>
+  <title>Loouis Apps — Applications</title>
   <link rel="canonical" href="https://loouis.vercel.app/launcher">
   <link rel="manifest" href="/launcher.webmanifest">
   <link rel="icon" href="/launcher-icon.svg" type="image/svg+xml">
@@ -14,106 +14,102 @@
   <link rel="stylesheet" href="/site.css">
   <script src="/site.js" defer></script>
 </head>
-<body>
-  <a class="skip-link" href="#applications">Aller aux applications</a>
+<body class="store-page">
+  <a class="skip-link" href="#catalogue">Aller aux applications</a>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="/" aria-label="Loouis, accueil">
+      <a class="brand" href="/" aria-label="Accueil Loouis">
         <span class="brand-mark" aria-hidden="true">L</span>
         <span>loouis<span class="brand-dot">.</span></span>
       </a>
       <div class="topbar-actions">
-        <a class="button button-small" href="/">Accueil</a>
+        <a class="button button-small store-home" href="/">Accueil</a>
         <button class="button button-small install-button" id="installButton" type="button" hidden>Installer le launcher</button>
       </div>
     </div>
   </header>
 
-  <main>
-    <section class="hero" aria-labelledby="page-title">
-      <div class="hero-copy">
-        <p class="eyebrow">TON ESPACE D’APPS</p>
-        <h1 id="page-title">Tes applications,<br><span>au même endroit.</span></h1>
-        <p class="hero-text">Ouvre tes applications web depuis une seule page, puis ajoute-les à l’écran d’accueil de ton téléphone.</p>
-        <a class="text-link" href="#installer">Ajouter le launcher à l’écran d’accueil <span aria-hidden="true">↓</span></a>
+  <main class="store-main" id="catalogue">
+    <section class="store-intro" aria-labelledby="store-title">
+      <div>
+        <p class="eyebrow">LOOUIS APPS</p>
+        <h1 id="store-title">Tes applications</h1>
+        <p class="store-subtitle">Parcours les apps et ouvre celles que tu veux utiliser.</p>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="orbit orbit-one"></div>
-        <div class="orbit orbit-two"></div>
-        <div class="device">
-          <div class="device-top"><span></span><span></span><span></span></div>
-          <div class="device-screen">
-            <div class="screen-icon">L</div>
-            <div class="screen-line"></div>
-            <div class="screen-line short"></div>
-            <div class="screen-tile"><span class="tile-symbol">A</span><i></i><i></i></div>
-          </div>
-        </div>
-        <div class="float-chip chip-apps"><span class="chip-dot"></span> tes apps</div>
-        <div class="float-chip chip-safe"><span aria-hidden="true">✓</span> simple &amp; privé</div>
-      </div>
+      <span class="store-count"><span class="status-dot" aria-hidden="true"></span><span id="appCount">1 app</span></span>
     </section>
 
-    <section class="apps-section" id="applications" aria-labelledby="apps-title">
-      <div class="section-heading">
+    <div class="store-search-row">
+      <label class="search-box" for="appSearch">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.3 4.3"/></svg>
+        <input id="appSearch" type="search" autocomplete="off" placeholder="Rechercher une application" aria-label="Rechercher une application">
+        <kbd>/</kbd>
+      </label>
+    </div>
+
+    <nav class="store-categories" aria-label="Catégories" role="tablist">
+      <button class="category-chip selected" type="button" role="tab" aria-selected="true" data-filter="all">Toutes</button>
+      <button class="category-chip" type="button" role="tab" aria-selected="false" data-filter="web">Apps web</button>
+    </nav>
+
+    <section class="store-list" aria-labelledby="list-title">
+      <div class="store-list-heading">
         <div>
-          <p class="eyebrow">COLLECTION</p>
-          <h2 id="apps-title">Applications</h2>
-          <p class="section-copy">Des outils créés ou gérés en interne.</p>
+          <p class="eyebrow">CATALOGUE</p>
+          <h2 id="list-title">Toutes les apps</h2>
         </div>
-        <span class="count-pill"><span class="status-dot" aria-hidden="true"></span> 1 application</span>
+        <span class="list-sort">1 application</span>
       </div>
 
-      <div class="app-grid">
-        <article class="app-card">
-          <div class="app-card-top">
-            <div class="app-icon" aria-hidden="true">
-              <svg viewBox="0 0 48 48" focusable="false"><rect width="48" height="48" rx="15" fill="currentColor"/><path d="M17 12h6v21h13v5H17z" fill="white"/><circle cx="34" cy="15" r="3" fill="#b9d4ff"/></svg>
-            </div>
-            <span class="app-type">Application web</span>
+      <article class="store-app" data-app-card data-category="web" data-search="aclo application web">
+        <div class="store-app-icon" aria-label="Icône ACLO" role="img">
+          <span>A</span>
+          <i aria-hidden="true"></i>
+        </div>
+        <div class="store-app-info">
+          <div class="store-app-title-row">
+            <h3>ACLO</h3>
+            <span class="app-kind">APP WEB</span>
           </div>
-          <h3>ACLO</h3>
-          <p class="app-description">Ouvre l’application ACLO dans ton navigateur.</p>
-          <div class="app-card-bottom">
-            <span class="app-domain">aclo.dev</span>
-            <a class="button app-open" href="https://aclo.dev/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
-              Ouvrir l’app <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </article>
-
-      </div>
-      <p class="external-note">Chaque application peut avoir ses propres règles de confidentialité et d’installation.</p>
+          <p class="store-app-description">Ouvre l’application ACLO dans ton navigateur.</p>
+          <p class="store-app-meta">aclo.dev <span aria-hidden="true">·</span> Application web</p>
+        </div>
+        <div class="store-app-actions">
+          <a class="button store-open" href="https://aclo.dev/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Ouvrir <span aria-hidden="true">↗</span></a>
+          <a class="store-install-help" href="#install-guide">Comment installer</a>
+        </div>
+      </article>
+      <p class="no-results" id="noResults" hidden>Aucune application ne correspond à ta recherche.</p>
     </section>
 
-    <section class="install-section" id="installer" aria-labelledby="install-title">
-      <div class="install-heading">
-        <div class="install-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" focusable="false"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 16v4h14v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <section class="install-guide" id="install-guide" aria-labelledby="install-title">
+      <div class="install-guide-heading">
+        <div class="install-guide-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 16v4h14v-4"/></svg>
         </div>
         <div>
-          <p class="eyebrow">ACCÈS RAPIDE</p>
-          <h2 id="install-title">Installe le launcher</h2>
-          <p class="section-copy">Ajoute cette page à ton écran d’accueil. Pour installer une app du catalogue, ouvre d’abord son site et suis les mêmes étapes depuis cette page.</p>
+          <p class="eyebrow">SUR TON TÉLÉPHONE</p>
+          <h2 id="install-title">Ajouter une app à l’écran d’accueil</h2>
+          <p>Ouvre d’abord l’application depuis sa fiche, puis suis les étapes de ton appareil.</p>
         </div>
       </div>
-      <div class="install-steps">
-        <article class="install-step">
-          <span class="step-number">01</span>
-          <div><h3>Android</h3><p>Dans Chrome, ouvre le menu <strong>⋮</strong>, puis choisis <strong>Installer l’application</strong> ou <strong>Ajouter à l’écran d’accueil</strong>.</p></div>
+      <div class="install-guide-steps">
+        <article class="install-guide-step">
+          <span class="step-number">ANDROID</span>
+          <p>Dans Chrome, ouvre le menu <strong>⋮</strong> puis choisis <strong>Installer l’application</strong> ou <strong>Ajouter à l’écran d’accueil</strong>.</p>
         </article>
-        <article class="install-step">
-          <span class="step-number">02</span>
-          <div><h3>iPhone ou iPad</h3><p>Dans Safari, touche <strong>Partager</strong>, puis <strong>Sur l’écran d’accueil</strong>. Active « Ouvrir comme app web » si l’option apparaît.</p></div>
+        <article class="install-guide-step">
+          <span class="step-number">IPHONE / IPAD</span>
+          <p>Dans Safari, touche <strong>Partager</strong>, puis <strong>Sur l’écran d’accueil</strong>.</p>
         </article>
       </div>
-      <p class="install-footnote">Le lanceur ne peut pas déclencher l’installation d’un site externe. L’option proposée dépend de l’appareil et de la configuration PWA du site ouvert.</p>
+      <p class="install-guide-note">L’installation dépend du site de l’app et de ton appareil. Le launcher ne peut pas installer une application externe à sa place.</p>
     </section>
   </main>
 
   <footer class="footer">
     <a class="footer-brand" href="/">loouis<span>.</span></a>
-    <span>Un espace perso, sans compte ni formulaire.</span>
+    <span>Applications web</span>
     <a href="/mentions-legales.html">Mentions légales &amp; confidentialité</a>
   </footer>
 </body>
