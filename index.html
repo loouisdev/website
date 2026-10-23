@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f6f8fc">
-  <meta name="description" content="Découvre et ouvre mes applications web depuis un seul endroit.">
+  <meta name="description" content="Catalogue de mes applications web.">
   <title>Mes Apps — Catalogue</title>
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
@@ -13,73 +13,22 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="/" aria-label="Mes Apps, accueil"><span class="brand-mark">A</span><span>Mes Apps</span></a>
-    <nav class="top-actions" aria-label="Navigation principale">
-      <button class="quiet-button" id="guideOpen" type="button"><span aria-hidden="true">▣</span> Installer une app</button>
-      <button class="install-button" id="installLauncher" type="button" hidden>Installer le catalogue</button>
-      <a class="avatar" href="#apps" aria-label="Voir les applications">M</a>
-    </nav>
+    <a class="brand" href="/" aria-label="Mes Apps, catalogue"><span class="brand-mark">A</span><span>Mes Apps</span></a>
+    <button class="install-button" id="installLauncher" type="button" hidden>Installer le catalogue</button>
   </header>
-
-  <main>
-    <section class="hero" aria-labelledby="heroTitle">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="live-dot"></span> TON ESPACE D’APPS</p>
-        <h1 id="heroTitle">Tout ce qu’il te faut,<br><span>à portée de clic.</span></h1>
-        <p class="hero-description">Découvre mes petites applications web et ouvre-les directement. Tu peux aussi ajouter le catalogue à l’écran d’accueil de ton appareil.</p>
-        <a class="primary-button" href="#apps">Explorer les apps <span aria-hidden="true">↓</span></a>
-        <button class="text-button" type="button" data-open-guide>Comment installer une app&nbsp;?</button>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
-        <div class="phone">
-          <div class="phone-top"><span></span><span></span><span></span></div>
-          <div class="phone-search"><i></i> Rechercher une app</div>
-          <div class="phone-feature"><span class="app-icon calc-icon">✦</span><div><b>Une nouvelle app</b><small>Prête à découvrir</small></div><span class="phone-arrow">↗</span></div>
-          <div class="phone-skeleton"><i></i><span></span><span></span></div>
-          <div class="phone-skeleton"><i></i><span></span><span></span></div>
-          <div class="phone-dock"><span>⌂</span><span>◉</span><span>▦</span></div>
-        </div>
-        <div class="floating-tag tag-app"><span>✦</span> Tes apps, réunies</div>
-        <div class="floating-tag tag-pwa"><span>↗</span> À installer en un geste</div>
-      </div>
-    </section>
-
-    <section class="apps-section" id="apps" aria-labelledby="appsTitle">
-      <div class="section-head">
-        <div><p class="eyebrow">LE CATALOGUE</p><h2 id="appsTitle">À découvrir</h2><p class="section-subtitle">Des apps web prêtes à ouvrir sur ton appareil.</p></div>
+  <main class="catalogue-main" id="apps">
+    <section aria-labelledby="appsTitle">
+      <div class="section-head catalogue-head">
+        <div><p class="eyebrow">CATALOGUE</p><h1 id="appsTitle">Mes applications</h1><p class="section-subtitle">Toutes les applications web, au même endroit.</p></div>
         <label class="search-box"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Rechercher une app" autocomplete="off"><kbd>/</kbd></label>
       </div>
       <div class="filters" role="group" aria-label="Filtrer les applications">
-        <button class="filter active" type="button" data-filter="all" aria-pressed="true">Toutes <span>1</span></button>
-        <button class="filter" type="button" data-filter="outil" aria-pressed="false">Outils <span>1</span></button>
+        <button class="filter active" type="button" data-filter="all" aria-pressed="true">Toutes</button>
+        <button class="filter" type="button" data-filter="outil" aria-pressed="false">Outils</button>
       </div>
       <div id="appGrid" class="app-grid"></div>
-      <div id="emptyState" class="empty-state" hidden><span class="empty-symbol">⌕</span><h3>Aucune app trouvée</h3><p>Essaie un autre nom ou enlève le filtre.</p></div>
-    </section>
-
-    <section class="install-banner">
-      <div class="banner-symbol" aria-hidden="true">↗</div>
-      <div><p class="eyebrow">COMME UNE VRAIE APP</p><h2>Emporte tes apps partout.</h2><p>Ajoute ce catalogue à ton écran d’accueil pour le retrouver en un geste.</p></div>
-      <button class="primary-button" type="button" data-open-guide>Voir le guide <span aria-hidden="true">→</span></button>
+      <div id="emptyState" class="empty-state" hidden><span class="empty-symbol">▦</span><h2>Aucune application disponible</h2><p>Les applications apparaîtront ici.</p></div>
     </section>
   </main>
-
-  <footer><a class="brand footer-brand" href="/"><span class="brand-mark">A</span><span>Mes Apps</span></a><span>Mes applications web, au même endroit.</span><button type="button" data-open-guide>Guide d’installation</button></footer>
-
-  <dialog id="guideDialog" class="guide-dialog" aria-labelledby="guideTitle">
-    <div class="dialog-head"><div><p class="eyebrow">INSTALLATION</p><h2 id="guideTitle">Ajoute une app à ton écran d’accueil</h2></div><button class="close-button" type="button" aria-label="Fermer" data-close-dialog>×</button></div>
-    <p class="dialog-intro">Les apps de ce catalogue sont des sites web. Elles s’ouvrent dans ton navigateur. Pour les retrouver facilement, installe le catalogue comme une PWA.</p>
-    <div class="guide-tabs" role="tablist" aria-label="Choisir ton appareil">
-      <button class="guide-tab selected" role="tab" aria-selected="true" data-platform="android">Android</button>
-      <button class="guide-tab" role="tab" aria-selected="false" data-platform="iphone">iPhone / iPad</button>
-      <button class="guide-tab" role="tab" aria-selected="false" data-platform="ordinateur">Ordinateur</button>
-    </div>
-    <div class="guide-content" id="guideContent" aria-live="polite"></div>
-    <div class="guide-note"><span>i</span><p>Une app ne peut s’installer séparément que si son créateur a prévu cette fonction. Ici, installe le catalogue pour retrouver rapidement les applications disponibles.</p></div>
-    <button class="primary-button dialog-action" type="button" data-close-dialog>Compris <span aria-hidden="true">✓</span></button>
-  </dialog>
-  <div class="dialog-backdrop" id="dialogBackdrop" hidden></div>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
