@@ -3,6 +3,16 @@
   "cleanUrls": true,
   "routes": [
     {
+      "src": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "launcher.loouis.vercel.app"
+        }
+      ],
+      "dest": "/launcher.html"
+    },
+    {
       "handle": "filesystem"
     },
     {
