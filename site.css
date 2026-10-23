@@ -467,3 +467,14 @@ h1 span{color:var(--blue-600)}
     transition:none!important;animation:none!important
   }
 }
+
+.home-page .welcome-visual::before{
+  content:"A   ACLO\\A Disponible dans le launcher";
+  width:216px;height:76px;white-space:pre;line-height:1.75;
+}
+@media(max-width:520px){
+  .home-page .welcome-visual::before{
+    content:"A   ACLO\\A Disponible dans le launcher";
+    width:174px;height:64px;
+  }
+}
