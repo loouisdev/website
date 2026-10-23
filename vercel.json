@@ -7,7 +7,7 @@
       "has": [
         {
           "type": "host",
-          "value": "launcher.loouis.vercel.app"
+          "value": "luncher.loouis.vercel.app"
         }
       ],
       "dest": "/launcher.html"
