@@ -478,3 +478,20 @@ h1 span{color:var(--blue-600)}
     width:174px;height:64px;
   }
 }
+
+.home-page .welcome-visual::before{
+  content:"App web";
+  width:196px;height:64px;padding:0 12px 0 61px;
+  white-space:normal;line-height:1.4;font-size:11px;
+  background:
+    linear-gradient(#eaf2ff,#eaf2ff) 13px 14px/36px 36px no-repeat,
+    rgba(255,255,255,.97);
+}
+@media(max-width:520px){
+  .home-page .welcome-visual::before{
+    content:"App web";width:158px;height:56px;padding-left:52px;
+    background:
+      linear-gradient(#eaf2ff,#eaf2ff) 10px 12px/31px 31px no-repeat,
+      rgba(255,255,255,.97);
+  }
+}
