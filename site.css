@@ -346,3 +346,124 @@ h1 span{color:var(--blue-600)}
 @media(prefers-reduced-motion:reduce){
   .home-page *, .home-page *::before, .home-page *::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+
+/* Accueil plein écran : composition ouverte et éléments flottants */
+.home-page{
+  background:
+    radial-gradient(ellipse at 78% 38%,rgba(205,225,255,.66),transparent 30rem),
+    radial-gradient(ellipse at 7% 52%,rgba(222,237,255,.8),transparent 27rem),
+    linear-gradient(180deg,#fbfdff 0%,#f5f9ff 74%,#fff 100%);
+}
+.home-page .home-main{
+  position:relative;isolation:isolate;max-width:none;
+  padding:56px clamp(24px,6.5vw,104px) 65px;
+  overflow:hidden;
+}
+.home-page .home-main::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  width:620px;height:620px;top:15px;right:-180px;border-radius:50%;
+  background:radial-gradient(circle,rgba(204,225,255,.48),rgba(231,241,255,.23) 58%,transparent 72%);
+}
+.home-page .home-main::after{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  width:430px;height:430px;top:275px;left:-260px;border-radius:50%;
+  border:1px solid rgba(78,132,211,.10);
+  box-shadow:0 0 0 38px rgba(78,132,211,.025),0 0 0 78px rgba(78,132,211,.02);
+}
+.home-page .welcome-card{
+  width:min(100%,1420px);min-height:650px;margin:0 auto;
+  grid-template-columns:minmax(0,1.02fr) minmax(430px,.98fr);
+  padding:40px clamp(18px,4vw,62px) 35px;
+  overflow:visible;border:0;border-radius:0;box-shadow:none;
+  background:transparent;
+}
+.home-page .welcome-card::before{
+  width:610px;height:610px;right:0;top:50%;transform:translateY(-50%);
+  background:radial-gradient(circle,rgba(203,224,255,.63),rgba(224,238,255,.28) 54%,transparent 72%);
+}
+.home-page .welcome-card::after{
+  width:420px;height:420px;right:9%;top:50%;transform:translateY(-50%);
+  border-color:rgba(84,139,221,.14);
+}
+.home-page .welcome-copy{max-width:650px}
+.home-page .welcome-copy h1{
+  max-width:690px;font-size:clamp(54px,5.6vw,76px);
+  letter-spacing:-4px;line-height:1;
+}
+.home-page .welcome-copy>p{max-width:470px}
+.home-page .welcome-visual{
+  height:470px;max-width:650px;width:100%;justify-self:center;
+}
+.home-page .welcome-visual::before,
+.home-page .welcome-visual::after{
+  position:absolute;z-index:3;display:flex;align-items:center;
+  pointer-events:none;border:1px solid #e1eaf7;background:rgba(255,255,255,.96);
+  color:#294e83;box-shadow:0 16px 38px rgba(31,67,121,.13);
+}
+.home-page .welcome-visual::before{
+  content:"A   ACLO\\A     Disponible dans le launcher";
+  white-space:pre;right:-2%;top:73px;width:224px;height:72px;
+  padding-left:17px;border-radius:17px;font-size:11px;line-height:1.65;
+  font-weight:800;background:
+    linear-gradient(#eaf2ff,#eaf2ff) 15px 18px/36px 36px no-repeat,
+    rgba(255,255,255,.97);
+}
+.home-page .welcome-visual::after{
+  content:"✦  Installer en un geste";
+  right:1%;bottom:71px;min-height:47px;padding:0 16px;
+  border-radius:14px;font-size:10px;font-weight:750;color:#315f9d;
+}
+.home-page .welcome-device{
+  width:218px;min-height:310px;padding:20px 16px;
+  transform:rotate(5deg);
+}
+.home-page .welcome-device-icon{width:51px;height:51px}
+.home-page .welcome-float{z-index:4}
+.home-page .float-one{top:30px;right:36%}
+.home-page .float-two{bottom:37px;left:1%}
+.home-page .footer{
+  max-width:none;padding:23px clamp(24px,6.5vw,104px) 29px;
+  background:rgba(255,255,255,.66);
+}
+@media(max-width:850px){
+  .home-page .home-main{padding:36px 26px 49px}
+  .home-page .welcome-card{
+    width:min(100%,720px);min-height:0;padding:35px 14px 10px;
+    grid-template-columns:1fr;
+  }
+  .home-page .welcome-copy h1{font-size:clamp(48px,8.5vw,68px)}
+  .home-page .welcome-visual{height:390px;margin-top:12px}
+  .home-page .welcome-card::before{width:500px;height:500px;right:50%;top:auto;bottom:-100px;transform:translateX(50%)}
+  .home-page .welcome-card::after{width:350px;height:350px;right:50%;top:auto;bottom:-28px;transform:translateX(50%)}
+  .home-page .welcome-device{transform:rotate(5deg) scale(.94)}
+  .home-page .welcome-visual::before{right:2%;top:56px}
+  .home-page .welcome-visual::after{right:3%;bottom:42px}
+  .home-page .float-one{top:22px;right:auto;left:5%}
+  .home-page .float-two{bottom:32px;left:3%}
+}
+@media(max-width:520px){
+  .home-page .home-main{padding:24px 18px 37px}
+  .home-page .welcome-card{padding:32px 4px 0}
+  .home-page .welcome-copy h1{font-size:clamp(42px,11vw,54px);letter-spacing:-2.7px}
+  .home-page .welcome-visual{height:325px;margin-top:2px}
+  .home-page .welcome-device{transform:rotate(5deg) scale(.82)}
+  .home-page .welcome-visual::before{
+    width:174px;height:62px;right:-2%;top:47px;padding-left:12px;
+    font-size:9px;line-height:1.7;border-radius:13px;
+    background:
+      linear-gradient(#eaf2ff,#eaf2ff) 10px 15px/31px 31px no-repeat,
+      rgba(255,255,255,.97);
+  }
+  .home-page .welcome-visual::after{
+    right:0;bottom:26px;min-height:40px;padding:0 10px;font-size:9px;
+  }
+  .home-page .float-one{top:16px;left:0}
+  .home-page .float-two{bottom:19px;left:0}
+  .home-page .footer{padding:18px 18px 23px}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-page .welcome-card,.home-page .welcome-visual::before,.home-page .welcome-visual::after{
+    transition:none!important;animation:none!important
+  }
+}
