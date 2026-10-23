@@ -62,6 +62,14 @@
     appCount.textContent = `${visible.length} ${visible.length > 1 ? 'applications' : 'application'}`;
   }
 
+  // Ouvre l’app dans un contexte de navigation séparé, hors de la fenêtre PWA.
+  grid.addEventListener('click', (event) => {
+    const link = event.target.closest('.open-app');
+    if (!link) return;
+    event.preventDefault();
+    window.open(link.href, '_blank', 'noopener,noreferrer');
+  });
+
   categories.addEventListener('click', (event) => {
     const button = event.target.closest('[data-category]');
     if (!button) return;
