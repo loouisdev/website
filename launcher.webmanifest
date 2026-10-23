@@ -1,13 +1,13 @@
 {
-  "id": "/launcher",
-  "name": "Loouis Apps — lanceur de PWA",
-  "short_name": "Loouis Apps",
-  "description": "Retrouve tes applications web et ajoute-les à l’écran d’accueil.",
-  "start_url": "/launcher",
-  "scope": "/launcher",
+  "id": "/",
+  "name": "Loouis — Mes applications",
+  "short_name": "Loouis",
+  "description": "Le launcher personnel des applications Loouis.",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#f7f7f4",
-  "theme_color": "#f7f7f4",
+  "background_color": "#f4f8ff",
+  "theme_color": "#326bc8",
   "icons": [
     { "src": "/launcher-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
   ]
