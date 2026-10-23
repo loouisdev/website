@@ -8,7 +8,7 @@
       category: 'Sport',
       description: 'Ouvre le site de Raclo.',
       icon: 'raclo',
-      href: 'https://aclo.dev',
+      href: '/raclo/',
       action: 'Ouvrir'
     }
   ];
