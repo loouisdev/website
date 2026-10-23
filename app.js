@@ -2,16 +2,7 @@
   'use strict';
 
   // Les applications affichées dans le catalogue.
-  const apps = [
-    {
-      name: 'Raclo',
-      category: 'Sport',
-      description: 'Ouvre le site de Raclo.',
-      icon: 'raclo',
-      href: 'https://racloapp.netlify.app',
-      action: 'Ouvrir'
-    }
-  ];
+  const apps = [];
 
   const grid = document.querySelector('#appGrid');
   const search = document.querySelector('#searchInput');
@@ -24,9 +15,7 @@
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   })[char]);
 
-  const iconMarkup = (app) => app.icon === 'raclo'
-    ? '<span class="tile-icon tile-raclo" aria-hidden="true">R</span>'
-    : '<span class="tile-icon" aria-hidden="true">✦</span>';
+  const iconMarkup = () => '<span class="tile-icon" aria-hidden="true">✦</span>';
 
   const categoryList = ['Tout', ...new Set(apps.map((app) => app.category))];
 
