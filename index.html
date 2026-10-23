@@ -3,119 +3,52 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f5f8ff">
-  <meta name="description" content="Un espace personnel pour retrouver et ouvrir les applications Loouis.">
+  <meta name="theme-color" content="#f4f8ff">
+  <meta name="description" content="Accède rapidement au launcher Loouis et à tes applications web.">
   <meta name="color-scheme" content="light">
-  <title>Loouis — Ton espace d’applications</title>
+  <title>Loouis — Accueil</title>
   <link rel="canonical" href="https://loouis.vercel.app/">
   <link rel="icon" href="/launcher-icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/launcher-icon-192.png">
   <link rel="stylesheet" href="/site.css">
 </head>
-<body class="home-v2">
+<body class="home-page">
   <a class="skip-link" href="#main">Aller au contenu</a>
-  <header class="topbar home-topbar">
-    <div class="topbar-inner home-topbar-inner">
-      <a class="brand" href="/" aria-label="Accueil Loouis">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="Loouis, accueil">
         <span class="brand-mark" aria-hidden="true">L</span>
         <span>loouis<span class="brand-dot">.</span></span>
       </a>
-      <nav class="home-nav" aria-label="Navigation principale">
-        <a href="#apps">Applications</a>
-        <a href="#how">Installation</a>
-      </nav>
-      <a class="button button-small home-nav-cta" href="/launcher">Accéder au launcher <span aria-hidden="true">↗</span></a>
+      <a class="button button-small" href="/launcher">Accéder au launcher <span aria-hidden="true">↗</span></a>
     </div>
   </header>
-
-  <main id="main">
-    <div class="home-shell">
-      <section class="showcase-hero" aria-labelledby="hero-title">
-        <div class="hero-grid-glow" aria-hidden="true"></div>
-        <div class="hero-copy-v2">
-          <div class="hero-kicker"><span class="hero-kicker-dot"></span> TON ESPACE PERSONNEL <span class="kicker-divider">/</span> LOOUIS APPS</div>
-          <h1 id="hero-title">Tes apps.<br><span>Un seul endroit.</span></h1>
-          <p>Un accès simple à mes applications web, depuis l’ordinateur ou le téléphone.</p>
-          <div class="hero-actions">
-            <a class="button hero-primary" href="/launcher">Accéder au launcher <span aria-hidden="true">→</span></a>
-            <a class="hero-secondary" href="#apps">Découvrir les apps <span aria-hidden="true">↓</span></a>
-          </div>
-          <div class="hero-footnote"><span aria-hidden="true">✦</span> Le launcher est aussi installable sur ton écran d’accueil.</div>
+  <main class="home-main" id="main">
+    <section class="welcome-card" aria-labelledby="welcome-title">
+      <div class="welcome-copy">
+        <span class="welcome-pill"><span class="status-dot" aria-hidden="true"></span> TON ESPACE PERSONNEL</span>
+        <h1 id="welcome-title">Tes apps,<br><span>au même endroit.</span></h1>
+        <p>Retrouve tes applications web depuis un seul espace, sur ordinateur ou téléphone.</p>
+        <a class="button welcome-button" href="/launcher">Accéder au launcher <span aria-hidden="true">→</span></a>
+        <a class="welcome-install" href="/launcher#installer">Voir comment l’ajouter à l’écran d’accueil</a>
+      </div>
+      <div class="welcome-visual" aria-hidden="true">
+        <div class="welcome-glow"></div>
+        <div class="welcome-orbit orbit-a"></div>
+        <div class="welcome-orbit orbit-b"></div>
+        <div class="welcome-device">
+          <div class="welcome-device-top"><i></i><i></i><i></i></div>
+          <div class="welcome-device-icon">L</div>
+          <div class="welcome-device-lines"><i></i><i></i></div>
+          <div class="welcome-app-row"><span>A</span><b>ACLO</b><i>↗</i></div>
+          <div class="welcome-app-row muted-row"><span>+</span><b>Plus d’apps bientôt</b></div>
         </div>
-
-        <div class="hero-visual" aria-label="Aperçu du catalogue d’applications">
-          <div class="visual-orbit visual-orbit-one" aria-hidden="true"></div>
-          <div class="visual-orbit visual-orbit-two" aria-hidden="true"></div>
-          <div class="visual-glow" aria-hidden="true"></div>
-          <div class="app-window">
-            <div class="window-bar">
-              <div class="window-brand"><span class="window-brand-mark">L</span><b>loouis<span>.</span></b></div>
-              <span class="window-label">MES APPLICATIONS</span>
-              <span class="window-menu" aria-hidden="true">•••</span>
-            </div>
-            <div class="window-content">
-              <div class="window-greeting"><span>TON CATALOGUE</span><b>Salut 👋</b></div>
-              <div class="window-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.3 4.3"/></svg><span>Rechercher une app</span><kbd>/</kbd></div>
-              <div class="window-app-row">
-                <div class="window-app-icon">A<span></span></div>
-                <div class="window-app-copy"><b>ACLO</b><small>Application web</small></div>
-                <span class="window-open" aria-hidden="true">↗</span>
-              </div>
-              <div class="window-app-row window-app-muted">
-                <div class="window-app-icon plus-icon">＋</div>
-                <div class="window-app-copy"><b>Ton prochain favori</b><small>À découvrir bientôt</small></div>
-              </div>
-            </div>
-          </div>
-          <div class="hero-float-card float-card-top"><span class="float-icon">✦</span><span><b>Tout au même endroit</b><small>Un launcher, tes apps</small></span></div>
-          <div class="hero-float-card float-card-bottom"><span class="float-pulse"></span><span><b>Prêt à ouvrir</b><small>Accessible partout</small></span></div>
-          <div class="visual-index" aria-hidden="true">01 <i></i> 01</div>
-        </div>
-      </section>
-
-      <section class="home-stats" aria-label="En bref">
-        <div class="stat-item"><span class="stat-number">01</span><span><b>app disponible</b><small>Le catalogue évolue avec les projets.</small></span></div>
-        <div class="stat-item"><span class="stat-number stat-symbol">↗</span><span><b>Un accès rapide</b><small>Ouvre tes apps depuis une seule page.</small></span></div>
-        <div class="stat-item"><span class="stat-number stat-phone">⌗</span><span><b>Sur ton téléphone</b><small>Ajoute le launcher à l’écran d’accueil.</small></span></div>
-      </section>
-
-      <section class="home-apps-section" id="apps" aria-labelledby="apps-heading">
-        <div class="section-title-row">
-          <div>
-            <p class="section-eyebrow">LE CATALOGUE</p>
-            <h2 id="apps-heading">À découvrir<span>.</span></h2>
-            <p class="section-lead">Une sélection d’applications web, réunies au même endroit.</p>
-          </div>
-          <a class="section-link" href="/launcher">Tout le catalogue <span aria-hidden="true">↗</span></a>
-        </div>
-
-        <article class="featured-app">
-          <div class="featured-icon" aria-label="Icône ACLO" role="img"><span>A</span><i></i></div>
-          <div class="featured-app-copy">
-            <div class="featured-title-row"><h3>ACLO</h3><span class="featured-tag">APP WEB</span></div>
-            <p>Ouvre l’application ACLO dans ton navigateur.</p>
-            <span class="featured-domain">aclo.dev</span>
-          </div>
-          <a class="button featured-open" href="https://aclo.dev/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Ouvrir ACLO <span aria-hidden="true">↗</span></a>
-        </article>
-      </section>
-
-      <section class="install-banner" id="how" aria-labelledby="install-heading">
-        <div class="install-banner-copy">
-          <span class="install-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 16v4h14v-4"/></svg></span>
-          <div>
-            <p class="section-eyebrow">À PORTÉE DE MAIN</p>
-            <h2 id="install-heading">Emporte le launcher avec toi.</h2>
-            <p>Ajoute-le à l’écran d’accueil depuis Chrome sur Android ou depuis Safari sur iPhone et iPad.</p>
-          </div>
-        </div>
-        <a class="button install-banner-cta" href="/launcher#install-guide">Voir les étapes <span aria-hidden="true">→</span></a>
-        <div class="install-banner-orb" aria-hidden="true"></div>
-      </section>
-    </div>
-  </main>
-
-  <footer class="home-footer">
+        <div class="welcome-float float-one">✦ <span>apps web</span></div>
+        <div class="welcome-float float-two"><span class="status-dot"></span> <span>prêt à ouvrir</span></div>
+      </div>
+    </section>
+      </main>
+  <footer class="footer">
     <a class="footer-brand" href="/">loouis<span>.</span></a>
     <span>Un espace perso, sans formulaire.</span>
     <a href="/mentions-legales.html">Mentions légales &amp; confidentialité</a>
