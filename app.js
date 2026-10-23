@@ -1,26 +1,86 @@
 (() => {
   'use strict';
-  const apps=[];
-  const grid=document.getElementById('appGrid');
-  const search=document.getElementById('search');
-  const empty=document.getElementById('emptyState');
-  let filter='all';
-  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  function render(){
-    const q=(search.value||'').trim().toLocaleLowerCase('fr');
-    const shown=apps.filter(a=>(filter==='all'||a.category===filter)&&`${a.name} ${a.description} ${a.category}`.toLocaleLowerCase('fr').includes(q));
-    grid.innerHTML=shown.map(a=>`<article class="app-card"><div class="card-top"><span class="card-icon" aria-hidden="true">${esc(a.icon)}</span><span class="category-pill">${a.category==='outil'?'Outil':'App'}</span></div><h2>${esc(a.name)}</h2><p>${esc(a.description)}</p><div class="card-bottom"><span class="rating">${esc(a.detail)}</span><a class="open-app" href="${esc(a.href)}">Ouvrir <span aria-hidden="true">↗</span></a></div></article>`).join('');
-    empty.hidden=shown.length>0;
-    empty.querySelector('h2').textContent=apps.length?'Aucune app trouvée':'Aucune application disponible';
-    empty.querySelector('p').textContent=apps.length?'Essaie un autre nom ou enlève le filtre.':'Les applications apparaîtront ici.';
+
+  // Les applications affichées dans le catalogue.
+  const apps = [
+    {
+      name: 'BWP Training',
+      category: 'Sport',
+      description: 'Le carnet d’entraînement du club d’athlétisme BWP.',
+      icon: 'bwp',
+      href: 'https://bwpapp.vercel.app',
+      label: 'Ouvrir'
+    }
+  ];
+
+  const grid = document.querySelector('#appGrid');
+  const search = document.querySelector('#searchInput');
+  const categories = document.querySelector('#categories');
+  const empty = document.querySelector('#emptyState');
+  const appCount = document.querySelector('#appCount');
+  let activeCategory = 'Tout';
+
+  const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[char]);
+
+  const iconMarkup = (app) => app.icon === 'bwp'
+    ? '<span class="tile-icon tile-bwp" aria-hidden="true"><span>B</span><i></i><i></i><i></i></span>'
+    : '<span class="tile-icon" aria-hidden="true">✦</span>';
+
+  const categoryList = ['Tout', ...new Set(apps.map((app) => app.category))];
+
+  function renderCategories() {
+    categories.innerHTML = categoryList.map((category) => {
+      const selected = activeCategory === category;
+      return `<button class="category${selected ? ' selected' : ''}" type="button" data-category="${escapeHtml(category)}" aria-pressed="${selected}">${escapeHtml(category)}</button>`;
+    }).join('');
   }
-  render();
-  search.addEventListener('input',render);
-  document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{
-    filter=button.dataset.filter;
-    document.querySelectorAll('[data-filter]').forEach(item=>{const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active));});
-    render();
-  }));
-  document.addEventListener('keydown',event=>{if(event.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement?.tagName)){event.preventDefault();search.focus();}});
-  if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+
+  function renderApps() {
+    const query = search.value.trim().toLocaleLowerCase('fr-BE');
+    const visible = apps.filter((app) => {
+      const matchesCategory = activeCategory === 'Tout' || app.category === activeCategory;
+      const matchesQuery = `${app.name} ${app.category} ${app.description}`.toLocaleLowerCase('fr-BE').includes(query);
+      return matchesCategory && matchesQuery;
+    });
+
+    grid.innerHTML = visible.map((app) => `
+      <article class="app-card">
+        <div class="card-main">
+          ${iconMarkup(app)}
+          <div class="app-copy">
+            <h2>${escapeHtml(app.name)}</h2>
+            <p class="app-category">${escapeHtml(app.category)}</p>
+          </div>
+          <a class="open-app" href="${escapeHtml(app.href)}" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir ${escapeHtml(app.name)}">Ouvrir</a>
+        </div>
+        <p class="app-description">${escapeHtml(app.description)}</p>
+      </article>`).join('');
+
+    empty.hidden = visible.length !== 0;
+    appCount.textContent = `${visible.length} ${visible.length > 1 ? 'applications' : 'application'}`;
+  }
+
+  categories.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-category]');
+    if (!button) return;
+    activeCategory = button.dataset.category;
+    renderCategories();
+    renderApps();
+  });
+
+  search.addEventListener('input', renderApps);
+  document.addEventListener('keydown', (event) => {
+    if (event.key === '/' && !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) {
+      event.preventDefault();
+      search.focus();
+    }
+  });
+
+  renderCategories();
+  renderApps();
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+  }
 })();

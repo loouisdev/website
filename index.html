@@ -1,30 +1,49 @@
 <!doctype html>
-<html lang="fr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f6f8fc">
-  <meta name="description" content="Catalogue de mes applications web.">
-  <title>Mes Apps — Catalogue</title>
-  <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="icon" href="/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css">
-  <script src="/app.js" defer></script>
-</head>
-<body>
-  <main class="catalogue-main" id="apps">
-    <section aria-labelledby="appsTitle">
-      <div class="section-head catalogue-head">
-        <div><h1 id="appsTitle">Mes applications</h1><p class="section-subtitle">Toutes les applications web, au même endroit.</p></div>
-        <label class="search-box"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Rechercher une app" autocomplete="off"><kbd>/</kbd></label>
-      </div>
-      <div class="filters" role="group" aria-label="Filtrer les applications">
-        <button class="filter active" type="button" data-filter="all" aria-pressed="true">Toutes</button>
-        <button class="filter" type="button" data-filter="outil" aria-pressed="false">Outils</button>
-      </div>
-      <div id="appGrid" class="app-grid"></div>
-      <div id="emptyState" class="empty-state" hidden><span class="empty-symbol">▦</span><h2>Aucune application disponible</h2><p>Les applications apparaîtront ici.</p></div>
-    </section>
-  </main>
-</body>
+<html lang="fr-BE">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="Retrouve toutes mes applications au même endroit.">
+    <title>Mes apps</title>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Mes apps, accueil">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>Mes <b>apps</b></span>
+      </a>
+      <label class="search" for="searchInput">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.3 4.3"></path></svg>
+        <input id="searchInput" type="search" placeholder="Rechercher une application" autocomplete="off">
+        <kbd>/</kbd>
+      </label>
+      <span class="profile" aria-label="Profil">L</span>
+    </header>
+
+    <main class="store">
+      <section class="catalog" aria-labelledby="pageTitle">
+        <div class="heading-row">
+          <div>
+            <p class="eyebrow">TON CATALOGUE</p>
+            <h1 id="pageTitle">Découvrir</h1>
+            <p class="subtitle">Toutes mes applications, au même endroit.</p>
+          </div>
+          <span class="app-count" id="appCount" aria-live="polite"></span>
+        </div>
+
+        <nav class="categories" id="categories" aria-label="Catégories d’applications"></nav>
+        <section class="app-grid" id="appGrid" aria-label="Applications"></section>
+        <div class="empty" id="emptyState" hidden>
+          <span class="empty-icon" aria-hidden="true">⌕</span>
+          <h2>Aucune application trouvée</h2>
+          <p>Essaie un autre nom ou une autre catégorie.</p>
+        </div>
+      </section>
+    </main>
+  </body>
 </html>
