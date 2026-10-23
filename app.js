@@ -2,16 +2,7 @@
   'use strict';
 
   // Les applications affichées dans le catalogue.
-  const apps = [
-    {
-      name: 'BWP Training',
-      category: 'Sport',
-      description: 'Le carnet d’entraînement du club d’athlétisme BWP.',
-      icon: 'bwp',
-      href: 'https://bwpapp.vercel.app',
-      label: 'Ouvrir'
-    }
-  ];
+  const apps = [];
 
   const grid = document.querySelector('#appGrid');
   const search = document.querySelector('#searchInput');
