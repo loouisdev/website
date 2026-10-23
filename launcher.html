@@ -2,12 +2,119 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta http-equiv="refresh" content="0;url=/">
-  <link rel="canonical" href="https://loouis.vercel.app/">
-  <title>Loouis — redirection</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f8ff">
+  <meta name="description" content="Accède aux applications Loouis et ajoute le launcher à l’écran d’accueil.">
+  <meta name="color-scheme" content="light">
+  <title>Loouis Apps — Launcher</title>
+  <link rel="canonical" href="https://loouis.vercel.app/launcher">
+  <link rel="manifest" href="/launcher.webmanifest">
+  <link rel="icon" href="/launcher-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/launcher-icon-192.png">
+  <link rel="stylesheet" href="/site.css">
+  <script src="/site.js" defer></script>
 </head>
 <body>
-  <p>Le launcher est maintenant sur la <a href="/">page d’accueil</a>.</p>
+  <a class="skip-link" href="#applications">Aller aux applications</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="Loouis, accueil">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span>loouis<span class="brand-dot">.</span></span>
+      </a>
+      <div class="topbar-actions">
+        <a class="button button-small" href="/">Accueil</a>
+        <button class="button button-small install-button" id="installButton" type="button" hidden>Installer le launcher</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">TON ESPACE D’APPS</p>
+        <h1 id="page-title">Tes applications,<br><span>au même endroit.</span></h1>
+        <p class="hero-text">Ouvre tes applications web depuis une seule page, puis ajoute-les à l’écran d’accueil de ton téléphone.</p>
+        <a class="text-link" href="#installer">Ajouter le launcher à l’écran d’accueil <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="device">
+          <div class="device-top"><span></span><span></span><span></span></div>
+          <div class="device-screen">
+            <div class="screen-icon">L</div>
+            <div class="screen-line"></div>
+            <div class="screen-line short"></div>
+            <div class="screen-tile"><span class="tile-symbol">A</span><i></i><i></i></div>
+          </div>
+        </div>
+        <div class="float-chip chip-apps"><span class="chip-dot"></span> tes apps</div>
+        <div class="float-chip chip-safe"><span aria-hidden="true">✓</span> simple &amp; privé</div>
+      </div>
+    </section>
+
+    <section class="apps-section" id="applications" aria-labelledby="apps-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">COLLECTION</p>
+          <h2 id="apps-title">Applications</h2>
+          <p class="section-copy">Des outils créés ou gérés en interne.</p>
+        </div>
+        <span class="count-pill"><span class="status-dot" aria-hidden="true"></span> 1 application</span>
+      </div>
+
+      <div class="app-grid">
+        <article class="app-card">
+          <div class="app-card-top">
+            <div class="app-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" focusable="false"><rect width="48" height="48" rx="15" fill="currentColor"/><path d="M17 12h6v21h13v5H17z" fill="white"/><circle cx="34" cy="15" r="3" fill="#b9d4ff"/></svg>
+            </div>
+            <span class="app-type">Application web</span>
+          </div>
+          <h3>ACLO</h3>
+          <p class="app-description">Ouvre l’application ACLO dans ton navigateur.</p>
+          <div class="app-card-bottom">
+            <span class="app-domain">aclo.dev</span>
+            <a class="button app-open" href="https://aclo.dev/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
+              Ouvrir l’app <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+
+      </div>
+      <p class="external-note">Chaque application peut avoir ses propres règles de confidentialité et d’installation.</p>
+    </section>
+
+    <section class="install-section" id="installer" aria-labelledby="install-title">
+      <div class="install-heading">
+        <div class="install-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 16v4h14v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <p class="eyebrow">ACCÈS RAPIDE</p>
+          <h2 id="install-title">Installe le launcher</h2>
+          <p class="section-copy">Ajoute cette page à ton écran d’accueil. Pour installer une app du catalogue, ouvre d’abord son site et suis les mêmes étapes depuis cette page.</p>
+        </div>
+      </div>
+      <div class="install-steps">
+        <article class="install-step">
+          <span class="step-number">01</span>
+          <div><h3>Android</h3><p>Dans Chrome, ouvre le menu <strong>⋮</strong>, puis choisis <strong>Installer l’application</strong> ou <strong>Ajouter à l’écran d’accueil</strong>.</p></div>
+        </article>
+        <article class="install-step">
+          <span class="step-number">02</span>
+          <div><h3>iPhone ou iPad</h3><p>Dans Safari, touche <strong>Partager</strong>, puis <strong>Sur l’écran d’accueil</strong>. Active « Ouvrir comme app web » si l’option apparaît.</p></div>
+        </article>
+      </div>
+      <p class="install-footnote">Le lanceur ne peut pas déclencher l’installation d’un site externe. L’option proposée dépend de l’appareil et de la configuration PWA du site ouvert.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="footer-brand" href="/">loouis<span>.</span></a>
+    <span>Un espace perso, sans compte ni formulaire.</span>
+    <a href="/mentions-legales.html">Mentions légales &amp; confidentialité</a>
+  </footer>
 </body>
 </html>
