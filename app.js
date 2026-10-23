@@ -6,10 +6,10 @@
     {
       name: 'Raclo',
       category: 'Sport',
-      description: 'Application mobile Raclo pour Android.',
+      description: 'Ouvre le site de Raclo.',
       icon: 'raclo',
-      href: 'https://expo.dev/accounts/loouisdev/projects/aclo/builds/ac6fe530-7e7c-46db-95e0-4b00cf7ff37d',
-      action: 'Installer'
+      href: 'https://aclo.dev',
+      action: 'Ouvrir'
     }
   ];
 
