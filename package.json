@@ -1,15 +1,10 @@
 {
-  "name": "app",
+  "name": "loouis-app-launcher",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "private": true,
   "scripts": {
-    "build": "mkdir -p public && npx tailwindcss -i ./input.css -o ./public/style.css --minify && cp index.html 404.html mentions-legales.html logo.gif logo.svg robots.txt sitemap.xml launcher.* public/ && cp -r .well-known screen public/",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "rm -rf public && mkdir -p public && cp index.html 404.html mentions-legales.html site.css site.js robots.txt sitemap.xml launcher.html launcher.webmanifest launcher-icon.svg public/ && cp -r .well-known screen public/"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
     "@tailwindcss/container-queries": "^0.1.1",
