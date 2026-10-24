@@ -1,7 +1,7 @@
-const CACHE = 'loouis-launcher-v15';
+const CACHE = 'loouis-launcher-v16';
 const CORE = [
   '/', '/index.html', '/styles.css', '/app.js', '/manifest.webmanifest', '/logo.png', '/icon.svg', '/icon-192.png', '/icon-512.png',
-  '/travel-tools.css', '/productivity-tools.css',
+  '/travel-tools.css', '/productivity-tools.css', '/sport-tools.css',
   '/tripcheck/', '/tripcheck/index.html', '/tripcheck/styles.css', '/tripcheck/app.js', '/tripcheck/tools.js', '/tripcheck/icon.svg',
   '/packcheck/', '/packcheck/index.html',
   '/weatherpack/', '/weatherpack/index.html',
@@ -14,7 +14,16 @@ const CORE = [
   '/taskflow/', '/taskflow/index.html',
   '/dayplan/', '/dayplan/index.html',
   '/habitcheck/', '/habitcheck/index.html',
-  '/weekplan/', '/weekplan/index.html'
+  '/weekplan/', '/weekplan/index.html',
+  '/pacecalc/', '/pacecalc/index.html',
+  '/splitcheck/', '/splitcheck/index.html',
+  '/raceplan/', '/raceplan/index.html',
+  '/tracktimer/', '/tracktimer/index.html',
+  '/trainingcheck/', '/trainingcheck/index.html',
+  '/meetcheck/', '/meetcheck/index.html',
+  '/warmup/', '/warmup/index.html',
+  '/recoverycheck/', '/recoverycheck/index.html',
+  '/racebag/', '/racebag/index.html'
 ];
 
 self.addEventListener('install', (event) => {
