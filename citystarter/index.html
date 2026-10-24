@@ -1,1 +1,191 @@
-<!doctype html><html lang="fr-BE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1769e8"><title>CityStarter</title><link rel="icon" href="/logo.png"><link rel="stylesheet" href="/travel-tools.css"></head><body><header class="bar"><a class="brand" href="/"><img src="/logo.png" alt=""><span>CityStarter</span></a><a class="back" href="/">Loouis Launcher</a></header><main><section class="hero"><div><p class="eyebrow">VILLE</p><h1>Comprends une ville<br><span>en 30 secondes.</span></h1><p class="lead">Entre une destination et récupère les infos pratiques de base : pays, langue, monnaie, heure locale, météo actuelle, conduite et indicatif.</p></div><form class="card" id="form"><h2>Destination</h2><label class="field"><span>Ville</span><input id="city" placeholder="Séoul" required></label><button class="btn" type="submit">Voir le starter pack</button><p class="error" id="error" hidden></p></form></section><section class="panel" id="result" hidden><div class="result-head"><div><p class="eyebrow">CITYSTARTER</p><h2 id="title">Ville</h2></div><span class="badge" id="flag">🌍</span></div><div class="facts" id="facts"></div><div class="group-title">À faire avant d’arriver</div><div class="list" id="list"></div><div class="chips" style="margin-top:16px"><a class="chip" id="pack" href="/packcheck/">PackCheck</a><a class="chip" id="weather" href="/weatherpack/">WeatherPack</a><a class="chip" id="docs" href="/traveldocs/">TravelDocs</a></div></section></main><footer>CityStarter · Loouis.xyz</footer><script>(()=>{const $=s=>document.querySelector(s),q=new URLSearchParams(location.search);if(q.get('destination'))$('#city').value=q.get('destination');const flag=c=>c?c.toUpperCase().replace(/./g,x=>String.fromCodePoint(127397+x.charCodeAt())):'🌍';async function geo(n){const r=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(n)}&count=1&language=fr&format=json`),d=await r.json();if(!d.results?.[0])throw new Error('Ville introuvable.');return d.results[0]}async function country(c){try{const r=await fetch(`https://restcountries.com/v3.1/alpha/${c}?fields=name,capital,currencies,languages,idd,car,cca2`);return r.ok?await r.json():null}catch{return null}}async function current(p){try{const u=new URLSearchParams({latitude:p.latitude,longitude:p.longitude,current:'temperature_2m,apparent_temperature,weather_code',timezone:'auto'}),r=await fetch(`https://api.open-meteo.com/v1/forecast?${u}`);return r.ok?await r.json():null}catch{return null}}function currency(c){return c?Object.keys(c).join(', '):'—'}function lang(l){return l?Object.values(l).slice(0,3).join(', '):'—'}function phone(i){return i?.root?`${i.root}${i.suffixes?.[0]||''}`:'—'}function localTime(tz){try{return new Intl.DateTimeFormat('fr-BE',{hour:'2-digit',minute:'2-digit',timeZone:tz}).format(new Date())}catch{return'—'}}async function run(){try{$('#error').hidden=true;const p=await geo($('#city').value.trim()),[c,w]=await Promise.all([country(p.country_code),current(p)]),name=[p.name,p.admin1,p.country].filter(Boolean).join(', '),param=encodeURIComponent(p.name);$('#title').textContent=name;$('#flag').textContent=flag(c?.cca2||p.country_code);const vals=[['Pays',c?.name?.common||p.country||'—'],['Langue',lang(c?.languages)],['Monnaie',currency(c?.currencies)],['Heure locale',localTime(p.timezone)],['Météo',w?.current?`${Math.round(w.current.temperature_2m)}°C (ressenti ${Math.round(w.current.apparent_temperature)}°)`:'—'],['Conduite',c?.car?.side==='left'?'À gauche':c?.car?.side==='right'?'À droite':'—'],['Indicatif',phone(c?.idd)],['Capitale',c?.capital?.[0]||'—']];$('#facts').innerHTML=vals.map(([a,b])=>`<div class="fact"><span>${a}</span><strong>${b}</strong></div>`).join('');const list=['Télécharger une carte hors ligne','Enregistrer l’adresse de l’hébergement','Repérer le trajet depuis l’aéroport / gare','Vérifier internet mobile / roaming','Noter un moyen de paiement de secours'];$('#list').innerHTML=list.map(x=>`<div class="item"><span style="color:#1769e8;font-weight:900">✓</span><span><strong>${x}</strong></span></div>`).join('');$('#pack').href=`/packcheck/?destination=${param}`;$('#weather').href=`/weatherpack/?destination=${param}`;$('#docs').href=`/traveldocs/?destination=${param}`;$('#result').hidden=false}catch(e){$('#error').textContent=e.message;$('#error').hidden=false}}$('#form').onsubmit=e=>{e.preventDefault();run().then(()=>$('#result').hidden||$('#result').scrollIntoView({behavior:'smooth'}))};if(q.get('destination'))run()})();</script></body></html>
+<!doctype html>
+<html lang="fr-BE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#1769e8">
+  <title>CityStarter</title>
+  <link rel="icon" href="/logo.png">
+  <link rel="stylesheet" href="/travel-tools.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="/"><img src="/logo.png" alt=""><span>CityStarter</span></a>
+    <a class="back" href="/">Loouis Launcher</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">VILLE</p>
+        <h1>Comprends une ville<br><span>en 30 secondes.</span></h1>
+        <p class="lead">Entre une destination et récupère les infos pratiques de base : pays, langue, monnaie, heure locale, météo actuelle, conduite et indicatif.</p>
+      </div>
+      <form class="card" id="form">
+        <h2>Destination</h2>
+        <label class="field"><span>Ville</span><input id="city" placeholder="Séoul" maxlength="120" autocomplete="off" required></label>
+        <button class="btn" type="submit">Voir le starter pack</button>
+        <p class="error" id="error" hidden></p>
+      </form>
+    </section>
+
+    <section class="panel" id="result" hidden>
+      <div class="result-head">
+        <div><p class="eyebrow">CITYSTARTER</p><h2 id="title">Ville</h2></div>
+        <span class="badge" id="flag">🌍</span>
+      </div>
+      <div class="facts" id="facts"></div>
+      <div class="group-title">À faire avant d’arriver</div>
+      <div class="list" id="list"></div>
+      <div class="chips" style="margin-top:16px">
+        <a class="chip" id="pack" href="/packcheck/">PackCheck</a>
+        <a class="chip" id="weather" href="/weatherpack/">WeatherPack</a>
+        <a class="chip" id="docs" href="/traveldocs/">TravelDocs</a>
+      </div>
+    </section>
+  </main>
+  <footer>CityStarter · Loouis.xyz</footer>
+
+  <script>
+  (() => {
+    'use strict';
+    const $ = (s) => document.querySelector(s);
+    const q = new URLSearchParams(location.search);
+    if (q.get('destination')) $('#city').value = q.get('destination').slice(0, 120);
+
+    const flag = (code) => code
+      ? code.toUpperCase().replace(/./g, (x) => String.fromCodePoint(127397 + x.charCodeAt()))
+      : '🌍';
+
+    async function json(url) {
+      const response = await fetch(url, { credentials:'omit', referrerPolicy:'no-referrer' });
+      if (!response.ok) throw new Error('Service externe indisponible.');
+      return response.json();
+    }
+
+    async function geo(name) {
+      const data = await json(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(name)}&count=1&language=fr&format=json`);
+      if (!data.results?.[0]) throw new Error('Ville introuvable.');
+      return data.results[0];
+    }
+
+    async function country(code) {
+      try {
+        return await json(`https://restcountries.com/v3.1/alpha/${encodeURIComponent(code)}?fields=name,capital,currencies,languages,idd,car,cca2`);
+      } catch {
+        return null;
+      }
+    }
+
+    async function current(place) {
+      try {
+        const params = new URLSearchParams({
+          latitude:String(place.latitude),
+          longitude:String(place.longitude),
+          current:'temperature_2m,apparent_temperature,weather_code',
+          timezone:'auto'
+        });
+        return await json(`https://api.open-meteo.com/v1/forecast?${params}`);
+      } catch {
+        return null;
+      }
+    }
+
+    const currency = (value) => value ? Object.keys(value).join(', ') : '—';
+    const lang = (value) => value ? Object.values(value).slice(0, 3).join(', ') : '—';
+    const phone = (value) => value?.root ? `${value.root}${value.suffixes?.[0] || ''}` : '—';
+    function localTime(timezone) {
+      try {
+        return new Intl.DateTimeFormat('fr-BE', { hour:'2-digit', minute:'2-digit', timeZone:timezone }).format(new Date());
+      } catch {
+        return '—';
+      }
+    }
+
+    function renderFacts(values) {
+      const root = $('#facts');
+      root.replaceChildren();
+      for (const [label, value] of values) {
+        const card = document.createElement('div');
+        card.className = 'fact';
+        const span = document.createElement('span');
+        span.textContent = String(label);
+        const strong = document.createElement('strong');
+        strong.textContent = String(value ?? '—');
+        card.append(span, strong);
+        root.append(card);
+      }
+    }
+
+    function renderChecklist(items) {
+      const root = $('#list');
+      root.replaceChildren();
+      for (const text of items) {
+        const row = document.createElement('div');
+        row.className = 'item';
+        const mark = document.createElement('span');
+        mark.textContent = '✓';
+        mark.style.color = '#1769e8';
+        mark.style.fontWeight = '900';
+        const wrapper = document.createElement('span');
+        const strong = document.createElement('strong');
+        strong.textContent = text;
+        wrapper.append(strong);
+        row.append(mark, wrapper);
+        root.append(row);
+      }
+    }
+
+    async function run() {
+      try {
+        $('#error').hidden = true;
+        const query = $('#city').value.trim().slice(0, 120);
+        if (!query) throw new Error('Entre une ville.');
+
+        const place = await geo(query);
+        const [countryData, weatherData] = await Promise.all([country(place.country_code), current(place)]);
+        const name = [place.name, place.admin1, place.country].filter(Boolean).join(', ');
+        const destination = String(place.name || query).slice(0, 120);
+
+        $('#title').textContent = name;
+        $('#flag').textContent = flag(countryData?.cca2 || place.country_code);
+
+        renderFacts([
+          ['Pays', countryData?.name?.common || place.country || '—'],
+          ['Langue', lang(countryData?.languages)],
+          ['Monnaie', currency(countryData?.currencies)],
+          ['Heure locale', localTime(place.timezone)],
+          ['Météo', weatherData?.current ? `${Math.round(weatherData.current.temperature_2m)}°C (ressenti ${Math.round(weatherData.current.apparent_temperature)}°)` : '—'],
+          ['Conduite', countryData?.car?.side === 'left' ? 'À gauche' : countryData?.car?.side === 'right' ? 'À droite' : '—'],
+          ['Indicatif', phone(countryData?.idd)],
+          ['Capitale', countryData?.capital?.[0] || '—']
+        ]);
+
+        renderChecklist([
+          'Télécharger une carte hors ligne',
+          'Enregistrer l’adresse de l’hébergement',
+          'Repérer le trajet depuis l’aéroport / gare',
+          'Vérifier internet mobile / roaming',
+          'Noter un moyen de paiement de secours'
+        ]);
+
+        const param = new URLSearchParams({ destination });
+        $('#pack').href = `/packcheck/?${param}`;
+        $('#weather').href = `/weatherpack/?${param}`;
+        $('#docs').href = `/traveldocs/?${param}`;
+        $('#result').hidden = false;
+      } catch (error) {
+        $('#error').textContent = error?.message || 'Impossible de charger les informations.';
+        $('#error').hidden = false;
+      }
+    }
+
+    $('#form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      run().then(() => $('#result').hidden || $('#result').scrollIntoView({ behavior:'smooth' }));
+    });
+    if (q.get('destination')) run();
+  })();
+  </script>
+</body>
+</html>
