@@ -18,7 +18,7 @@
       <span class="brand-icon" aria-hidden="true">✓</span>
       <span>Trip<b>Check</b></span>
     </a>
-    <a class="launcher-link" href="/">Launcher</a>
+    <a class="launcher-link" href="/">Loouis Launcher</a>
   </header>
 
   <main>
@@ -44,14 +44,22 @@
         </div>
 
         <div class="field-grid two">
-          <label class="field">
-            <span>Départ</span>
-            <input id="origin" name="origin" autocomplete="address-level2" placeholder="Bruxelles" required>
-          </label>
-          <label class="field">
-            <span>Destination</span>
-            <input id="destination" name="destination" autocomplete="address-level2" placeholder="Tokyo" required>
-          </label>
+          <div class="field place-field">
+            <label for="origin">Départ</label>
+            <div class="input-shell">
+              <input id="origin" name="origin" autocomplete="off" placeholder="Ex. Bruxelles" required aria-autocomplete="list" aria-controls="originSuggestions">
+              <div class="suggestions" id="originSuggestions" role="listbox" hidden></div>
+            </div>
+            <small class="field-help">Tape au moins 2 lettres, puis choisis la bonne ville.</small>
+          </div>
+          <div class="field place-field">
+            <label for="destination">Destination</label>
+            <div class="input-shell">
+              <input id="destination" name="destination" autocomplete="off" placeholder="Ex. Tokyo" required aria-autocomplete="list" aria-controls="destinationSuggestions">
+              <div class="suggestions" id="destinationSuggestions" role="listbox" hidden></div>
+            </div>
+            <small class="field-help">Ex. Tokyo, Paris, New York, Marrakech…</small>
+          </div>
         </div>
 
         <div class="field-grid two">
@@ -86,10 +94,14 @@
           </label>
         </div>
 
-        <label class="field">
-          <span>Escale <small>(optionnel)</small></span>
-          <input id="stopover" name="stopover" placeholder="Istanbul, Doha, Londres…">
-        </label>
+        <div class="field place-field">
+          <label for="stopover">Escale <small>(optionnel)</small></label>
+          <div class="input-shell">
+            <input id="stopover" name="stopover" autocomplete="off" placeholder="Ex. Istanbul" aria-autocomplete="list" aria-controls="stopoverSuggestions">
+            <div class="suggestions" id="stopoverSuggestions" role="listbox" hidden></div>
+          </div>
+          <small class="field-help">Ajoute la ville de correspondance si tu en as une.</small>
+        </div>
 
         <p class="form-error" id="formError" role="alert" hidden></p>
         <button class="primary-btn" type="submit" id="submitBtn">
@@ -181,13 +193,6 @@
           </div>
         </div>
         <div class="notes-grid" id="notesGrid"></div>
-        <div class="official-box">
-          <div>
-            <strong>Entrée, visa et sécurité</strong>
-            <p>TripCheck ne devine pas les règles d’entrée : elles changent selon la nationalité, le motif et les escales. Vérifie toujours la source officielle avant de réserver ou partir.</p>
-          </div>
-          <a id="officialTravelLink" href="https://diplomatie.belgium.be/fr/services/voyager-letranger/conseils-aux-voyageurs" target="_blank" rel="noopener noreferrer">Source officielle ↗</a>
-        </div>
       </section>
     </section>
   </main>
