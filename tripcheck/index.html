@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="fr-BE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b63f6">
+  <meta name="description" content="TripCheck transforme ton trajet en checklist de voyage claire et personnalisée.">
+  <title>TripCheck — Vérifie ton voyage avant de partir</title>
+  <link rel="preconnect" href="https://geocoding-api.open-meteo.com">
+  <link rel="preconnect" href="https://api.open-meteo.com">
+  <link rel="preconnect" href="https://restcountries.com">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Retour au launcher">
+      <span class="brand-icon" aria-hidden="true">✓</span>
+      <span>Trip<b>Check</b></span>
+    </a>
+    <a class="launcher-link" href="/">Launcher</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">AVANT DE PARTIR</p>
+        <h1>Ton voyage.<br><span>Vérifié en une page.</span></h1>
+        <p class="hero-text">Entre ton trajet et TripCheck prépare les infos essentielles, la météo disponible, ta checklist et une valise adaptée.</p>
+        <div class="hero-pills" aria-label="Fonctionnalités">
+          <span>✓ Sans compte</span>
+          <span>✓ Sauvegardé sur ton appareil</span>
+          <span>✓ Gratuit</span>
+        </div>
+      </div>
+
+      <form class="trip-form" id="tripForm">
+        <div class="form-heading">
+          <div>
+            <p class="eyebrow">NOUVEAU VOYAGE</p>
+            <h2>Où pars-tu ?</h2>
+          </div>
+          <span class="form-badge">2 min</span>
+        </div>
+
+        <div class="field-grid two">
+          <label class="field">
+            <span>Départ</span>
+            <input id="origin" name="origin" autocomplete="address-level2" placeholder="Bruxelles" required>
+          </label>
+          <label class="field">
+            <span>Destination</span>
+            <input id="destination" name="destination" autocomplete="address-level2" placeholder="Tokyo" required>
+          </label>
+        </div>
+
+        <div class="field-grid two">
+          <label class="field">
+            <span>Date de départ</span>
+            <input id="departDate" name="departDate" type="date" required>
+          </label>
+          <label class="field">
+            <span>Date de retour</span>
+            <input id="returnDate" name="returnDate" type="date" required>
+          </label>
+        </div>
+
+        <div class="field-grid two">
+          <label class="field">
+            <span>Nationalité</span>
+            <select id="nationality" name="nationality">
+              <option value="BE">Belgique</option>
+              <option value="FR">France</option>
+              <option value="NL">Pays-Bas</option>
+              <option value="LU">Luxembourg</option>
+              <option value="DE">Allemagne</option>
+              <option value="CH">Suisse</option>
+              <option value="GB">Royaume-Uni</option>
+              <option value="CA">Canada</option>
+              <option value="OTHER">Autre</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Expiration du passeport <small>(optionnel)</small></span>
+            <input id="passportExpiry" name="passportExpiry" type="date">
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Escale <small>(optionnel)</small></span>
+          <input id="stopover" name="stopover" placeholder="Istanbul, Doha, Londres…">
+        </label>
+
+        <p class="form-error" id="formError" role="alert" hidden></p>
+        <button class="primary-btn" type="submit" id="submitBtn">
+          <span>Vérifier mon voyage</span>
+          <span aria-hidden="true">→</span>
+        </button>
+        <p class="privacy-note">Aucune donnée personnelle n’est envoyée à TripCheck. Les recherches ville/pays utilisent des services publics externes.</p>
+      </form>
+    </section>
+
+    <section class="results" id="results" hidden aria-live="polite">
+      <div class="results-head">
+        <div>
+          <p class="eyebrow">TON TRIPCHECK</p>
+          <h2 id="tripTitle">Voyage</h2>
+          <p id="tripMeta" class="trip-meta"></p>
+        </div>
+        <div class="result-actions">
+          <button class="secondary-btn" type="button" id="shareBtn">Partager</button>
+          <button class="secondary-btn" type="button" id="printBtn">Imprimer</button>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <article class="score-card">
+          <div class="score-ring" id="scoreRing" style="--score:0">
+            <strong id="scoreValue">0%</strong>
+          </div>
+          <div>
+            <p class="eyebrow">PRÉPARATION</p>
+            <h3 id="scoreLabel">À préparer</h3>
+            <p id="scoreDetail">Coche les éléments au fur et à mesure.</p>
+          </div>
+        </article>
+
+        <article class="info-card destination-card">
+          <p class="eyebrow">DESTINATION</p>
+          <div class="destination-name">
+            <span id="countryFlag" class="flag" aria-hidden="true">🌍</span>
+            <div>
+              <h3 id="countryName">—</h3>
+              <p id="destinationResolved">—</p>
+            </div>
+          </div>
+          <div class="quick-facts" id="quickFacts"></div>
+        </article>
+      </div>
+
+      <div class="content-grid">
+        <section class="panel checklist-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">CHECKLIST</p>
+              <h3>Avant de partir</h3>
+            </div>
+            <span id="taskCounter" class="counter">0/0</span>
+          </div>
+          <div class="checklist" id="checklist"></div>
+        </section>
+
+        <div class="side-stack">
+          <section class="panel" id="weatherPanel">
+            <div class="panel-heading compact">
+              <div>
+                <p class="eyebrow">MÉTÉO</p>
+                <h3>Sur place</h3>
+              </div>
+            </div>
+            <div id="weatherContent" class="weather-content"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading compact">
+              <div>
+                <p class="eyebrow">VALISE</p>
+                <h3>À emporter</h3>
+              </div>
+            </div>
+            <div class="packing-list" id="packingList"></div>
+          </section>
+        </div>
+      </div>
+
+      <section class="panel travel-notes">
+        <div class="panel-heading compact">
+          <div>
+            <p class="eyebrow">À SAVOIR</p>
+            <h3>Infos pratiques</h3>
+          </div>
+        </div>
+        <div class="notes-grid" id="notesGrid"></div>
+        <div class="official-box">
+          <div>
+            <strong>Entrée, visa et sécurité</strong>
+            <p>TripCheck ne devine pas les règles d’entrée : elles changent selon la nationalité, le motif et les escales. Vérifie toujours la source officielle avant de réserver ou partir.</p>
+          </div>
+          <a id="officialTravelLink" href="https://diplomatie.belgium.be/fr/services/voyager-letranger/conseils-aux-voyageurs" target="_blank" rel="noopener noreferrer">Source officielle ↗</a>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <span>TripCheck</span>
+    <span>•</span>
+    <span>Un outil loouis.xyz</span>
+  </footer>
+</body>
+</html>
