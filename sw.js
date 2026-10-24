@@ -1,4 +1,4 @@
-const CACHE = 'loouis-launcher-v13';
+const CACHE = 'loouis-launcher-v14';
 const CORE = [
   '/', '/index.html', '/styles.css', '/app.js', '/manifest.webmanifest', '/logo.png', '/icon.svg', '/icon-192.png', '/icon-512.png',
   '/travel-tools.css',
@@ -8,7 +8,8 @@ const CORE = [
   '/hotelcheck/', '/hotelcheck/index.html',
   '/homecheck/', '/homecheck/index.html',
   '/traveldocs/', '/traveldocs/index.html',
-  '/citystarter/', '/citystarter/index.html'
+  '/citystarter/', '/citystarter/index.html',
+  '/onedaycheck/', '/onedaycheck/index.html'
 ];
 
 self.addEventListener('install', (event) => {
