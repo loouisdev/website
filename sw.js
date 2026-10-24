@@ -1,6 +1,7 @@
-const CACHE = 'loouis-launcher-v16';
+const CACHE = 'loouis-launcher-v17';
 const CORE = [
   '/', '/index.html', '/styles.css', '/app.js', '/manifest.webmanifest', '/logo.png', '/icon.svg', '/icon-192.png', '/icon-512.png',
+  '/legal.css', '/legal/', '/legal/index.html', '/privacy/', '/privacy/index.html', '/cookies/', '/cookies/index.html', '/terms/', '/terms/index.html',
   '/travel-tools.css', '/productivity-tools.css', '/sport-tools.css',
   '/tripcheck/', '/tripcheck/index.html', '/tripcheck/styles.css', '/tripcheck/app.js', '/tripcheck/tools.js', '/tripcheck/icon.svg',
   '/packcheck/', '/packcheck/index.html',
