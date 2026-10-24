@@ -10,11 +10,22 @@
     { name:'TravelDocs', category:'Voyage', description:'Prépare une checklist claire de tous les documents à vérifier et emporter.', href:'/traveldocs/', action:'Ouvrir' },
     { name:'CityStarter', category:'Voyage', description:'Comprends une destination en quelques secondes : langue, monnaie, heure, météo, conduite et infos pratiques.', href:'/citystarter/', action:'Ouvrir' },
     { name:'OneDayCheck', category:'Voyage', description:'Prépare une excursion d’une journée avec checklist, météo, transport, tenue et objets à ne pas oublier.', href:'/onedaycheck/', action:'Ouvrir' },
+
     { name:'FocusTimer', category:'Productivité', description:'Pomodoro simple avec sessions 25/50 minutes, pauses et historique local.', href:'/focustimer/', action:'Ouvrir' },
     { name:'TaskFlow', category:'Productivité', description:'Todo list avec priorité, deadline et statut À faire / En cours / Fait.', href:'/taskflow/', action:'Ouvrir' },
     { name:'DayPlan', category:'Productivité', description:'Ajoute tes tâches et leur durée, puis génère automatiquement le planning de ta journée.', href:'/dayplan/', action:'Ouvrir' },
     { name:'HabitCheck', category:'Productivité', description:'Habitudes quotidiennes à cocher avec séries de jours et sauvegarde locale.', href:'/habitcheck/', action:'Ouvrir' },
-    { name:'WeekPlan', category:'Productivité', description:'Organise ta semaine avec des objectifs par jour et suis ce qui est terminé.', href:'/weekplan/', action:'Ouvrir' }
+    { name:'WeekPlan', category:'Productivité', description:'Organise ta semaine avec des objectifs par jour et suis ce qui est terminé.', href:'/weekplan/', action:'Ouvrir' },
+
+    { name:'PaceCalc', category:'Sport', description:'Calcule allure/km, vitesse, chrono final et passages sur piste pour les distances d’athlétisme.', href:'/pacecalc/', action:'Ouvrir' },
+    { name:'SplitCheck', category:'Sport', description:'Calcule automatiquement les temps de passage tous les 100, 200, 400 m ou 1 km.', href:'/splitcheck/', action:'Ouvrir' },
+    { name:'RacePlan', category:'Sport', description:'Prépare une stratégie de course avec chrono cible, allure, départ et final.', href:'/raceplan/', action:'Ouvrir' },
+    { name:'TrackTimer', category:'Sport', description:'Chronomètre piste avec tours, splits, temps cumulés et meilleur tour.', href:'/tracktimer/', action:'Ouvrir' },
+    { name:'TrainingCheck', category:'Sport', description:'Checklist avant entraînement selon le type de séance : piste, footing, haies, sauts ou renforcement.', href:'/trainingcheck/', action:'Ouvrir' },
+    { name:'MeetCheck', category:'Sport', description:'Checklist compétition avec dossard, licence, pointes, chambre d’appel et timeline avant le départ.', href:'/meetcheck/', action:'Ouvrir' },
+    { name:'WarmUp', category:'Sport', description:'Construit un échauffement selon la discipline et le temps disponible.', href:'/warmup/', action:'Ouvrir' },
+    { name:'RecoveryCheck', category:'Sport', description:'Checklist de récupération après entraînement ou compétition : hydratation, repas, mobilité et sommeil.', href:'/recoverycheck/', action:'Ouvrir' },
+    { name:'RaceBag', category:'Sport', description:'Génère ton sac de compétition selon la discipline et adapte la liste à la météo disponible.', href:'/racebag/', action:'Ouvrir' }
   ];
 
   const grid = document.querySelector('#appGrid');
