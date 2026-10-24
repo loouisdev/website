@@ -2,7 +2,15 @@
   'use strict';
 
   // Les applications affichées dans le catalogue.
-  const apps = [];
+  const apps = [
+    {
+      name: 'TripCheck',
+      category: 'Voyage',
+      description: 'Vérifie ton voyage avant de partir : infos pays, météo disponible, checklist, score de préparation et valise personnalisée.',
+      href: '/tripcheck/',
+      action: 'Ouvrir'
+    }
+  ];
 
   const grid = document.querySelector('#appGrid');
   const search = document.querySelector('#searchInput');
