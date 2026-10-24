@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "Mes apps",
-  "short_name": "Mes apps",
-  "description": "Le catalogue de mes applications web.",
+  "name": "Loouis Launcher",
+  "short_name": "Loouis Launcher",
+  "description": "Le launcher de mes applications web.",
   "lang": "fr-BE",
   "start_url": "/",
   "scope": "/",
