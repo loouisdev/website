@@ -25,7 +25,15 @@
     { name:'MeetCheck', category:'Sport', description:'Checklist compétition avec dossard, licence, pointes, chambre d’appel et timeline avant le départ.', href:'/meetcheck/', action:'Ouvrir' },
     { name:'WarmUp', category:'Sport', description:'Construit un échauffement selon la discipline et le temps disponible.', href:'/warmup/', action:'Ouvrir' },
     { name:'RecoveryCheck', category:'Sport', description:'Checklist de récupération après entraînement ou compétition : hydratation, repas, mobilité et sommeil.', href:'/recoverycheck/', action:'Ouvrir' },
-    { name:'RaceBag', category:'Sport', description:'Génère ton sac de compétition selon la discipline et adapte la liste à la météo disponible.', href:'/racebag/', action:'Ouvrir' }
+    { name:'RaceBag', category:'Sport', description:'Génère ton sac de compétition selon la discipline et adapte la liste à la météo disponible.', href:'/racebag/', action:'Ouvrir' },
+
+    { name:'GroceryCheck', category:'Maison', description:'Liste de courses avec catégories, quantités et suivi des articles déjà achetés.', href:'/grocerycheck/', action:'Ouvrir' },
+    { name:'FridgeCheck', category:'Maison', description:'Inventaire du frigo et des placards avec dates saisies et priorités d’utilisation.', href:'/fridgecheck/', action:'Ouvrir' },
+    { name:'CleanPlan', category:'Maison', description:'Génère un plan de ménage selon les pièces, le niveau et le temps disponible.', href:'/cleanplan/', action:'Ouvrir' },
+    { name:'ChoreFlow', category:'Maison', description:'Gère les tâches ménagères récurrentes et leurs prochaines échéances.', href:'/choreflow/', action:'Ouvrir' },
+    { name:'StockCheck', category:'Maison', description:'Suit les produits de la maison et signale ceux qui passent sous le stock minimum.', href:'/stockcheck/', action:'Ouvrir' },
+    { name:'MoveCheck', category:'Maison', description:'Checklist de déménagement organisée de J-30 aux premiers jours dans le nouveau logement.', href:'/movecheck/', action:'Ouvrir' },
+    { name:'HouseReset', category:'Maison', description:'Checklist rapide pour remettre la maison en ordre avec plusieurs modes et un chrono.', href:'/housereset/', action:'Ouvrir' }
   ];
 
   const grid = document.querySelector('#appGrid');

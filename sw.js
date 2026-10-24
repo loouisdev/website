@@ -1,9 +1,10 @@
-const CACHE = 'loouis-launcher-v21';
+const CACHE = 'loouis-launcher-v22';
 const CORE = [
   '/', '/index.html', '/styles.css', '/app.js', '/manifest.webmanifest', '/logo.png', '/icon.svg', '/icon-192.png', '/icon-512.png',
   '/app-common.css', '/app-common.js',
   '/legal.css', '/legal/', '/legal/index.html', '/privacy/', '/privacy/index.html', '/cookies/', '/cookies/index.html', '/terms/', '/terms/index.html',
   '/travel-tools.css', '/productivity-tools.css', '/sport-tools.css',
+  '/house-tools.css',
   '/tripcheck/', '/tripcheck/index.html', '/tripcheck/styles.css', '/tripcheck/app.js', '/tripcheck/tools.js', '/tripcheck/icon.svg',
   '/packcheck/', '/packcheck/index.html', '/packcheck/app.js',
   '/weatherpack/', '/weatherpack/index.html', '/weatherpack/app.js',
@@ -25,7 +26,14 @@ const CORE = [
   '/meetcheck/', '/meetcheck/index.html', '/meetcheck/app.js',
   '/warmup/', '/warmup/index.html', '/warmup/app.js',
   '/recoverycheck/', '/recoverycheck/index.html', '/recoverycheck/app.js',
-  '/racebag/', '/racebag/index.html', '/racebag/app.js'
+  '/racebag/', '/racebag/index.html', '/racebag/app.js',
+  '/grocerycheck/', '/grocerycheck/index.html', '/grocerycheck/app.js',
+  '/fridgecheck/', '/fridgecheck/index.html', '/fridgecheck/app.js',
+  '/cleanplan/', '/cleanplan/index.html', '/cleanplan/app.js',
+  '/choreflow/', '/choreflow/index.html', '/choreflow/app.js',
+  '/stockcheck/', '/stockcheck/index.html', '/stockcheck/app.js',
+  '/movecheck/', '/movecheck/index.html', '/movecheck/app.js',
+  '/housereset/', '/housereset/index.html', '/housereset/app.js'
 ];
 
 self.addEventListener('install', (event) => {
