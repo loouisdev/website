@@ -50,6 +50,13 @@
       description: 'Comprends une destination en quelques secondes : langue, monnaie, heure, météo, conduite et infos pratiques.',
       href: '/citystarter/',
       action: 'Ouvrir'
+    },
+    {
+      name: 'OneDayCheck',
+      category: 'Voyage',
+      description: 'Prépare une excursion d’une journée avec checklist, météo, transport, tenue et objets à ne pas oublier.',
+      href: '/onedaycheck/',
+      action: 'Ouvrir'
     }
   ];
 
