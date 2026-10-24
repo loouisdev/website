@@ -1,4 +1,4 @@
-const CACHE = 'mes-apps-v9';
+const CACHE = 'loouis-launcher-v10';
 const CORE = [
   '/', '/index.html', '/styles.css', '/app.js', '/manifest.webmanifest', '/icon.svg', '/icon-192.png', '/icon-512.png',
   '/tripcheck/', '/tripcheck/index.html', '/tripcheck/styles.css', '/tripcheck/app.js', '/tripcheck/icon.svg'
