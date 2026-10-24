@@ -2,62 +2,19 @@
   'use strict';
 
   const apps = [
-    {
-      name: 'TripCheck',
-      category: 'Voyage',
-      description: 'Vérifie ton voyage avant de partir : infos pays, météo, checklist, score de préparation et raccourcis vers les autres outils.',
-      href: '/tripcheck/',
-      action: 'Ouvrir'
-    },
-    {
-      name: 'PackCheck',
-      category: 'Voyage',
-      description: 'Crée une checklist de valise adaptée à la durée et au type de voyage.',
-      href: '/packcheck/',
-      action: 'Ouvrir'
-    },
-    {
-      name: 'WeatherPack',
-      category: 'Voyage',
-      description: 'Prépare tes vêtements selon la météo disponible et la durée du séjour.',
-      href: '/weatherpack/',
-      action: 'Ouvrir'
-    },
-    {
-      name: 'HotelCheck',
-      category: 'Voyage',
-      description: 'Checklist avant l’arrivée, dans la chambre et avant de quitter ton hébergement.',
-      href: '/hotelcheck/',
-      action: 'Ouvrir'
-    },
-    {
-      name: 'HomeCheck',
-      category: 'Voyage',
-      description: 'Vérifie ta maison avant de partir : fenêtres, appareils, animaux, plantes et sécurité.',
-      href: '/homecheck/',
-      action: 'Ouvrir'
-    },
-    {
-      name: 'TravelDocs',
-      category: 'Voyage',
-      description: 'Prépare une checklist claire de tous les documents à vérifier et emporter.',
-      href: '/traveldocs/',
-      action: 'Ouvrir'
-    },
-    {
-      name: 'CityStarter',
-      category: 'Voyage',
-      description: 'Comprends une destination en quelques secondes : langue, monnaie, heure, météo, conduite et infos pratiques.',
-      href: '/citystarter/',
-      action: 'Ouvrir'
-    },
-    {
-      name: 'OneDayCheck',
-      category: 'Voyage',
-      description: 'Prépare une excursion d’une journée avec checklist, météo, transport, tenue et objets à ne pas oublier.',
-      href: '/onedaycheck/',
-      action: 'Ouvrir'
-    }
+    { name:'TripCheck', category:'Voyage', description:'Vérifie ton voyage avant de partir : infos pays, météo, checklist, score de préparation et raccourcis vers les autres outils.', href:'/tripcheck/', action:'Ouvrir' },
+    { name:'PackCheck', category:'Voyage', description:'Crée une checklist de valise adaptée à la durée et au type de voyage.', href:'/packcheck/', action:'Ouvrir' },
+    { name:'WeatherPack', category:'Voyage', description:'Prépare tes vêtements selon la météo disponible et la durée du séjour.', href:'/weatherpack/', action:'Ouvrir' },
+    { name:'HotelCheck', category:'Voyage', description:'Checklist avant l’arrivée, dans la chambre et avant de quitter ton hébergement.', href:'/hotelcheck/', action:'Ouvrir' },
+    { name:'HomeCheck', category:'Voyage', description:'Vérifie ta maison avant de partir : fenêtres, appareils, animaux, plantes et sécurité.', href:'/homecheck/', action:'Ouvrir' },
+    { name:'TravelDocs', category:'Voyage', description:'Prépare une checklist claire de tous les documents à vérifier et emporter.', href:'/traveldocs/', action:'Ouvrir' },
+    { name:'CityStarter', category:'Voyage', description:'Comprends une destination en quelques secondes : langue, monnaie, heure, météo, conduite et infos pratiques.', href:'/citystarter/', action:'Ouvrir' },
+    { name:'OneDayCheck', category:'Voyage', description:'Prépare une excursion d’une journée avec checklist, météo, transport, tenue et objets à ne pas oublier.', href:'/onedaycheck/', action:'Ouvrir' },
+    { name:'FocusTimer', category:'Productivité', description:'Pomodoro simple avec sessions 25/50 minutes, pauses et historique local.', href:'/focustimer/', action:'Ouvrir' },
+    { name:'TaskFlow', category:'Productivité', description:'Todo list avec priorité, deadline et statut À faire / En cours / Fait.', href:'/taskflow/', action:'Ouvrir' },
+    { name:'DayPlan', category:'Productivité', description:'Ajoute tes tâches et leur durée, puis génère automatiquement le planning de ta journée.', href:'/dayplan/', action:'Ouvrir' },
+    { name:'HabitCheck', category:'Productivité', description:'Habitudes quotidiennes à cocher avec séries de jours et sauvegarde locale.', href:'/habitcheck/', action:'Ouvrir' },
+    { name:'WeekPlan', category:'Productivité', description:'Organise ta semaine avec des objectifs par jour et suis ce qui est terminé.', href:'/weekplan/', action:'Ouvrir' }
   ];
 
   const grid = document.querySelector('#appGrid');
