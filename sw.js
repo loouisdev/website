@@ -1,7 +1,7 @@
-const CACHE = 'loouis-launcher-v14';
+const CACHE = 'loouis-launcher-v15';
 const CORE = [
   '/', '/index.html', '/styles.css', '/app.js', '/manifest.webmanifest', '/logo.png', '/icon.svg', '/icon-192.png', '/icon-512.png',
-  '/travel-tools.css',
+  '/travel-tools.css', '/productivity-tools.css',
   '/tripcheck/', '/tripcheck/index.html', '/tripcheck/styles.css', '/tripcheck/app.js', '/tripcheck/tools.js', '/tripcheck/icon.svg',
   '/packcheck/', '/packcheck/index.html',
   '/weatherpack/', '/weatherpack/index.html',
@@ -9,7 +9,12 @@ const CORE = [
   '/homecheck/', '/homecheck/index.html',
   '/traveldocs/', '/traveldocs/index.html',
   '/citystarter/', '/citystarter/index.html',
-  '/onedaycheck/', '/onedaycheck/index.html'
+  '/onedaycheck/', '/onedaycheck/index.html',
+  '/focustimer/', '/focustimer/index.html',
+  '/taskflow/', '/taskflow/index.html',
+  '/dayplan/', '/dayplan/index.html',
+  '/habitcheck/', '/habitcheck/index.html',
+  '/weekplan/', '/weekplan/index.html'
 ];
 
 self.addEventListener('install', (event) => {
