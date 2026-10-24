@@ -64,7 +64,7 @@
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   })[char]);
 
-  const iconMarkup = () => '<span class="tile-icon" aria-hidden="true">✦</span>';
+  const iconMarkup = () => '<span class="tile-icon" aria-hidden="true"><img src="/logo.png" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></span>';
   const categoryList = ['Tout', ...new Set(apps.map((app) => app.category))];
 
   function renderCategories() {
