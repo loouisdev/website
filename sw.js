@@ -1,4 +1,4 @@
-const CACHE = 'loouis-launcher-v12';
+const CACHE = 'loouis-launcher-v13';
 const CORE = [
   '/', '/index.html', '/styles.css', '/app.js', '/manifest.webmanifest', '/logo.png', '/icon.svg', '/icon-192.png', '/icon-512.png',
   '/travel-tools.css',
