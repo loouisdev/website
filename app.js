@@ -61,7 +61,61 @@
   let activeCategory = 'Tout';
 
   const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]);
-  const iconMarkup = () => '<span class="tile-icon" aria-hidden="true"><img src="/logo.png" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></span>';
+  const iconPaths = {
+    compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8 4.8-2.2Z"/>',
+    package:'<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="M3 8v8l9 5 9-5V8M12 13v8M7.5 5.5l9 5"/>',
+    cloud:'<path d="M20 16.2A4.8 4.8 0 0 0 18 7h-1.2A6 6 0 1 0 6 18h11a3 3 0 0 0 3-1.8Z"/><path d="m8 21 2-2m4 2 2-2"/>',
+    bed:'<path d="M3 18V6m0 9h18v3M3 11h18v4M7 11V8h5a3 3 0 0 1 3 3"/>',
+    house:'<path d="m3 10 9-7 9 7v10h-6v-6H9v6H3V10Z"/>',
+    file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h8"/>',
+    pin:'<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+    calendar:'<rect x="3" y="4" width="18" height="17"/><path d="M16 2v4M8 2v4M3 9h18m-13 5 2 2 4-4"/>',
+    timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6m-3 0v3"/>',
+    list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
+    repeat:'<path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3"/>',
+    gauge:'<path d="M20 13a8 8 0 1 0-16 0"/><path d="m12 13 4-4M5 17h14"/>',
+    route:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h2a4 4 0 0 0 4-4V9a4 4 0 0 1 4-4"/>',
+    flag:'<path d="M5 21V4m0 1c6-4 8 4 15 0v11c-7 4-9-4-15 0"/>',
+    stopwatch:'<circle cx="12" cy="14" r="8"/><path d="M12 10v4l3 2M10 2h4m-2 0v4m6 1 2-2"/>',
+    dumbbell:'<path d="M6 8v8m12-8v8M3 10v4m18-4v4M6 12h12"/>',
+    trophy:'<path d="M8 21h8m-4-4v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 7H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4"/>',
+    flame:'<path d="M12 22c4 0 7-3 7-7 0-3-2-5-4-7 0 3-2 4-2 4 0-4-2-7-4-10 0 5-4 8-4 13 0 4 3 7 7 7Z"/><path d="M12 22c-2 0-3-2-3-4s2-3 3-5c2 2 3 3 3 5s-1 4-3 4Z"/>',
+    heart:'<path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 8.8 2.8Z"/><path d="M3 12h4l2-3 3 7 2-4h7"/>',
+    basket:'<path d="m3 10 2 10h14l2-10H3ZM2 10h20M8 10l4-7 4 7"/>',
+    fridge:'<rect x="5" y="2" width="14" height="20"/><path d="M5 11h14M9 6v2m0 6v3"/>',
+    spray:'<path d="M7 8h10l1 13H6L7 8ZM9 8V5h7l2 3M13 5V3h5l2 2"/>',
+    boxes:'<path d="m3 7 6-4 6 4-6 4-6-4Zm6 4v7m6-11v7l6-4V3l-6 4Zm-6 7 6 4 6-4"/>',
+    truck:'<path d="M3 6h11v12H3zM14 10h4l3 4v4h-7z"/><circle cx="7" cy="19" r="2"/><circle cx="18" cy="19" r="2"/>',
+    qr:'<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM19 14h2v2h-2zM19 19h2v2h-2zM14 19h2v2h-2z"/>',
+    lock:'<rect x="4" y="10" width="16" height="11"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/>',
+    ruler:'<path d="M3 7 7 3l14 14-4 4L3 7Z"/><path d="m7 7 2-2m2 6 2-2m2 6 2-2"/>',
+    type:'<path d="M4 6V4h16v2M12 4v16m-4 0h8"/>',
+    shuffle:'<path d="m16 3 5 4-5 4M3 7h3a5 5 0 0 1 4 2l4 6a5 5 0 0 0 4 2h3m-5-14 5 4-5 4"/>',
+    percent:'<path d="m19 5-14 14"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>',
+    palette:'<path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1.7-3.1 1.8 1.8 0 0 1 1.5-2.9H18a3 3 0 0 0 3-3c0-5-4-9-9-9Z"/><path d="M7.5 11h.01M10 7.5h.01M15 7.5h.01"/>',
+    code:'<path d="m8 8-4 4 4 4m8-8 4 4-4 4m-2-11-4 14"/>',
+    clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    hash:'<path d="M5 9h14M4 15h14M10 3 8 21m8-18-2 18"/>',
+    fileSearch:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h8M14 2v6h6M14 2l6 6m-5 8a3 3 0 1 0 6 0 3 3 0 0 0-6 0Zm5 2 3 3"/>',
+    calendarClock:'<rect x="3" y="4" width="18" height="17"/><path d="M16 2v4M8 2v4M3 9h18m9 4v3l2 1"/>'
+  };
+  const appIcons = {
+    TripCheck:'compass',PackCheck:'package',WeatherPack:'cloud',HotelCheck:'bed',HomeCheck:'house',
+    TravelDocs:'file',CityStarter:'pin',OneDayCheck:'calendar',FocusTimer:'timer',TaskFlow:'list',
+    DayPlan:'calendar',HabitCheck:'repeat',WeekPlan:'calendar',PaceCalc:'gauge',SplitCheck:'route',
+    RacePlan:'flag',TrackTimer:'stopwatch',TrainingCheck:'dumbbell',MeetCheck:'trophy',WarmUp:'flame',
+    RecoveryCheck:'heart',RaceBag:'package',GroceryCheck:'basket',FridgeCheck:'fridge',CleanPlan:'spray',
+    ChoreFlow:'list',StockCheck:'boxes',MoveCheck:'truck',HouseReset:'house','QR Maker':'qr',
+    'Password Generator':'lock','Unit Converter':'ruler','Text Tools':'type','Random Picker':'shuffle',
+    'Number Tools':'percent','Color Tools':'palette','Timestamp Converter':'clock','Base64 Tool':'code',
+    'JSON Tools':'code','UUID Generator':'hash','URL Tools':'route','Hash Generator':'hash',
+    'Stopwatch+':'stopwatch','Counter':'percent','Clipboard Pad':'file','Date Calculator':'calendarClock',
+    'Aspect Ratio':'ruler','File Info':'fileSearch','Decision Maker':'shuffle','FontPair':'type'
+  };
+  const iconMarkup = (app) => {
+    const name = appIcons[app.name] || 'code';
+    return '<span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">' + (iconPaths[name] || iconPaths.code) + '</svg></span>';
+  };
   const categoryList = ['Tout', ...new Set(apps.map((app) => app.category))];
 
   function renderCategories() {
