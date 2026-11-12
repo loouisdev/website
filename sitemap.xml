@@ -2,34 +2,38 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://loouis.xyz/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://loouis.xyz/tripcheck/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://loouis.xyz/packcheck/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://loouis.xyz/weatherpack/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://loouis.xyz/hotelcheck/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://loouis.xyz/homecheck/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://loouis.xyz/traveldocs/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://loouis.xyz/citystarter/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://loouis.xyz/onedaycheck/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://loouis.xyz/focustimer/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://loouis.xyz/taskflow/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://loouis.xyz/dayplan/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://loouis.xyz/habitcheck/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://loouis.xyz/weekplan/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://loouis.xyz/packcheck/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://loouis.xyz/weatherpack/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://loouis.xyz/hotelcheck/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://loouis.xyz/homecheck/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://loouis.xyz/traveldocs/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://loouis.xyz/citystarter/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://loouis.xyz/onedaycheck/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://loouis.xyz/focustimer/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://loouis.xyz/taskflow/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://loouis.xyz/dayplan/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://loouis.xyz/habitcheck/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://loouis.xyz/weekplan/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://loouis.xyz/pacecalc/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://loouis.xyz/splitcheck/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://loouis.xyz/raceplan/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://loouis.xyz/tracktimer/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://loouis.xyz/trainingcheck/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://loouis.xyz/meetcheck/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://loouis.xyz/warmup/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://loouis.xyz/recoverycheck/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://loouis.xyz/racebag/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://loouis.xyz/grocerycheck/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://loouis.xyz/fridgecheck/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://loouis.xyz/cleanplan/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://loouis.xyz/choreflow/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://loouis.xyz/stockcheck/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://loouis.xyz/movecheck/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://loouis.xyz/housereset/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://loouis.xyz/splitcheck/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://loouis.xyz/raceplan/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://loouis.xyz/tracktimer/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://loouis.xyz/trainingcheck/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://loouis.xyz/meetcheck/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://loouis.xyz/warmup/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://loouis.xyz/recoverycheck/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://loouis.xyz/racebag/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://loouis.xyz/grocerycheck/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://loouis.xyz/fridgecheck/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://loouis.xyz/cleanplan/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://loouis.xyz/choreflow/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://loouis.xyz/stockcheck/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://loouis.xyz/movecheck/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://loouis.xyz/housereset/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://loouis.xyz/tools/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://loouis.xyz/fontpair/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://loouis.xyz/legal/</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://loouis.xyz/privacy/</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://loouis.xyz/cookies/</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://loouis.xyz/terms/</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
 </urlset>
