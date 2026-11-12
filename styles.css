@@ -315,3 +315,228 @@ h1 { margin: 0; color: var(--blue-950); font-size: clamp(36px, 4vw, 48px); line-
 .seo-directory-intro{max-width:760px;margin-bottom:24px}.seo-directory-intro h2{margin:6px 0 10px;font-size:clamp(1.35rem,3vw,1.8rem)}.seo-directory-intro p:last-child{color:var(--muted,#667085);line-height:1.65}
 .seo-directory-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}.seo-directory-group h3{margin:0 0 12px;font-size:1rem}.seo-directory-group ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}.seo-directory-group li{display:grid;gap:2px}.seo-directory-group a{font-weight:650;color:var(--text,#172033);text-decoration:underline;text-underline-offset:3px}.seo-directory-group span{font-size:.86rem;color:var(--muted,#667085);line-height:1.45}
 @media(max-width:600px){.seo-directory{padding:20px;margin-top:32px}}
+
+
+/* Shared Mint Paradise theme overrides */
+/* Mint Paradise — global visual theme for Loouis Launcher
+   Loaded after each page stylesheet so every tool shares one consistent identity. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  color-scheme: light;
+  --mint: #00B894;
+  --mint-bright: #00D6A3;
+  --mint-soft: #D8FFF0;
+  --mint-pale: #F5FFFA;
+  --mint-light: #A7F3D0;
+  --forest: #174C3C;
+  --forest-strong: #087F68;
+  --forest-soft: #E9FBF2;
+  --ink: #174C3C;
+  --text: #245C4D;
+  --muted: #638579;
+  --line: #CBEBDD;
+  --paper: #F5FFFA;
+  --bg: #F5FFFA;
+  --white: #FFFFFF;
+  --blue: #00B894;
+  --blue2: #00D6A3;
+  --blue-dark: #087F68;
+  --blue-950: #174C3C;
+  --blue-900: #175B49;
+  --blue-800: #087F68;
+  --blue-700: #00A982;
+  --blue-600: #00B894;
+  --blue-100: #D8FFF0;
+  --blue-50: #F0FFF8;
+  --blue-soft: #D8FFF0;
+  --d-ink: #174C3C;
+  --d-muted: #638579;
+  --d-line: #CBEBDD;
+  --d-bg: #F5FFFA;
+  --d-purple: #087F68;
+  --d-blue: #00B894;
+  --green: #087F68;
+  --shadow: 0 16px 42px rgba(23, 76, 60, .07);
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+}
+
+html { color-scheme: light; }
+body {
+  color: var(--text) !important;
+  background:
+    radial-gradient(ellipse at 92% 4%, rgba(167,243,208,.34), transparent 28rem),
+    var(--paper) !important;
+  font-family: Inter, "Segoe UI", system-ui, sans-serif !important;
+}
+h1, h2, h3, h4, h5, h6 {
+  color: var(--forest) !important;
+  font-family: Sora, Inter, sans-serif !important;
+}
+a { text-decoration-color: rgba(0,184,148,.45); }
+a:hover { color: var(--forest-strong); }
+:focus-visible {
+  outline: 3px solid rgba(0,184,148,.42) !important;
+  outline-offset: 3px;
+}
+::selection { background: var(--mint-soft); color: var(--forest); }
+
+/* Shared headers and navigation */
+.topbar, .sport-topbar, .tool-top, .p-top, .bar, .house-top,
+.legal-topbar, .d-topbar, .seo-tool-header {
+  background: rgba(255,255,255,.94) !important;
+  border-color: var(--line) !important;
+  box-shadow: 0 4px 20px rgba(23,76,60,.035) !important;
+  color: var(--forest) !important;
+}
+.brand, .sport-brand, .tool-brand, .p-brand, .house-brand,
+.legal-brand, .d-brand, .seo-tool-brand {
+  color: var(--forest) !important;
+}
+.brand b, .sport-brand b, .p-brand b, .d-brand b,
+.seo-tool-brand strong { color: var(--forest-strong) !important; }
+.back, .sport-back, .tool-back, .p-back, .house-back,
+.legal-home, .d-back, .seo-tool-header nav a {
+  color: var(--forest-strong) !important;
+}
+
+/* Home directory and catalogue */
+.heading-row, .legal-hero {
+  border-color: var(--line) !important;
+  background: linear-gradient(115deg, #E8FFF4 0%, #F7FFFB 58%, #D8FFF0 100%) !important;
+}
+.heading-row::after {
+  border-color: rgba(0,184,148,.2) !important;
+  box-shadow: 0 0 0 28px rgba(255,255,255,.28), 0 0 0 60px rgba(0,184,148,.055) !important;
+}
+.eyebrow, .guide-heading .eyebrow, .guide-device, .app-copy h2,
+.guide-card li::marker, .group-title, .schedule-time, .streak {
+  color: var(--forest-strong) !important;
+}
+h1 span, .sport-hero h1 span, .p-hero h1 span,
+.hero h1 span, .tool-hero h1 span, .house-hero h1 span {
+  color: var(--mint) !important;
+}
+.subtitle, .app-category, .app-description, .lead,
+.sport-lead, .muted, .p-back, .d-back {
+  color: var(--muted) !important;
+}
+.app-count, .category, .search, .search kbd,
+.guide-mark, .empty-icon {
+  border-color: var(--line) !important;
+  background: var(--forest-soft) !important;
+  color: var(--forest-strong) !important;
+}
+.category:hover { border-color: var(--mint) !important; background: #E4FFF3 !important; }
+.category.selected, .mode.active, .pill.active {
+  border-color: var(--mint) !important;
+  background: var(--mint) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 5px 14px rgba(0,184,148,.18) !important;
+}
+.app-card, .guide-card, .sport-card, .sport-panel, .sport-stat,
+.card, .panel, .tool-card, .d-card, .legal-card,
+.house-main .card, .house-main .panel, .seo-content, .seo-tool-related {
+  border-color: var(--line) !important;
+  background-color: var(--white) !important;
+  box-shadow: 0 8px 26px rgba(23,76,60,.045) !important;
+}
+.app-card:hover, .card:hover, .d-card:hover {
+  border-color: #8ADFC1 !important;
+  box-shadow: 0 14px 30px rgba(23,76,60,.09) !important;
+}
+.tile-icon, .tile-bwp, .empty-icon, .guide-mark, .d-upload-icon {
+  border-color: #B8EBD5 !important;
+  background: linear-gradient(145deg, #E9FFF4, #D8FFF0) !important;
+  color: var(--forest-strong) !important;
+}
+.tile-icon i, .tile-bwp i { background: var(--mint) !important; }
+.app-copy h2, .empty h2, .guide-heading h2 { color: var(--forest) !important; }
+.empty {
+  border-color: #A7DFC8 !important;
+  background: linear-gradient(135deg, #FFFFFF 45%, #F0FFF8) !important;
+}
+
+/* Buttons, chips and active controls */
+.open-app, .sport-btn, .tool-btn.primary, .btn.primary, .btn:not(.secondary):not(.danger):not(.ghost),
+.seo-tool-cta, .d-primary, .d-font-hero~.d-layout .d-primary {
+  border-color: var(--forest-strong) !important;
+  background: var(--forest-strong) !important;
+  color: #FFFFFF !important;
+}
+.open-app:hover, .sport-btn:hover, .tool-btn.primary:hover, .btn.primary:hover,
+.seo-tool-cta:hover, .d-primary:hover {
+  background: #066B59 !important;
+  border-color: #066B59 !important;
+}
+.secondary, .sport-btn.secondary, .tool-btn.secondary, .btn.secondary,
+.category, .pill, .badge, .d-secondary, .d-pill {
+  border-color: var(--line) !important;
+  background: var(--forest-soft) !important;
+  color: var(--forest-strong) !important;
+}
+.d-quiet, .tool-btn.ghost, .btn.ghost {
+  border-color: var(--line) !important;
+  background: #FFFFFF !important;
+  color: var(--forest) !important;
+}
+button, input, select, textarea { accent-color: var(--mint) !important; }
+input:focus, select:focus, textarea:focus,
+.sport-field input:focus, .sport-field select:focus, .sport-field textarea:focus,
+.field input:focus, .field select:focus, .d-field input:focus,
+.d-field select:focus, .d-field textarea:focus {
+  border-color: var(--mint) !important;
+  box-shadow: 0 0 0 3px rgba(0,184,148,.13) !important;
+}
+.search:focus-within { border-color: var(--mint) !important; box-shadow: 0 0 0 4px rgba(0,184,148,.1) !important; }
+input, select, textarea, .field input, .field select, .tool-field input,
+.tool-field select, .tool-field textarea {
+  border-color: var(--line);
+  color: var(--forest);
+}
+input::placeholder, textarea::placeholder { color: #82A99B; }
+
+/* Tool pages and result states */
+.sport-badge, .badge, .pill, .d-pill {
+  background: var(--mint-soft) !important;
+  color: var(--forest-strong) !important;
+}
+.sport-progress, .progress { background: #E3F5EC !important; }
+.sport-progress>i, .progress>i { background: var(--mint) !important; }
+.sport-check input, .item input[type=checkbox] { accent-color: var(--mint) !important; }
+.item.done { background: #F0FFF7 !important; border-color: #B8EBD5 !important; }
+.tool-output, .result-chip, .lap-row, .kv-row, .counter-row, .clip-card,
+.task-card, .column, .day, .stat, .fact, .weather-day, .sport-row,
+.sport-check, .item, .pill-row .pill, .d-preview, .d-pair-chip,
+.d-saved-item, .d-upload {
+  border-color: var(--line) !important;
+  background-color: #FBFFFD !important;
+}
+.tool-output { background: #F0FFF8 !important; }
+.tool-output-label, .sport-stat span, .fact span, .stat span { color: var(--muted) !important; }
+.tool-output-value, .sport-stat strong, .fact strong, .stat strong { color: var(--forest) !important; }
+.status-note[data-ok="1"], .d-contrast-result span { color: var(--forest-strong) !important; }
+.tool-toast { background: var(--forest) !important; color: #FFFFFF !important; }
+.d-hero, .d-font-hero {
+  background: linear-gradient(120deg, #D8FFF0 0%, #E9FFF5 58%, #C3F3DE 100%) !important;
+  color: var(--forest) !important;
+}
+.d-eyebrow, .d-font-hero .d-eyebrow,
+.d-hero h1, .d-hero h1 span, .d-font-hero h1 span,
+.d-hero p:not(.d-eyebrow) { color: var(--forest) !important; }
+.d-hero-mark { color: rgba(8,127,104,.18) !important; }
+.d-swatch span { color: var(--forest) !important; }
+.d-code { background: #174C3C !important; color: #E9FFF4 !important; }
+.d-pair-chip:hover { border-color: var(--mint) !important; background: #F0FFF8 !important; }
+.d-color-row input, .d-mini-btn { border-color: var(--line) !important; color: var(--forest) !important; }
+.seo-content-kicker, .seo-content a, .tool-seo-directory a { color: var(--forest-strong) !important; }
+.seo-content h2, .seo-content h3, .seo-faq summary { color: var(--forest) !important; }
+.seo-faq details { border-color: var(--line) !important; }
+.legal-hero h1, .legal-card h2, .legal-card h3 { color: var(--forest) !important; }
+.legal-nav a, .legal-note { border-color: var(--line) !important; background: var(--forest-soft) !important; color: var(--forest-strong) !important; }
+.legal-card a, .site-legal-footer a, .legal-footer a { color: var(--forest-strong) !important; }
+.site-legal-footer { border-color: var(--line) !important; background: #FFFFFF !important; color: var(--muted) !important; }
+.seo-tool-header nav a:hover, .legal-nav a:hover { background: var(--mint-soft) !important; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
