@@ -165,7 +165,7 @@
     const url = URL.createObjectURL(file), image = new Image();
     image.onload = () => {
       try {
-        const canvas = document.createElement('canvas'), width = Math.min(160, image.naturalWidth), height = Math.max(1, Math.round(image.naturalHeight * width / image.naturalWidth));
+        const canvas = document.createElement('canvas');\n        const scale = Math.min(1, 160 / image.naturalWidth, 160 / image.naturalHeight);\n        const width = Math.max(1, Math.round(image.naturalWidth * scale));\n        const height = Math.max(1, Math.round(image.naturalHeight * scale));
         canvas.width = width; canvas.height = height;
         const context = canvas.getContext('2d', { willReadFrequently: true }); context.drawImage(image, 0, 0, width, height);
         const pixels = context.getImageData(0, 0, width, height).data, buckets = new Map();

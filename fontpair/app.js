@@ -14,10 +14,14 @@
     { name: 'Polyvalent', heading: 'Poppins', body: 'Roboto', note: 'Adapté aux interfaces' }
   ];
   let fontLink;
+  let loadedFontKey = '';
   const quote = (value) => '"' + String(value).replace(/["\\]/g, '') + '"';
   function loadFonts() {
     const heading = $('#headingFont').value, body = $('#bodyFont').value;
     const unique = [...new Set([heading, body])];
+    const key = unique.join('|');
+    if (key === loadedFontKey) return;
+    loadedFontKey = key;
     if (fontLink) fontLink.remove();
     fontLink = document.createElement('link'); fontLink.rel = 'stylesheet';
     fontLink.href = 'https://fonts.googleapis.com/css2?' + unique.map((name) => 'family=' + encodeURIComponent(name).replace(/%20/g, '+') + ':wght@400;500;600;700').join('&') + '&display=swap';
