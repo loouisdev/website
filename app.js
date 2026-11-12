@@ -50,7 +50,6 @@
     { name:'Aspect Ratio', category:'Outils', description:'Calcule automatiquement largeur ou hauteur pour les ratios courants.', href:'/tools/#aspect-ratio' },
     { name:'File Info', category:'Outils', description:'Affiche nom, taille, type et SHA-256 d’un fichier sans l’envoyer sur un serveur.', href:'/tools/#file-info' },
     { name:'Decision Maker', category:'Outils', description:'Choisis une option aléatoire avec poids facultatifs.', href:'/tools/#decision-maker' },
-    { name:'PaletteStudio', category:'Design & Créativité', description:'Crée des palettes harmonieuses, extrait des couleurs depuis une image et vérifie le contraste WCAG.', href:'/palettestudio/' },
     { name:'FontPair', category:'Design & Créativité', description:'Trouve des associations de polices Google Fonts, prévisualise tes textes et exporte le CSS.', href:'/fontpair/' }
   ];
 
