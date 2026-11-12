@@ -1,4 +1,4 @@
-const STATIC_CACHE = 'loouis-static-v25';
+const STATIC_CACHE = 'loouis-static-v26';
 const API_CACHE = 'loouis-api-v1';
 const STATIC_PREFIX = 'loouis-static-';
 const API_LIMIT = 80;
@@ -7,7 +7,6 @@ const CORE = [
   '/', '/index.html', '/styles.css', '/app.js', '/manifest.webmanifest', '/logo.png', '/icon.svg', '/icon-192.png', '/icon-512.png',
   '/app-common.css', '/app-common.js',
   '/design-tools.css',
-  '/palettestudio/', '/palettestudio/index.html', '/palettestudio/app.js',
   '/fontpair/', '/fontpair/index.html', '/fontpair/app.js',
   '/legal.css', '/legal/', '/legal/index.html', '/privacy/', '/privacy/index.html', '/cookies/', '/cookies/index.html', '/terms/', '/terms/index.html',
   '/travel-tools.css', '/productivity-tools.css', '/sport-tools.css', '/house-tools.css', '/tools-suite.css', '/tools-suite.js', '/tools/', '/tools/index.html',
