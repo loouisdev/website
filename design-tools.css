@@ -267,3 +267,142 @@ input::placeholder, textarea::placeholder { color: #82A99B; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+
+
+/* Loouis — Neo-brutalist refresh: square corners, fine black outlines, crisp contrast. */
+:root {
+  color-scheme: light;
+  --mint: #B8F36B;
+  --mint-bright: #C8FF7A;
+  --mint-soft: #EAF8D8;
+  --mint-pale: #F7F6F0;
+  --mint-light: #DDF4BD;
+  --forest: #171717;
+  --forest-strong: #171717;
+  --forest-soft: #F1F0E9;
+  --ink: #171717;
+  --text: #20201D;
+  --muted: #66665F;
+  --line: #171717;
+  --paper: #F7F6F0;
+  --bg: #F7F6F0;
+  --white: #FFFFFF;
+  --blue: #171717;
+  --blue2: #B8F36B;
+  --blue-dark: #171717;
+  --blue-950: #171717;
+  --blue-900: #252520;
+  --blue-800: #33332D;
+  --blue-700: #171717;
+  --blue-600: #33332D;
+  --blue-100: #EAF8D8;
+  --blue-50: #F7F6F0;
+  --blue-soft: #EAF8D8;
+  --d-ink: #171717;
+  --d-muted: #66665F;
+  --d-line: #171717;
+  --d-bg: #F7F6F0;
+  --d-purple: #171717;
+  --d-blue: #171717;
+  --green: #171717;
+  --shadow: 2px 2px 0 #171717;
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+}
+html, body { color: var(--text) !important; background: var(--paper) !important; }
+body { background-image: none !important; }
+*, *::before, *::after { border-radius: 0 !important; }
+.topbar, .sport-topbar, .tool-top, .p-top, .bar, .house-top,
+.legal-topbar, .d-topbar, .seo-tool-header {
+  background: #FFFFFF !important;
+  border: 1px solid #171717 !important;
+  border-bottom: 1px solid #171717 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+.brand, .sport-brand, .tool-brand, .p-brand, .house-brand,
+.legal-brand, .d-brand, .seo-tool-brand,
+.brand b, .sport-brand b, .p-brand b, .d-brand b, .seo-tool-brand strong,
+h1, h2, h3, h4, h5, h6, .app-copy h2, .app-category { color: #171717 !important; }
+.heading-row, .legal-hero, .d-hero, .d-font-hero {
+  border: 1px solid #171717 !important;
+  background: #B8F36B !important;
+  box-shadow: 3px 3px 0 #171717 !important;
+}
+.heading-row::after { display: none !important; }
+.eyebrow, .guide-device, .guide-heading .eyebrow, .subtitle,
+.app-description, .lead, .sport-lead, .muted { color: #44443F !important; }
+.app-count, .category, .search, .search kbd, .guide-mark, .empty-icon,
+.secondary, .sport-btn.secondary, .tool-btn.secondary, .btn.secondary,
+.pill, .badge, .d-secondary, .d-pill {
+  border: 1px solid #171717 !important;
+  background: #FFFFFF !important;
+  color: #171717 !important;
+  box-shadow: none !important;
+}
+.search { background: #FFFFFF !important; }
+.search:focus-within, input:focus, select:focus, textarea:focus {
+  border-color: #171717 !important;
+  box-shadow: 2px 2px 0 #B8F36B !important;
+}
+.category:hover, .category.selected, .mode.active, .pill.active {
+  border: 1px solid #171717 !important;
+  background: #B8F36B !important;
+  color: #171717 !important;
+  box-shadow: 2px 2px 0 #171717 !important;
+}
+.app-card, .guide-card, .sport-card, .sport-panel, .sport-stat,
+.card, .panel, .tool-card, .d-card, .legal-card,
+.house-main .card, .house-main .panel, .seo-content, .seo-tool-related,
+.seo-directory, .seo-faq details {
+  border: 1px solid #171717 !important;
+  background: #FFFFFF !important;
+  box-shadow: 2px 2px 0 #171717 !important;
+}
+.app-card:hover, .card:hover, .d-card:hover {
+  transform: translate(-1px,-1px);
+  border-color: #171717 !important;
+  box-shadow: 3px 3px 0 #171717 !important;
+}
+.tile-icon, .tile-bwp, .empty-icon, .guide-mark, .d-upload-icon {
+  border: 1px solid #171717 !important;
+  background: #FFFFFF !important;
+  color: #171717 !important;
+  box-shadow: none !important;
+}
+.tile-icon img { display: none !important; }
+.open-app, .sport-btn, .tool-btn.primary, .btn.primary,
+.btn:not(.secondary):not(.danger):not(.ghost), .seo-tool-cta, .d-primary {
+  border: 1px solid #171717 !important;
+  background: #B8F36B !important;
+  color: #171717 !important;
+  box-shadow: 2px 2px 0 #171717 !important;
+}
+.open-app:hover, .sport-btn:hover, .tool-btn.primary:hover, .btn.primary:hover,
+.seo-tool-cta:hover, .d-primary:hover {
+  border-color: #171717 !important;
+  background: #C8FF7A !important;
+  color: #171717 !important;
+  box-shadow: 3px 3px 0 #171717 !important;
+}
+button, input, select, textarea, .field input, .field select,
+.tool-field input, .tool-field select, .tool-field textarea {
+  border-color: #171717 !important;
+  color: #171717 !important;
+  accent-color: #171717 !important;
+}
+input, select, textarea { background: #FFFFFF !important; }
+input::placeholder, textarea::placeholder { color: #77776F !important; }
+.tool-output, .result-chip, .lap-row, .kv-row, .counter-row, .clip-card,
+.task-card, .column, .day, .stat, .fact, .weather-day, .sport-row,
+.sport-check, .item, .d-preview, .d-pair-chip, .d-saved-item, .d-upload {
+  border-color: #171717 !important;
+  background: #F7F6F0 !important;
+}
+.tool-output { box-shadow: 2px 2px 0 #171717 !important; }
+.d-code { background: #171717 !important; color: #FFFFFF !important; }
+.seo-directory a, .seo-content a, .tool-seo-directory a,
+.legal-card a, .site-legal-footer a, .legal-footer a { color: #171717 !important; }
+.site-legal-footer { border-color: #171717 !important; background: #FFFFFF !important; }
+:focus-visible { outline: 2px solid #171717 !important; outline-offset: 3px !important; }
+::selection { background: #B8F36B !important; color: #171717 !important; }
