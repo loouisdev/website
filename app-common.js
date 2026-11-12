@@ -1,6 +1,18 @@
 (() => {
   'use strict';
 
+  // Vercel Web Analytics for this static HTML site.
+  if (!window.__loouisVercelAnalyticsLoaded) {
+    window.__loouisVercelAnalyticsLoaded = true;
+    window.va = window.va || function () {
+      (window.vaq = window.vaq || []).push(arguments);
+    };
+    const analyticsScript = document.createElement('script');
+    analyticsScript.defer = true;
+    analyticsScript.src = '/_vercel/insights/script.js';
+    document.head.appendChild(analyticsScript);
+  }
+
   document.querySelectorAll('a[target="_blank"]').forEach((link) => {
     const rel = new Set((link.getAttribute('rel') || '').split(/\s+/).filter(Boolean));
     rel.add('noopener');
