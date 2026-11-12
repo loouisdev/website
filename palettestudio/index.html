@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr-BE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#6d5ce7">
+  <meta name="description" content="Crée, ajuste et exporte des palettes de couleurs avec PaletteStudio.">
+  <title>PaletteStudio — Loouis Launcher</title>
+  <link rel="icon" href="/logo.png" type="image/png">
+  <link rel="stylesheet" href="/design-tools.css">
+  <link rel="stylesheet" href="/app-common.css">
+  <script src="./app.js" defer></script>
+  <script src="/app-common.js" defer></script>
+</head>
+<body>
+  <header class="d-topbar">
+    <a class="d-brand" href="/"><img src="/logo.png" alt=""><span>Loouis <b>Launcher</b></span></a>
+    <a class="d-back" href="/">Retour au catalogue</a>
+  </header>
+  <main class="d-main">
+    <section class="d-hero">
+      <div><p class="d-eyebrow">DESIGN & CRÉATIVITÉ</p><h1>Palette<span>Studio.</span></h1><p>Compose des palettes harmonieuses, récupère les couleurs d’une image et vérifie leur contraste avant de les utiliser.</p></div>
+      <div class="d-hero-mark" aria-hidden="true">◉</div>
+    </section>
+    <div class="d-layout">
+      <section class="d-card">
+        <div class="d-card-head"><div><p class="d-kicker">GÉNÉRATEUR</p><h2>Créer une palette</h2></div><span class="d-pill">100 % navigateur</span></div>
+        <div class="d-form-grid">
+          <label class="d-field"><span>Couleur de départ</span><span class="d-color-input"><input id="seedColor" type="color" value="#6d5ce7"><input id="seedHex" type="text" value="#6D5CE7" maxlength="7" spellcheck="false" aria-label="Code HEX de départ"></span></label>
+          <label class="d-field"><span>Harmonie</span><select id="harmony"><option value="analogous">Analogues</option><option value="complementary">Complémentaires</option><option value="triadic">Triadiques</option><option value="monochromatic">Monochromatiques</option><option value="split">Complémentaires divisées</option><option value="random">Surprise</option></select></label>
+          <label class="d-field"><span>Nombre de couleurs</span><select id="paletteSize"><option>3</option><option>4</option><option selected>5</option><option>6</option></select></label>
+          <button id="generate" class="d-btn d-primary" type="button">Générer une palette <span>↗</span></button>
+        </div>
+        <div id="palettePreview" class="d-palette" aria-live="polite"></div>
+        <div id="colorEditor" class="d-color-editor"></div>
+        <div class="d-actions"><button id="copyAll" class="d-btn d-secondary" type="button">Copier tous les HEX</button><button id="randomize" class="d-btn d-quiet" type="button">Autre variation ↻</button></div>
+      </section>
+      <section class="d-card">
+        <div class="d-card-head"><div><p class="d-kicker">EXTRACTION</p><h2>Depuis une image</h2></div><span class="d-icon">▧</span></div>
+        <p class="d-muted">Choisis une image : les couleurs dominantes sont extraites directement dans ton navigateur. Aucun fichier n’est envoyé.</p>
+        <label class="d-upload"><input id="imageFile" type="file" accept="image/*"><span class="d-upload-icon">＋</span><strong>Importer une image</strong><small>PNG, JPG, WebP · 12 Mo maximum</small></label>
+        <p id="imageStatus" class="d-status" aria-live="polite">En attente d’une image.</p>
+      </section>
+      <section class="d-card">
+        <div class="d-card-head"><div><p class="d-kicker">ACCESSIBILITÉ</p><h2>Contraste des couleurs</h2></div><span class="d-icon">◐</span></div>
+        <div class="d-form-grid d-form-two">
+          <label class="d-field"><span>Texte</span><span class="d-color-input"><input id="contrastText" type="color" value="#172033"><input id="contrastTextHex" type="text" value="#172033" maxlength="7"></span></label>
+          <label class="d-field"><span>Arrière-plan</span><span class="d-color-input"><input id="contrastBg" type="color" value="#FFFFFF"><input id="contrastBgHex" type="text" value="#FFFFFF" maxlength="7"></span></label>
+        </div>
+        <div id="contrastSample" class="d-contrast-sample"><strong>Un texte bien lisible</strong><span>Exemple de contraste entre le texte et son fond.</span></div>
+        <div class="d-contrast-result"><strong id="contrastRatio">16.00:1</strong><span id="contrastGrade">AAA · Conforme</span></div>
+        <p class="d-footnote">Références WCAG : AA ≥ 4,5:1 pour le texte normal et AAA ≥ 7:1. Pour le grand texte : 3:1 et 4,5:1.</p>
+      </section>
+      <section class="d-card">
+        <div class="d-card-head"><div><p class="d-kicker">EXPORT</p><h2>Récupérer ta palette</h2></div><span class="d-icon">⇩</span></div>
+        <div class="d-actions d-wrap"><button id="exportCss" class="d-btn d-primary" type="button">Copier le CSS</button><button id="exportJson" class="d-btn d-secondary" type="button">Copier le JSON</button></div>
+        <textarea id="exportOutput" class="d-code" rows="6" readonly aria-label="Code exporté" placeholder="Le code de ta palette apparaîtra ici."></textarea>
+        <div class="d-save-row"><label class="d-field"><span>Nom de la palette</span><input id="paletteName" type="text" maxlength="48" placeholder="Ex. Identité de marque"></label><button id="savePalette" class="d-btn d-secondary" type="button">Enregistrer</button></div>
+        <div class="d-card-head d-saved-head"><div><p class="d-kicker">BIBLIOTHÈQUE LOCALE</p><h2>Mes palettes</h2></div><span id="savedCount" class="d-pill">0 sauvegardée</span></div>
+        <div id="savedPalettes" class="d-saved-list"><p class="d-muted">Tes palettes enregistrées apparaîtront ici.</p></div>
+      </section>
+    </div>
+    <p class="d-disclaimer">PaletteStudio fonctionne sans compte. Tes palettes restent enregistrées dans le stockage local de ce navigateur.</p>
+  </main>
+  <footer class="app-legal-footer"></footer>
+</body>
+</html>

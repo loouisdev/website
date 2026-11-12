@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr-BE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#176a9a">
+  <meta name="description" content="Trouve et prévisualise de bonnes associations de polices avec FontPair.">
+  <title>FontPair — Loouis Launcher</title>
+  <link rel="icon" href="/logo.png" type="image/png">
+  <link rel="stylesheet" href="/design-tools.css">
+  <link rel="stylesheet" href="/app-common.css">
+  <script src="./app.js" defer></script>
+  <script src="/app-common.js" defer></script>
+</head>
+<body>
+  <header class="d-topbar">
+    <a class="d-brand" href="/"><img src="/logo.png" alt=""><span>Loouis <b>Launcher</b></span></a>
+    <a class="d-back" href="/">Retour au catalogue</a>
+  </header>
+  <main class="d-main">
+    <section class="d-hero d-font-hero">
+      <div><p class="d-eyebrow">DESIGN & CRÉATIVITÉ</p><h1>Font<span>Pair.</span></h1><p>Associe deux polices, teste ton contenu en direct et récupère le CSS prêt à intégrer à ton site.</p></div>
+      <div class="d-hero-mark" aria-hidden="true">Aa</div>
+    </section>
+    <div class="d-layout">
+      <section class="d-card">
+        <div class="d-card-head"><div><p class="d-kicker">ASSOCIATIONS</p><h2>Choisir une combinaison</h2></div><span class="d-pill">Google Fonts</span></div>
+        <div id="pairSuggestions" class="d-pair-suggestions"></div>
+        <div class="d-form-grid d-form-two">
+          <label class="d-field"><span>Police des titres</span><select id="headingFont"><option>Playfair Display</option><option>DM Sans</option><option>Montserrat</option><option>Space Grotesk</option><option>Oswald</option><option>Lora</option><option>Poppins</option><option>Roboto</option><option>Nunito Sans</option><option>Merriweather</option><option>Source Sans 3</option><option>Inter</option></select></label>
+          <label class="d-field"><span>Police du corps</span><select id="bodyFont"><option>DM Sans</option><option>Inter</option><option>Source Sans 3</option><option>Roboto</option><option>Nunito Sans</option><option>Lora</option><option>Merriweather</option><option>Montserrat</option><option>Poppins</option><option>Playfair Display</option><option>Space Grotesk</option><option>Oswald</option></select></label>
+        </div>
+        <div class="d-preview">
+          <div class="d-preview-meta"><span>APERÇU EN DIRECT</span><span id="fontLoadStatus">Chargement des polices à la demande</span></div>
+          <label class="d-field"><span>Ton titre</span><input id="titleText" type="text" maxlength="100" value="Donne vie à tes idées"></label>
+          <label class="d-field"><span>Ton paragraphe</span><textarea id="bodyText" rows="3" maxlength="500" >Une bonne typographie rend un contenu plus clair, plus agréable à lire et donne immédiatement une personnalité à ton projet.</textarea></label>
+          <div class="d-type-sample"><h2 id="previewTitle">Donne vie à tes idées</h2><p id="previewBody">Une bonne typographie rend un contenu plus clair, plus agréable à lire et donne immédiatement une personnalité à ton projet.</p><a href="#fontControls" id="previewLink">Découvrir le projet →</a></div>
+        </div>
+        <div id="fontControls" class="d-form-grid d-form-two d-control-grid">
+          <label class="d-field"><span>Taille du titre <output id="titleSizeValue">40 px</output></span><input id="titleSize" type="range" min="24" max="64" value="40"></label>
+          <label class="d-field"><span>Taille du texte <output id="bodySizeValue">16 px</output></span><input id="bodySize" type="range" min="13" max="22" value="16"></label>
+          <label class="d-field"><span>Graisse du titre</span><select id="titleWeight"><option value="400">Regular</option><option value="500">Medium</option><option value="600" selected>Semi-bold</option><option value="700">Bold</option></select></label>
+          <label class="d-field"><span>Graisse du texte</span><select id="bodyWeight"><option value="400" selected>Regular</option><option value="500">Medium</option><option value="600">Semi-bold</option></select></label>
+        </div>
+      </section>
+      <section class="d-card">
+        <div class="d-card-head"><div><p class="d-kicker">EXPORT</p><h2>Utiliser cette association</h2></div><span class="d-icon">⇩</span></div>
+        <p class="d-muted">Le code contient l’import Google Fonts ainsi que les variables CSS pour les titres et le corps du texte.</p>
+        <textarea id="fontCss" class="d-code" rows="9" readonly aria-label="CSS généré"></textarea>
+        <div class="d-actions d-wrap"><button id="copyFontCss" class="d-btn d-primary" type="button">Copier le CSS</button><button id="downloadFontCss" class="d-btn d-secondary" type="button">Télécharger .css</button></div>
+        <div class="d-card-head d-saved-head"><div><p class="d-kicker">FAVORIS</p><h2>Mes associations</h2></div><button id="savePair" class="d-btn d-secondary" type="button">＋ Enregistrer</button></div>
+        <div id="savedPairs" class="d-saved-list"><p class="d-muted">Enregistre tes associations préférées sur cet appareil.</p></div>
+      </section>
+    </div>
+    <p class="d-disclaimer">FontPair utilise une sélection de Google Fonts. Une connexion Internet est nécessaire pour charger les polices web ; l’aperçu conserve une police système de remplacement en cas de déconnexion.</p>
+  </main>
+  <footer class="app-legal-footer"></footer>
+</body>
+</html>
