@@ -1,4 +1,4 @@
-const STATIC_CACHE = 'loouis-static-v29';
+const STATIC_CACHE = 'loouis-static-v30';
 const API_CACHE = 'loouis-api-v1';
 const STATIC_PREFIX = 'loouis-static-';
 const API_LIMIT = 80;
