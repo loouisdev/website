@@ -956,3 +956,224 @@ body :not(button):not(button *):not(.open-app):not(.sport-btn):not(.tool-btn):no
   filter: none !important;
   text-decoration-color: inherit !important;
 }
+
+
+
+/* LOOUIS DESIGN RESET — new mint palette and Uiverse-inspired square buttons */
+:root {
+  --palette-white: #FEFDFD;
+  --palette-light: #A6F2D1;
+  --palette-background: #D3FCF4;
+  --palette-primary: #01B897;
+  --palette-dark: #068266;
+  --ink: #068266;
+  --text: #068266;
+  --muted: #068266;
+  --line: #A6F2D1;
+  --paper: #D3FCF4;
+  --bg: #D3FCF4;
+  --white: #FEFDFD;
+  --mint: #01B897;
+  --mint-soft: #A6F2D1;
+  --forest: #068266;
+  --forest-strong: #068266;
+  --shadow: none;
+}
+html, body {
+  color: #068266 !important;
+  background: #D3FCF4 !important;
+  background-image: none !important;
+}
+body, body * {
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+body {
+  color: #068266 !important;
+}
+.topbar, .sport-topbar, .tool-top, .p-top, .bar, .house-top,
+.legal-topbar, .d-topbar, .seo-tool-header {
+  background: #FEFDFD !important;
+  border-color: #A6F2D1 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+.heading-row, .legal-hero, .d-hero, .d-font-hero,
+.hero-banner, .tool-hero-banner {
+  background: #A6F2D1 !important;
+  border-color: #068266 !important;
+  box-shadow: none !important;
+}
+.heading-row::before, .heading-row::after { display: none !important; }
+.app-card, .guide-card, .sport-card, .sport-panel, .sport-stat,
+.card, .panel, .tool-card, .d-card, .legal-card,
+.house-main .card, .house-main .panel, .seo-content,
+.seo-tool-related, .seo-directory, .seo-faq details,
+.install-guide, .empty, .tool-output, .result-chip, .lap-row,
+.kv-row, .counter-row, .clip-card, .task-card, .column, .day,
+.stat, .fact, .weather-day, .sport-row, .sport-check, .item,
+.d-preview, .d-pair-chip, .d-saved-item, .d-upload {
+  background: #FEFDFD !important;
+  border-color: #A6F2D1 !important;
+  box-shadow: none !important;
+}
+.tile-icon, .tile-bwp, .empty-icon, .guide-mark, .d-upload-icon,
+.app-count, .category, .search, .search kbd, .pill, .badge,
+.hero-pills span, .chip, .check-option {
+  background: #A6F2D1 !important;
+  border-color: #068266 !important;
+  color: #068266 !important;
+  box-shadow: none !important;
+}
+h1,h2,h3,h4,h5,h6,p,li,label,small,strong,b,
+.brand,.sport-brand,.tool-brand,.p-brand,.house-brand,
+.legal-brand,.d-brand,.seo-tool-brand,.app-copy h2,
+.subtitle,.muted,.lead,.app-description,.app-category {
+  color: #068266 !important;
+}
+a { color: #068266 !important; }
+a:hover:not(.open-app):not(.sport-btn):not(.tool-btn):not(.btn):not(.seo-tool-cta):not(.d-primary):not(.legal-home):not(.back):not(.tool-back) {
+  color: #068266 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+.app-card:hover, .card:hover, .panel:hover, .tool-card:hover,
+.d-card:hover, .guide-card:hover, .sport-card:hover,
+.sport-panel:hover, .sport-stat:hover, .legal-card:hover,
+.seo-content:hover, .seo-tool-related:hover, .seo-directory:hover,
+.install-guide:hover, .tile-icon:hover, .tile-bwp:hover,
+.category:hover, .pill:hover, .badge:hover, .chip:hover,
+input:hover, select:hover, textarea:hover {
+  background-color: inherit !important;
+  border-color: #A6F2D1 !important;
+  color: inherit !important;
+  box-shadow: none !important;
+  transform: none !important;
+  filter: none !important;
+}
+button, a.open-app, a.sport-btn, a.tool-btn, a.btn,
+a.seo-tool-cta, a.d-primary, a.legal-home, a.back, a.tool-back,
+.open-app, .sport-btn, .tool-btn, .btn, .seo-tool-cta, .d-primary,
+.legal-home, .back, .tool-back, [role="button"] {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 44px !important;
+  padding: 12px 22px 12px 48px !important;
+  overflow: visible !important;
+  border: 2px solid #068266 !important;
+  border-radius: 0 !important;
+  background: #FEFDFD !important;
+  color: #068266 !important;
+  font-weight: 700 !important;
+  letter-spacing: .05em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  cursor: pointer;
+  transition: background-color .3s ease, color .3s ease, border-color .3s ease !important;
+}
+.open-app, .sport-btn, .tool-btn.primary, .btn.primary,
+.btn:not(.secondary):not(.danger):not(.ghost),
+.seo-tool-cta, .d-primary {
+  background: #A6F2D1 !important;
+}
+button::before, .open-app::before, .sport-btn::before,
+.tool-btn::before, .btn::before, .seo-tool-cta::before,
+.d-primary::before, .legal-home::before, .back::before, .tool-back::before,
+[role="button"]::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 14px !important;
+  top: 50% !important;
+  width: 25px !important;
+  height: 2px !important;
+  background: #068266 !important;
+  transform: translateY(-50%) !important;
+  transition: width .3s ease, background-color .3s ease !important;
+  box-shadow: none !important;
+}
+button::after, .open-app::after, .sport-btn::after,
+.tool-btn::after, .btn::after, .seo-tool-cta::after,
+.d-primary::after, .legal-home::after, .back::after, .tool-back::after,
+[role="button"]::after {
+  content: "" !important;
+  position: absolute !important;
+  top: -2px !important;
+  left: 9px !important;
+  width: 25px !important;
+  height: 2px !important;
+  background: #D3FCF4 !important;
+  transition: width .35s ease, left .3s ease !important;
+  box-shadow: none !important;
+}
+button:hover, .open-app:hover, .sport-btn:hover, .tool-btn:hover,
+.btn:hover, .seo-tool-cta:hover, .d-primary:hover,
+.legal-home:hover, .back:hover, .tool-back:hover, [role="button"]:hover {
+  background: #068266 !important;
+  border-color: #068266 !important;
+  color: #FEFDFD !important;
+  box-shadow: none !important;
+}
+button:hover *, .open-app:hover *, .sport-btn:hover *,
+.tool-btn:hover *, .btn:hover *, .seo-tool-cta:hover *,
+.d-primary:hover *, .legal-home:hover *, .back:hover *, .tool-back:hover * {
+  color: #FEFDFD !important;
+}
+button:hover::before, .open-app:hover::before, .sport-btn:hover::before,
+.tool-btn:hover::before, .btn:hover::before, .seo-tool-cta:hover::before,
+.d-primary:hover::before, .legal-home:hover::before, .back:hover::before,
+.tool-back:hover::before, [role="button"]:hover::before {
+  width: 15px !important;
+  background: #FEFDFD !important;
+}
+button:hover::after, .open-app:hover::after, .sport-btn:hover::after,
+.tool-btn:hover::after, .btn:hover::after, .seo-tool-cta:hover::after,
+.d-primary:hover::after, .legal-home:hover::after, .back:hover::after,
+.tool-back:hover::after, [role="button"]:hover::after {
+  left: -2px !important;
+  width: 0 !important;
+}
+button:disabled, .btn:disabled, .tool-btn:disabled {
+  cursor: not-allowed !important;
+  opacity: .55 !important;
+}
+button:focus-visible, .open-app:focus-visible, .sport-btn:focus-visible,
+.tool-btn:focus-visible, .btn:focus-visible, .seo-tool-cta:focus-visible,
+.d-primary:focus-visible, .legal-home:focus-visible, .back:focus-visible,
+.tool-back:focus-visible {
+  outline: 2px solid #01B897 !important;
+  outline-offset: 4px !important;
+}
+input, select, textarea, .field input, .field select,
+.tool-field input, .tool-field select, .tool-field textarea {
+  border-color: #A6F2D1 !important;
+  border-radius: 0 !important;
+  background: #FEFDFD !important;
+  color: #068266 !important;
+  box-shadow: none !important;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: #01B897 !important;
+  outline: 2px solid #01B897 !important;
+  outline-offset: 1px !important;
+  box-shadow: none !important;
+}
+input::placeholder, textarea::placeholder { color: #068266 !important; opacity: .7; }
+button, input, select, textarea { accent-color: #01B897 !important; }
+.tool-output, .d-code, pre, code {
+  background: #068266 !important;
+  color: #FEFDFD !important;
+  border-color: #068266 !important;
+}
+.tool-output *, .d-code *, pre *, code * { color: #FEFDFD !important; }
+body svg { color: #068266 !important; }
+body svg [stroke]:not([stroke="none"]) { stroke: currentColor !important; }
+body svg [fill]:not([fill="none"]) { fill: currentColor !important; }
+body *::before, body *::after {
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
