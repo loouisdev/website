@@ -1,6 +1,18 @@
 (() => {
   'use strict';
 
+  // Vercel Speed Insights for this static HTML site.
+  if (!window.__loouisVercelSpeedInsightsLoaded) {
+    window.__loouisVercelSpeedInsightsLoaded = true;
+    window.si = window.si || function () {
+      (window.siq = window.siq || []).push(arguments);
+    };
+    const speedInsightsScript = document.createElement('script');
+    speedInsightsScript.defer = true;
+    speedInsightsScript.src = '/_vercel/speed-insights/script.js';
+    document.head.appendChild(speedInsightsScript);
+  }
+
   // Vercel Web Analytics for this static HTML site.
   if (!window.__loouisVercelAnalyticsLoaded) {
     window.__loouisVercelAnalyticsLoaded = true;
