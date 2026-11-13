@@ -868,3 +868,22 @@ body svg [fill]:not([fill="none"]) { fill: currentColor !important; }
 .app-category, .eyebrow, .subtitle, .muted, .stats-line, .fine-print {
   font-size: .9rem !important;
 }
+
+
+
+/* Keep decorative pseudo-elements inside the five-colour palette. */
+body *::before, body *::after {
+  background-image: none !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+.open-app::before, .sport-btn::before, .tool-btn.primary::before,
+.btn.primary::before, .seo-tool-cta::before, .d-primary::before {
+  background-color: #068266 !important;
+}
+.open-app:hover::before, .sport-btn:hover::before,
+.tool-btn.primary:hover::before, .btn.primary:hover::before,
+.seo-tool-cta:hover::before, .d-primary:hover::before {
+  background-color: #FEFDFD !important;
+}
