@@ -552,7 +552,6 @@ button.fancy::after {
   width: 23px !important;
   height: 2px !important;
   background: #D3FCF4 !important;
-  box-shadow: 0 calc(100% + 40px) 0 #D3FCF4 !important;
   transition: width .3s ease, left .3s ease !important;
 }
 .open-app:hover, .sport-btn:hover, .tool-btn.primary:hover,
