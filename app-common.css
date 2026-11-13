@@ -912,3 +912,48 @@ input:hover, select:hover, textarea:hover, a:hover,
   border-color: inherit !important;
   color: inherit !important;
 }
+
+
+/* Final interaction fix: only actual buttons and button-like links have hover feedback. */
+a:not(.open-app):not(.sport-btn):not(.tool-btn):not(.btn):not(.seo-tool-cta):not(.d-primary):not(.legal-home):not(.back):not(.tool-back):hover {
+  color: inherit !important;
+  background-color: transparent !important;
+  border-color: inherit !important;
+  box-shadow: none !important;
+  transform: none !important;
+  filter: none !important;
+  text-decoration-color: inherit !important;
+}
+.app-card:hover, .card:hover, .panel:hover, .tool-card:hover,
+.d-card:hover, .guide-card:hover, .sport-card:hover,
+.sport-panel:hover, .sport-stat:hover, .legal-card:hover,
+.seo-content:hover, .seo-tool-related:hover, .seo-directory:hover,
+.install-guide:hover, .tile-icon:hover, .tile-bwp:hover,
+.category:hover, .pill:hover, .badge:hover, .chip:hover,
+input:hover, select:hover, textarea:hover,
+[role="button"]:not(button):not(.open-app):not(.sport-btn):not(.tool-btn):not(.btn):not(.seo-tool-cta):not(.d-primary):hover,
+[tabindex]:not(button):not(.open-app):not(.sport-btn):not(.tool-btn):not(.btn):not(.seo-tool-cta):not(.d-primary):hover {
+  transform: none !important;
+  filter: none !important;
+  box-shadow: none !important;
+  background-color: inherit !important;
+  border-color: inherit !important;
+  color: inherit !important;
+}
+button, .open-app, .sport-btn, .tool-btn, .btn,
+.seo-tool-cta, .d-primary, .legal-home, .back, .tool-back {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .16s ease, color .16s ease, border-color .16s ease !important;
+}
+button:disabled, .btn:disabled, .tool-btn:disabled {
+  cursor: not-allowed;
+  opacity: .6;
+}
+button:focus-visible, .open-app:focus-visible, .sport-btn:focus-visible,
+.tool-btn:focus-visible, .btn:focus-visible, .seo-tool-cta:focus-visible,
+.d-primary:focus-visible, .legal-home:focus-visible, .back:focus-visible,
+.tool-back:focus-visible {
+  outline: 2px solid #01B897 !important;
+  outline-offset: 3px !important;
+}
