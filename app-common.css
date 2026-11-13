@@ -957,3 +957,15 @@ button:focus-visible, .open-app:focus-visible, .sport-btn:focus-visible,
   outline: 2px solid #01B897 !important;
   outline-offset: 3px !important;
 }
+
+
+/* Strict hover reset: no visual state change on cards, links, fields or decorative elements. */
+body :not(button):not(button *):not(.open-app):not(.sport-btn):not(.tool-btn):not(.btn):not(.seo-tool-cta):not(.d-primary):not(.legal-home):not(.back):not(.tool-back):hover {
+  background-color: inherit !important;
+  color: inherit !important;
+  border-color: inherit !important;
+  box-shadow: none !important;
+  transform: none !important;
+  filter: none !important;
+  text-decoration-color: inherit !important;
+}
