@@ -832,3 +832,70 @@ input[type="checkbox"], input[type="radio"] {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+
+
+/* Final palette lock: every visible foreground, border and surface uses one of the five brand colours. */
+body * {
+  background-color: transparent !important;
+}
+body, html { background-color: #D3FCF4 !important; }
+.topbar, .sport-topbar, .tool-top, .p-top, .bar, .house-top,
+.legal-topbar, .d-topbar, .seo-tool-header,
+.search, input, select, textarea,
+.app-card, .guide-card, .sport-card, .sport-panel, .sport-stat,
+.card, .panel, .tool-card, .d-card, .legal-card,
+.seo-content, .seo-tool-related, .seo-directory, .seo-faq details,
+.install-guide, .empty, .result-chip, .lap-row, .kv-row, .counter-row,
+.clip-card, .task-card, .column, .day, .stat, .fact, .weather-day,
+.sport-row, .sport-check, .item, .d-preview, .d-pair-chip,
+.d-saved-item, .d-upload, .app-count {
+  background: #FEFDFD !important;
+}
+.heading-row, .legal-hero, .d-hero, .d-font-hero,
+.tile-icon, .tile-bwp, .empty-icon, .guide-mark,
+.category, .pill, .badge, .hero-pills span, .chip, .check-option,
+.tool-output {
+  background: #A6F2D1 !important;
+}
+.category.selected, .mode.active, .pill.active, .tab.active {
+  background: #01B897 !important;
+  color: #FEFDFD !important;
+}
+button, .open-app, .sport-btn, .tool-btn, .btn, .seo-tool-cta,
+.d-primary, .legal-home, .back, .tool-back {
+  background: #FEFDFD !important;
+  color: #068266 !important;
+}
+.open-app, .sport-btn, .tool-btn.primary, .btn.primary,
+.btn:not(.secondary):not(.danger):not(.ghost), .seo-tool-cta, .d-primary {
+  background: #A6F2D1 !important;
+}
+button:hover, .open-app:hover, .sport-btn:hover, .tool-btn:hover,
+.btn:hover, .seo-tool-cta:hover, .d-primary:hover,
+.legal-home:hover, .back:hover, .tool-back:hover {
+  background: #068266 !important;
+  color: #FEFDFD !important;
+}
+.tool-output, .d-code, pre, code {
+  background: #068266 !important;
+  color: #FEFDFD !important;
+}
+body svg { color: #068266 !important; }
+body svg [stroke]:not([stroke="none"]) { stroke: currentColor !important; }
+body svg [fill]:not([fill="none"]) { fill: currentColor !important; }
+.legal-wrap, .store, .tool-main, .p-main, .house-main {
+  color: #068266 !important;
+  line-height: 1.65 !important;
+}
+.legal-card p, .legal-card li, .legal-card td,
+.legal-card th, .legal-card a {
+  font-size: 1rem !important;
+  line-height: 1.7 !important;
+}
+.legal-card h2 { margin-bottom: 12px !important; }
+.app-copy h2 { font-size: 1.05rem !important; }
+.app-description { font-size: .95rem !important; line-height: 1.55 !important; }
+.app-category, .eyebrow, .subtitle, .muted, .stats-line, .fine-print {
+  font-size: .9rem !important;
+}
