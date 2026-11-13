@@ -887,3 +887,28 @@ body *::before, body *::after {
 .seo-tool-cta:hover::before, .d-primary:hover::before {
   background-color: #FEFDFD !important;
 }
+
+
+
+/* Hover policy: only interactive buttons react visually to pointer hover. */
+body *:not(button):not(.open-app):not(.sport-btn):not(.tool-btn):not(.btn):not(.seo-tool-cta):not(.d-primary):not(.legal-home):not(.back):not(.tool-back):hover {
+  transform: none !important;
+  filter: none !important;
+  outline-color: inherit !important;
+  text-decoration-color: inherit !important;
+}
+.app-card:hover, .card:hover, .panel:hover, .tool-card:hover,
+.d-card:hover, .guide-card:hover, .sport-card:hover,
+.sport-panel:hover, .sport-stat:hover, .legal-card:hover,
+.seo-content:hover, .seo-tool-related:hover, .seo-directory:hover,
+.install-guide:hover, .tile-icon:hover, .tile-bwp:hover,
+.category:hover, .pill:hover, .badge:hover, .chip:hover,
+input:hover, select:hover, textarea:hover, a:hover,
+[role="button"]:not(button):hover, [tabindex]:not(button):hover {
+  transform: none !important;
+  filter: none !important;
+  box-shadow: none !important;
+  background-color: inherit !important;
+  border-color: inherit !important;
+  color: inherit !important;
+}
