@@ -112,10 +112,7 @@
     'Stopwatch+':'stopwatch','Counter':'percent','Clipboard Pad':'file','Date Calculator':'calendarClock',
     'Aspect Ratio':'ruler','File Info':'fileSearch','Decision Maker':'shuffle','FontPair':'type'
   };
-  const iconMarkup = (app) => {
-    const name = appIcons[app.name] || 'code';
-    return '<span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">' + (iconPaths[name] || iconPaths.code) + '</svg></span>';
-  };
+  const iconMarkup = () => '<span class="tile-icon" aria-hidden="true"><img src="/logo.png" alt="" width="62" height="62" loading="lazy" decoding="async"></span>';
   const categoryList = ['Tout', ...new Set(apps.map((app) => app.category))];
 
   function renderCategories() {
