@@ -1797,3 +1797,52 @@ body *::before, body *::after {
     grid-template-columns: minmax(0, 1fr) !important;
   }
 }
+
+/* Website — boutons simples et cohérents */
+:where(button, input[type="button"], input[type="submit"], input[type="reset"], .btn, .tool-btn, .open-app, .seo-tool-cta, .d-primary, [role="button"]) {
+  border-radius: 0 !important;
+  background: #00B894 !important;
+  border: 1px solid #087F68 !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  transform: none !important;
+  filter: none !important;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease !important;
+}
+
+:where(button, input[type="button"], input[type="submit"], input[type="reset"], .btn, .tool-btn, .open-app, .seo-tool-cta, .d-primary, [role="button"]):hover:not(:disabled):not([aria-disabled="true"]) {
+  background: #087F68 !important;
+  border-color: #087F68 !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+:where(button, input[type="button"], input[type="submit"], input[type="reset"], .btn, .tool-btn, .open-app, .seo-tool-cta, .d-primary, [role="button"]):active:not(:disabled):not([aria-disabled="true"]) {
+  background: #066653 !important;
+  border-color: #066653 !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+:where(button, input[type="button"], input[type="submit"], input[type="reset"], .btn, .tool-btn, .open-app, .seo-tool-cta, .d-primary, [role="button"]):focus-visible {
+  outline: 2px solid #087F68 !important;
+  outline-offset: 3px !important;
+}
+
+/* Désactive les décorations animées des anciens boutons */
+button.fancy::before,
+button.fancy::after {
+  display: none !important;
+  content: none !important;
+  transition: none !important;
+}
+
+:where(button, input[type="button"], input[type="submit"], input[type="reset"], .btn, .tool-btn, .open-app, .seo-tool-cta, .d-primary, [role="button"]):disabled,
+:where(button, input[type="button"], input[type="submit"], input[type="reset"], .btn, .tool-btn, .open-app, .seo-tool-cta, .d-primary, [role="button"])[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
