@@ -15,10 +15,7 @@
 
 /* Shared Mint Paradise theme overrides */
 /* Mint Paradise — global visual theme for Loouis Launcher
-   Loaded after each page stylesheet so every tool shares one consistent identity. */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
-
-:root {
+   Loaded after each page stylesheet so every tool shares one consistent identity. */:root {
   color-scheme: light;
   --mint: #00B894;
   --mint-bright: #00D6A3;
@@ -1614,3 +1611,47 @@ button.fancy:hover::before { width: 1.5625rem !important; }
 button.fancy:hover .top-key { width: 1.5625rem !important; left: 0.625rem !important; }
 button.fancy:hover .bottom-key-1 { width: 1.5625rem !important; right: 1.875rem !important; }
 button.fancy:hover .bottom-key-2 { width: 0.625rem !important; right: 0.625rem !important; }
+
+
+/* Accessibility and contextual navigation improvements */
+:root {
+  --muted: #365E50;
+  --d-muted: #365E50;
+  --forest-strong: #066B59;
+}
+.app-breadcrumb {
+  max-width: 1100px;
+  margin: 0 auto 14px;
+  padding: 10px 20px 0;
+  color: #365E50;
+  font-size: .86rem;
+  line-height: 1.5;
+}
+.app-breadcrumb a {
+  color: #075B49 !important;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.app-breadcrumb [aria-current="page"] { color: #365E50; }
+.subtitle, .app-category, .app-description, .lead, .sport-lead, .muted,
+.tool-output-label, .sport-stat span, .fact span, .stat span {
+  color: #365E50 !important;
+}
+h1 span, .sport-hero h1 span, .p-hero h1 span, .hero h1 span,
+.tool-hero h1 span, .house-hero h1 span {
+  color: #066B59 !important;
+}
+.app-count, .category, .search, .search kbd, .guide-mark, .empty-icon {
+  color: #075B49 !important;
+}
+.category.selected, .mode.active, .pill.active {
+  border-color: #066B59 !important;
+  background: #066B59 !important;
+  color: #FFFFFF !important;
+}
+.app-legal-footer, .related-tools p { color: #365E50; }
+@media (max-width: 700px) {
+  .app-breadcrumb { padding: 8px 14px 0; margin-bottom: 10px; font-size: .82rem; }
+  .related-tools { margin: 20px 14px 36px; padding: 20px; }
+}

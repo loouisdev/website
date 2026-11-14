@@ -1918,3 +1918,23 @@ button.fancy:hover::before { width: 1.5625rem !important; }
 button.fancy:hover .top-key { width: 1.5625rem !important; left: 0.625rem !important; }
 button.fancy:hover .bottom-key-1 { width: 1.5625rem !important; right: 1.875rem !important; }
 button.fancy:hover .bottom-key-2 { width: 0.625rem !important; right: 0.625rem !important; }
+
+
+/* WCAG AA text contrast for the mint palette */
+:root { --muted: #365E50; }
+.subtitle, .app-category, .app-description, .lead, .muted {
+  color: #365E50 !important;
+}
+.app-count, .category, .search, .search kbd, .guide-mark, .empty-icon,
+.pill, .badge, .chip, .check-option {
+  color: #075B49 !important;
+}
+.category.selected, .mode.active, .pill.active, .tab.active {
+  border-color: #066B59 !important;
+  background: #066B59 !important;
+  color: #FFFFFF !important;
+}
+.hero h1 span, .tool-hero h1 span, .sport-hero h1 span,
+.p-hero h1 span, .house-hero h1 span {
+  color: #066B59 !important;
+}
