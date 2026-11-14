@@ -1322,3 +1322,95 @@ body *::before, body *::after {
   cursor: not-allowed !important;
   opacity: .55 !important;
 }
+
+
+/* RESPONSIVE DEVICE SUPPORT — Loouis Launcher */
+@media (max-width: 1024px) {
+  img, video, canvas, iframe { max-width: 100%; }
+  main, .main, .tool-main, .sport-main, .legal-wrap, .container,
+  .page-container, .site-main { max-width: 100%; }
+  .hero, .sport-hero, .tool-hero, .content-grid, .dashboard-grid,
+  .split-layout, .layout-grid { grid-template-columns: minmax(0,1fr) !important; }
+  .field-grid.two, .sport-grid.two, .form-grid.two, .tool-grid.two,
+  .two-column, .two-cols { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+  .card-grid, .apps-grid, .tools-grid, .launcher-grid, .features-grid,
+  .guide-grid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+  pre, .tool-output, .code-output, .table-wrap, .horizontal-scroll {
+    max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+  }
+}
+@media (max-width: 700px) {
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { min-width: 0; max-width: 100%; overflow-x: hidden; }
+  main, .main, .tool-main, .sport-main, .legal-wrap, .container,
+  .page-container, .site-main, .content, .wrapper, .wrap {
+    width: calc(100% - 28px) !important; max-width: 100% !important;
+    margin-left: auto; margin-right: auto;
+  }
+  .topbar, .sport-topbar, .tool-top, .legal-topbar, .site-header,
+  .navbar, .header-inner {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    min-height: 56px; padding: 10px 14px !important;
+  }
+  .brand, .sport-brand, .tool-brand, .legal-brand { min-width: 0; max-width: 72%; }
+  .launcher-link, .sport-back, .tool-back, .legal-home {
+    font-size: 13px; white-space: normal; max-width: 100%;
+  }
+  h1 { font-size: clamp(1.8rem, 8vw, 2.65rem) !important; line-height: 1.08 !important; overflow-wrap: anywhere; }
+  h2 { font-size: clamp(1.35rem, 6vw, 1.9rem) !important; line-height: 1.15 !important; }
+  .hero, .sport-hero, .tool-hero, .legal-hero {
+    display: grid; grid-template-columns: minmax(0,1fr) !important; gap: 18px;
+  }
+  .field-grid, .form-grid, .sport-grid, .tool-grid, .grid,
+  .card-grid, .apps-grid, .tools-grid, .launcher-grid, .features-grid,
+  .guide-grid, .seo-directory-grid {
+    grid-template-columns: minmax(0,1fr) !important;
+  }
+  .field-grid.two, .sport-grid.two, .form-grid.two, .tool-grid.two,
+  .two-column, .two-cols { grid-template-columns: minmax(0,1fr) !important; }
+  .field, .sport-field, .tool-field { width: 100%; min-width: 0; }
+  input:not([type=checkbox]):not([type=radio]):not([type=range]),
+  select, textarea {
+    box-sizing: border-box; width: 100%; max-width: 100%; min-width: 0;
+    min-height: 44px; font-size: 16px !important;
+  }
+  textarea { min-height: 110px; }
+  button, .btn, .tool-btn, .sport-btn, .open-app, .seo-tool-cta,
+  .d-primary, .fancy { min-height: 44px; max-width: 100%; touch-action: manipulation; }
+  .sport-btn, .tool-btn, .btn, .open-app, .d-primary { white-space: normal; }
+  .stats, .sport-stats, .stat-grid, .metrics-grid, .result-grid,
+  .result-stats, .output-grid {
+    display: grid; grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 10px;
+  }
+  .stat, .sport-stat, .metric, .stat-card { min-width: 0; padding: 12px; }
+  .stat strong, .sport-stat strong { font-size: clamp(1.1rem,5vw,1.6rem); overflow-wrap: anywhere; }
+  .card, .panel, .tool-card, .sport-card, .legal-card, .guide-card {
+    min-width: 0; max-width: 100%; padding: 16px !important;
+  }
+  .hero-pills, .hero-badges, .quick-actions, .toolbar, .filter-row,
+  .tabs, .button-row, .legal-nav {
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .site-legal-footer, footer, .footer-inner {
+    display: flex; flex-wrap: wrap; gap: 10px 14px; padding: 20px 14px;
+  }
+  .modal, .dialog, .popover {
+    width: calc(100vw - 24px) !important; max-width: calc(100vw - 24px) !important;
+    max-height: calc(100dvh - 24px); overflow: auto;
+  }
+  .table-wrap, .horizontal-scroll, .calendar-wrap, .code-wrap,
+  pre, .tool-output, .d-code {
+    max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+  }
+  table { min-width: 560px; }
+  canvas, svg { max-width: 100%; }
+  img { height: auto; }
+}
+@media (max-width: 390px) {
+  main, .main, .tool-main, .sport-main, .legal-wrap, .container,
+  .page-container, .site-main, .content, .wrapper, .wrap {
+    width: calc(100% - 22px) !important;
+  }
+  .stats, .sport-stats, .stat-grid, .metrics-grid, .result-grid,
+  .result-stats, .output-grid { grid-template-columns: minmax(0,1fr) !important; }
+}
