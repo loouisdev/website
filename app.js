@@ -51,6 +51,21 @@
     { name:'File Info', category:'Outils', description:'Affiche nom, taille, type et SHA-256 d’un fichier sans l’envoyer sur un serveur.', href:'/tools/file-analyzer/' },
     { name:'Decision Maker', category:'Outils', description:'Choisis une option aléatoire avec poids facultatifs.', href:'/tools/random-decision-maker/' },
     { name:'FontPair', category:'Design & Créativité', description:'Trouve des associations de polices Google Fonts, prévisualise tes textes et exporte le CSS.', href:'/fontpair/' },
+    { name:'TipCalc', category:'Quotidien', description:'Calcule un pourboire, le total et la répartition de l’addition entre plusieurs personnes.', href:'/tipcalc/' },
+    { name:'DiscountCalc', category:'Quotidien', description:'Calcule le prix après réduction et le montant économisé.', href:'/discountcalc/' },
+    { name:'TimeZoneCalc', category:'Voyage', description:'Compare l’heure actuelle dans plusieurs villes et fuseaux horaires.', href:'/timezonecalc/' },
+    { name:'RecipeScaler', category:'Quotidien', description:'Adapte les quantités d’une recette selon le nombre de portions souhaité.', href:'/recipescaler/' },
+    { name:'TextDiff', category:'Outils', description:'Compare deux textes ligne par ligne pour repérer les ajouts et suppressions.', href:'/textdiff/' },
+    { name:'ColorPicker', category:'Design & Créativité', description:'Extrait une palette et prélève les couleurs d’une image localement.', href:'/colorpicker/' },
+    { name:'ScreenTest', category:'Informatique', description:'Affiche des motifs de couleur et une grille pour inspecter visuellement un écran.', href:'/screentest/' },
+    { name:'KeyboardTest', category:'Informatique', description:'Teste les touches du clavier et affiche les frappes détectées.', href:'/keyboardtest/' },
+    { name:'MouseTest', category:'Informatique', description:'Teste les boutons de la souris, les clics, la molette et les coordonnées.', href:'/mousetest/' },
+    { name:'AudioTest', category:'Informatique', description:'Teste le microphone et la sortie audio de l’appareil.', href:'/audiotest/' },
+    { name:'ImageConverter', category:'Outils', description:'Convertit des images en PNG, JPEG ou WebP sans téléversement.', href:'/imageconverter/' },
+    { name:'QRScanner', category:'Outils', description:'Scanne un QR code avec la caméra ou depuis une image.', href:'/qrscanner/' },
+    { name:'MetadataViewer', category:'Informatique', description:'Affiche les informations et dimensions d’un fichier image.', href:'/metadataviewer/' },
+    { name:'HTMLPreview', category:'Informatique', description:'Édite du HTML et CSS avec un aperçu isolé en direct.', href:'/htmlpreview/' },
+    { name:'ReactionTest', category:'Sport', description:'Mesure ton temps de réaction sur cinq essais.', href:'/reactiontest/' },
     { name:'Projet de jeu', category:'Jeux', description:'Un nouveau jeu est en préparation. Son développement est assuré par un développeur externe.', project:true, href:null }
   ];
 
@@ -111,7 +126,7 @@
     'Number Tools':'percent','Color Tools':'palette','Timestamp Converter':'clock','Base64 Tool':'code',
     'JSON Tools':'code','UUID Generator':'hash','URL Tools':'route','Hash Generator':'hash',
     'Stopwatch+':'stopwatch','Counter':'percent','Clipboard Pad':'file','Date Calculator':'calendarClock',
-    'Aspect Ratio':'ruler','File Info':'fileSearch','Decision Maker':'shuffle','FontPair':'type','Projet de jeu':'gamepad'
+    'Aspect Ratio':'ruler','File Info':'fileSearch','Decision Maker':'shuffle','FontPair':'type','TipCalc':'percent','DiscountCalc':'percent','TimeZoneCalc':'clock','RecipeScaler':'basket','TextDiff':'type','ColorPicker':'palette','ScreenTest':'monitor','KeyboardTest':'keyboard','MouseTest':'mouse','AudioTest':'audio-lines','ImageConverter':'image','QRScanner':'scan-qr','MetadataViewer':'file-search','HTMLPreview':'code','ReactionTest':'timer','Projet de jeu':'gamepad'
   };
   const iconMarkup = () => '<span class="tile-icon" aria-hidden="true"><img src="/logo.png" alt="" width="62" height="62" loading="lazy" decoding="async"></span>';
   const categoryList = ['Tout', ...new Set(apps.map((app) => app.category))];
