@@ -133,7 +133,7 @@
     grid.innerHTML = visible.map((app) => {
       const isProject = app.project === true;
       const projectBadges = isProject
-        ? '<div class="project-badges"><span class="project-badge">EN COURS DE DÉVELOPPEMENT</span><span class="project-badge">PAR UN DEV EXTERNE</span></div>'
+        ? '<div class="project-badges"><span class="project-badge">DÉVELOPPEMENT EXTERNE</span></div>'
         : '';
       const action = app.href
         ? `<a class="open-app" href="${escapeHtml(app.href)}" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir ${escapeHtml(app.name)}">Ouvrir</a>`
