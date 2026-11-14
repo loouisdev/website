@@ -1,10 +1,10 @@
-const STATIC_CACHE = 'loouis-static-v32';
+const STATIC_CACHE = 'loouis-static-v31';
 const API_CACHE = 'loouis-api-v1';
 const STATIC_PREFIX = 'loouis-static-';
 const API_LIMIT = 80;
 
 const CORE = [
-  '/', '/index.html', '/styles.css', '/app.js', '/manifest.webmanifest', '/logo.svg', '/icon.svg', '/logo.svg',
+  '/', '/index.html', '/styles.css', '/app.js', '/manifest.webmanifest', '/logo.png', '/icon.svg', '/icon-192.png', '/icon-512.png', '/logo.png',
   '/app-common.css', '/app-common.js',
   '/design-tools.css',
   '/fontpair/', '/fontpair/index.html', '/fontpair/app.js',
