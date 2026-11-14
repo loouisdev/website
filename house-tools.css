@@ -1463,3 +1463,13 @@ button.fancy::after {
   opacity: 0.55;
 }
 
+/* Boutons : aucun effet animé, changement de couleur instantané */
+:where(button, input[type="button"], input[type="submit"], input[type="reset"], .btn, .tool-btn, .open-app, .seo-tool-cta, .d-primary, [role="button"]),
+:where(button, input[type="button"], input[type="submit"], input[type="reset"], .btn, .tool-btn, .open-app, .seo-tool-cta, .d-primary, [role="button"]):hover,
+:where(button, input[type="button"], input[type="submit"], input[type="reset"], .btn, .tool-btn, .open-app, .seo-tool-cta, .d-primary, [role="button"]):active,
+button.fancy::before,
+button.fancy::after {
+  transition: none !important;
+  animation: none !important;
+}
+
