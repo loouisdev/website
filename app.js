@@ -50,7 +50,8 @@
     { name:'Aspect Ratio', category:'Outils', description:'Calcule automatiquement largeur ou hauteur pour les ratios courants.', href:'/tools/aspect-ratio-calculator/' },
     { name:'File Info', category:'Outils', description:'Affiche nom, taille, type et SHA-256 d’un fichier sans l’envoyer sur un serveur.', href:'/tools/file-analyzer/' },
     { name:'Decision Maker', category:'Outils', description:'Choisis une option aléatoire avec poids facultatifs.', href:'/tools/random-decision-maker/' },
-    { name:'FontPair', category:'Design & Créativité', description:'Trouve des associations de polices Google Fonts, prévisualise tes textes et exporte le CSS.', href:'/fontpair/' }
+    { name:'FontPair', category:'Design & Créativité', description:'Trouve des associations de polices Google Fonts, prévisualise tes textes et exporte le CSS.', href:'/fontpair/' },
+    { name:'Projet de jeu', category:'Jeux', description:'Un nouveau jeu est en préparation. Son développement est assuré par un développeur externe.', project:true, href:null }
   ];
 
   const grid = document.querySelector('#appGrid');
@@ -110,7 +111,7 @@
     'Number Tools':'percent','Color Tools':'palette','Timestamp Converter':'clock','Base64 Tool':'code',
     'JSON Tools':'code','UUID Generator':'hash','URL Tools':'route','Hash Generator':'hash',
     'Stopwatch+':'stopwatch','Counter':'percent','Clipboard Pad':'file','Date Calculator':'calendarClock',
-    'Aspect Ratio':'ruler','File Info':'fileSearch','Decision Maker':'shuffle','FontPair':'type'
+    'Aspect Ratio':'ruler','File Info':'fileSearch','Decision Maker':'shuffle','FontPair':'type','Projet de jeu':'gamepad'
   };
   const iconMarkup = () => '<span class="tile-icon" aria-hidden="true"><img src="/logo.png" alt="" width="62" height="62" loading="lazy" decoding="async"></span>';
   const categoryList = ['Tout', ...new Set(apps.map((app) => app.category))];
@@ -129,7 +130,16 @@
       const matchesQuery = `${app.name} ${app.category} ${app.description}`.toLocaleLowerCase('fr-BE').includes(query);
       return matchesCategory && matchesQuery;
     });
-    grid.innerHTML = visible.map((app) => `<article class="app-card"><div class="card-main">${iconMarkup(app)}<div class="app-copy"><h2>${escapeHtml(app.name)}</h2><p class="app-category">${escapeHtml(app.category)}</p></div><a class="open-app" href="${escapeHtml(app.href)}" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir ${escapeHtml(app.name)}">Ouvrir</a></div><p class="app-description">${escapeHtml(app.description)}</p></article>`).join('');
+    grid.innerHTML = visible.map((app) => {
+      const isProject = app.project === true;
+      const projectBadges = isProject
+        ? '<div class="project-badges"><span class="project-badge">EN COURS DE DÉVELOPPEMENT</span><span class="project-badge">PAR UN DEV EXTERNE</span></div>'
+        : '';
+      const action = app.href
+        ? `<a class="open-app" href="${escapeHtml(app.href)}" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir ${escapeHtml(app.name)}">Ouvrir</a>`
+        : '<span class="project-coming-soon">Bientôt disponible</span>';
+      return `<article class="app-card${isProject ? ' app-card-project' : ''}"><div class="card-main">${iconMarkup(app)}<div class="app-copy"><h2>${escapeHtml(app.name)}</h2><p class="app-category">${escapeHtml(app.category)}</p>${projectBadges}</div>${action}</div><p class="app-description">${escapeHtml(app.description)}</p></article>`;
+    }).join('');
     empty.hidden = visible.length !== 0;
     appCount.textContent = `${visible.length} ${visible.length > 1 ? 'applications' : 'application'}`;
   }
