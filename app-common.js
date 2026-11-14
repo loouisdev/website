@@ -86,6 +86,7 @@
   const appLabels = Object.fromEntries(
     Object.entries(appDirectory).map(([slug, details]) => [slug, details.name])
   );
+  appLabels.tools = 'Outils gratuits';
   const currentSlug = window.location.pathname.replace(/\/+$/, '').split('/').pop();
   const currentApp = appDirectory[currentSlug];
   const appMain = document.querySelector('main');
