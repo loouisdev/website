@@ -81,7 +81,22 @@
     fridgecheck: { name: 'FridgeCheck', related: ['grocerycheck', 'stockcheck', 'cleanplan'] },
     grocerycheck: { name: 'GroceryCheck', related: ['fridgecheck', 'stockcheck', 'cleanplan'] },
     stockcheck: { name: 'StockCheck', related: ['grocerycheck', 'fridgecheck', 'housereset'] },
-    fontpair: { name: 'FontPair', related: ['tools', 'pacecalc', 'weekplan'] }
+    fontpair: { name: 'FontPair', related: ['tools', 'pacecalc', 'weekplan'] },
+    tipcalc: { name: 'TipCalc', related: ['discountcalc', 'recipescaler', 'timezonecalc'] },
+    discountcalc: { name: 'DiscountCalc', related: ['tipcalc', 'recipescaler', 'timezonecalc'] },
+    timezonecalc: { name: 'TimeZoneCalc', related: ['tripcheck', 'citystarter', 'tipcalc'] },
+    recipescaler: { name: 'RecipeScaler', related: ['grocerycheck', 'fridgecheck', 'tipcalc'] },
+    textdiff: { name: 'TextDiff', related: ['tools', 'htmlpreview', 'metadataviewer'] },
+    colorpicker: { name: 'ColorPicker', related: ['fontpair', 'imageconverter', 'screentest'] },
+    screentest: { name: 'ScreenTest', related: ['keyboardtest', 'mousetest', 'audiotest'] },
+    keyboardtest: { name: 'KeyboardTest', related: ['mousetest', 'screentest', 'audiotest'] },
+    mousetest: { name: 'MouseTest', related: ['keyboardtest', 'screentest', 'audiotest'] },
+    audiotest: { name: 'AudioTest', related: ['mousetest', 'keyboardtest', 'screentest'] },
+    imageconverter: { name: 'ImageConverter', related: ['colorpicker', 'metadataviewer', 'qrscanner'] },
+    qrscanner: { name: 'QRScanner', related: ['tools', 'imageconverter', 'metadataviewer'] },
+    metadataviewer: { name: 'MetadataViewer', related: ['imageconverter', 'colorpicker', 'textdiff'] },
+    htmlpreview: { name: 'HTMLPreview', related: ['textdiff', 'fontpair', 'tools'] },
+    reactiontest: { name: 'ReactionTest', related: ['pacecalc', 'tracktimer', 'warmup'] }
   };
   const appLabels = Object.fromEntries(
     Object.entries(appDirectory).map(([slug, details]) => [slug, details.name])
