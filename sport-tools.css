@@ -1497,3 +1497,13 @@ button.fancy:hover::before { width: 1.5625rem !important; }
 button.fancy:hover .top-key { width: 1.5625rem !important; left: 0.625rem !important; }
 button.fancy:hover .bottom-key-1 { width: 1.5625rem !important; right: 1.875rem !important; }
 button.fancy:hover .bottom-key-2 { width: 0.625rem !important; right: 0.625rem !important; }
+
+/* PaceCalc — message de validation du formulaire. */
+.sport-error{
+  margin:14px 0 0;
+  color:#b42318;
+  font-size:13px;
+  font-weight:600;
+  line-height:1.45;
+}
+.sport-error[hidden]{display:none!important}
