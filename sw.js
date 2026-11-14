@@ -1,4 +1,4 @@
-const STATIC_CACHE = 'loouis-static-v32';
+const STATIC_CACHE = 'loouis-static-v33';
 const API_CACHE = 'loouis-api-v1';
 const STATIC_PREFIX = 'loouis-static-';
 const API_LIMIT = 80;
@@ -6,6 +6,22 @@ const API_LIMIT = 80;
 const CORE = [
   '/', '/index.html', '/styles.css', '/app.js', '/manifest.webmanifest', '/logo.png', '/icon.svg', '/icon-192.png', '/icon-512.png', '/logo.png',
   '/app-common.css', '/app-common.js',
+  '/local-apps.css', '/local-apps.js',
+  '/tipcalc/', '/tipcalc/index.html',
+  '/discountcalc/', '/discountcalc/index.html',
+  '/timezonecalc/', '/timezonecalc/index.html',
+  '/recipescaler/', '/recipescaler/index.html',
+  '/textdiff/', '/textdiff/index.html',
+  '/colorpicker/', '/colorpicker/index.html',
+  '/screentest/', '/screentest/index.html',
+  '/keyboardtest/', '/keyboardtest/index.html',
+  '/mousetest/', '/mousetest/index.html',
+  '/audiotest/', '/audiotest/index.html',
+  '/imageconverter/', '/imageconverter/index.html',
+  '/qrscanner/', '/qrscanner/index.html',
+  '/metadataviewer/', '/metadataviewer/index.html',
+  '/htmlpreview/', '/htmlpreview/index.html',
+  '/reactiontest/', '/reactiontest/index.html',
   '/design-tools.css',
   '/fontpair/', '/fontpair/index.html', '/fontpair/app.js',
   '/legal.css', '/legal/', '/legal/index.html', '/privacy/', '/privacy/index.html', '/cookies/', '/cookies/index.html', '/terms/', '/terms/index.html',
