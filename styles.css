@@ -1856,3 +1856,65 @@ button.fancy::after {
   animation: none !important;
 }
 
+
+
+/* FINAL BUTTON RESET — simple square buttons, instant colour changes only */
+:where(button, input[type="button"], input[type="submit"], input[type="reset"], .btn, .tool-btn, .sport-btn, .open-app, .seo-tool-cta, .d-primary, [role="button"]),
+:where(button, input[type="button"], input[type="submit"], input[type="reset"], .btn, .tool-btn, .sport-btn, .open-app, .seo-tool-cta, .d-primary, [role="button"]).fancy {
+  appearance: none !important;
+  background: #D3FCF4 !important;
+  background-color: #D3FCF4 !important;
+  color: #068266 !important;
+  border: 2px solid #068266 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+}
+:where(button, input[type="button"], input[type="submit"], input[type="reset"], .btn, .tool-btn, .sport-btn, .open-app, .seo-tool-cta, .d-primary, [role="button"]):hover:not(:disabled):not([aria-disabled="true"]),
+:where(button, input[type="button"], input[type="submit"], input[type="reset"], .btn, .tool-btn, .sport-btn, .open-app, .seo-tool-cta, .d-primary, [role="button"]).fancy:hover {
+  background: #068266 !important;
+  background-color: #068266 !important;
+  color: #FEFDFD !important;
+  border-color: #068266 !important;
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+}
+:where(button, input[type="button"], input[type="submit"], input[type="reset"], .btn, .tool-btn, .sport-btn, .open-app, .seo-tool-cta, .d-primary, [role="button"]):active:not(:disabled):not([aria-disabled="true"]),
+:where(button, input[type="button"], input[type="submit"], input[type="reset"], .btn, .tool-btn, .sport-btn, .open-app, .seo-tool-cta, .d-primary, [role="button"]).fancy:active {
+  background: #01B897 !important;
+  background-color: #01B897 !important;
+  color: #FEFDFD !important;
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+}
+button.fancy .text,
+button.fancy:hover .text,
+button.fancy:active .text {
+  color: inherit !important;
+  padding-left: 0 !important;
+  transition: none !important;
+  animation: none !important;
+}
+button.fancy::before,
+button.fancy:hover::before,
+button.fancy::after,
+button.fancy:hover::after,
+button.fancy .top-key,
+button.fancy:hover .top-key,
+button.fancy .bottom-key-1,
+button.fancy:hover .bottom-key-1,
+button.fancy .bottom-key-2,
+button.fancy:hover .bottom-key-2 {
+  transition: none !important;
+  animation: none !important;
+  transform: none !important;
+}
+button.fancy:hover::before { width: 1.5625rem !important; }
+button.fancy:hover .top-key { width: 1.5625rem !important; left: 0.625rem !important; }
+button.fancy:hover .bottom-key-1 { width: 1.5625rem !important; right: 1.875rem !important; }
+button.fancy:hover .bottom-key-2 { width: 0.625rem !important; right: 0.625rem !important; }
