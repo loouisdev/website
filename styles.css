@@ -1938,3 +1938,36 @@ button.fancy:hover .bottom-key-2 { width: 0.625rem !important; right: 0.625rem !
 .p-hero h1 span, .house-hero h1 span {
   color: #066B59 !important;
 }
+
+
+/* Project card: red external-development status */
+.app-card-project { border-color: #efb8b8; }
+.app-card-project:hover { border-color: #d94848; }
+.project-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.project-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 8px;
+  border: 1px solid #f1b9b9;
+  border-radius: 6px;
+  background: #fff0f0;
+  color: #b42318;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .25px;
+  line-height: 1.25;
+}
+.project-coming-soon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid #f1b9b9;
+  border-radius: 8px;
+  background: #fff0f0;
+  color: #b42318;
+  font-size: 11px;
+  font-weight: 750;
+  white-space: nowrap;
+}
