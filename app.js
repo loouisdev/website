@@ -353,7 +353,7 @@
         ? '<div class="project-badges"><span class="project-badge">DÉVELOPPEMENT EXTERNE</span></div>'
         : '';
       const action = app.href
-        ? `<a class="open-app" href="${escapeHtml(app.href)}" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir ${escapeHtml(app.name)}">Ouvrir</a>`
+        ? `<a class="open-app" href="${escapeHtml(app.href)}" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir ${escapeHtml(app.name)}">${escapeHtml(app.name)}</a>`
         : '<span class="project-coming-soon">Bientôt disponible</span>';
       return `<article class="app-card${isProject ? ' app-card-project' : ''}"><div class="card-main">${iconMarkup(app)}<div class="app-copy"><h2>${escapeHtml(app.name)}</h2><p class="app-category">${escapeHtml(app.category)}</p>${projectBadges}</div>${action}</div><p class="app-description">${escapeHtml(app.description)}</p></article>`;
     }).join('');
