@@ -1981,3 +1981,23 @@ button.fancy:hover .bottom-key-2 { width: 0.625rem !important; right: 0.625rem !
   color: #b91c1c !important;
   font-weight: 800;
 }
+
+
+/* Catalogue étendu : confort de lecture et commandes tactiles sur mobile. */
+@media (max-width: 600px) {
+  .app-card { overflow-wrap: anywhere; }
+  .card-main { align-items: center; }
+  .app-copy h2 { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .open-app { flex: 0 0 auto; }
+  .categories { padding: 2px 1px 7px; overscroll-behavior-inline: contain; scroll-snap-type: x proximity; }
+  .category { scroll-snap-align: start; }
+  .seo-directory { padding: 20px 16px; }
+  .seo-directory-grid { grid-template-columns: minmax(0,1fr); }
+  .seo-directory-group li { align-items: flex-start; flex-direction: column; gap: 3px; }
+}
+@media (max-width: 360px) {
+  .card-main { flex-wrap: wrap; }
+  .app-copy { min-width: calc(100% - 70px); }
+  .open-app { margin-left: 65px; }
+  .app-description { padding-left: 0; }
+}
