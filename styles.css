@@ -2298,7 +2298,7 @@ body { color: var(--ll-ink) !important; }
   position: relative;
   min-height: 94px !important;
   display: grid !important;
-  grid-template-columns: 46px minmax(0, 1fr) auto 38px !important;
+  grid-template-columns: minmax(0, 1fr) auto 38px !important;
   align-items: center !important;
   gap: 15px !important;
   padding: 18px 22px !important;
@@ -2308,17 +2308,6 @@ body { color: var(--ll-ink) !important; }
   cursor: pointer;
 }
 .app-directory-details > summary::-webkit-details-marker { display: none !important; }
-.directory-summary-icon {
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  border: 1px solid #A6F2D1;
-  border-radius: 13px;
-  background: #DDFBF0;
-  color: #008568;
-  font-size: 23px;
-}
 .directory-summary-copy { display: grid; gap: 3px; }
 .directory-summary-copy > small {
   color: #008568 !important;
@@ -2385,10 +2374,6 @@ body { color: var(--ll-ink) !important; }
   font-size: 13px !important;
   font-weight: 800 !important;
 }
-.app-directory-grid > section:nth-child(1) h3::before { content: "🏃"; }
-.app-directory-grid > section:nth-child(2) h3::before { content: "✈️"; }
-.app-directory-grid > section:nth-child(3) h3::before { content: "📅"; }
-.app-directory-grid > section:nth-child(4) h3::before { content: "🏠"; }
 .app-directory-grid ul { gap: 6px !important; }
 .app-directory-grid li { margin: 0 !important; }
 .app-directory-grid a {
@@ -2414,12 +2399,11 @@ body { color: var(--ll-ink) !important; }
 }
 @media (max-width: 600px) {
   .app-directory-details > summary {
-    grid-template-columns: 40px minmax(0, 1fr) 34px !important;
+    grid-template-columns: minmax(0, 1fr) 34px !important;
     gap: 10px !important;
     min-height: 82px !important;
     padding: 13px !important;
   }
-  .directory-summary-icon { width: 38px; height: 38px; }
   .directory-summary-copy > strong { font-size: 15px !important; }
   .directory-summary-copy > em { font-size: 11px !important; }
   .directory-summary-count { display: none; }
