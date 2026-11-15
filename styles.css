@@ -2002,3 +2002,61 @@ button.fancy:hover .bottom-key-2 { width: 0.625rem !important; right: 0.625rem !
   .open-app { margin-left: 65px; }
   .app-description { padding-left: 0; }
 }
+
+
+/* Catalogue cards: stable layout, visible brand mark and compact product names. */
+.app-card { min-width: 0; min-height: 166px; padding: 20px; }
+.card-main {
+  display: grid !important;
+  grid-template-columns: 58px minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  gap: 14px !important;
+}
+.tile-icon {
+  width: 58px !important; height: 58px !important; flex: none !important;
+  display: grid !important; place-items: center !important;
+  padding: 7px !important; background: #e9fff8 !important;
+  border: 1px solid #8bdcc5 !important; border-radius: 15px !important;
+}
+.tile-icon img {
+  display: block !important; width: 100% !important; height: 100% !important;
+  object-fit: contain !important; visibility: visible !important; opacity: 1 !important;
+}
+.app-copy { min-width: 0 !important; flex: none !important; }
+.app-copy h2 { display: none !important; }
+.app-category {
+  display: inline-block !important; margin: 0 !important;
+  font-size: 12px !important; line-height: 1.35 !important; font-weight: 700 !important;
+}
+.project-badges { margin-top: 7px !important; }
+.project-badge {
+  max-width: 100%; min-height: 25px !important; padding: 5px 8px !important;
+  font-size: 10px !important; line-height: 1.15 !important;
+}
+.open-app {
+  width: auto !important; min-width: 112px !important; max-width: 168px !important;
+  min-height: 42px !important; padding: 0 13px !important;
+  white-space: nowrap !important; overflow: hidden !important;
+  text-overflow: ellipsis !important; font-size: 12px !important;
+  line-height: 1.2 !important; text-align: center !important;
+  flex: none !important;
+}
+.app-description {
+  margin: 15px 0 0 !important; padding: 0 !important;
+  font-size: 13px !important; line-height: 1.5 !important;
+  overflow-wrap: anywhere;
+}
+.app-card-external { border: 2px solid #dc2626 !important; background: #fff4f4 !important; }
+.app-card-external .app-category { color: #991b1b !important; }
+@media (max-width: 600px) {
+  .app-card { padding: 16px !important; min-height: 0 !important; }
+  .card-main { grid-template-columns: 48px minmax(0,1fr) auto !important; gap: 10px !important; }
+  .tile-icon { width: 48px !important; height: 48px !important; padding: 6px !important; }
+  .open-app { min-width: 92px !important; max-width: 132px !important; padding-inline: 9px !important; font-size: 11px !important; }
+  .app-description { margin-top: 12px !important; font-size: 12px !important; }
+}
+@media (max-width: 380px) {
+  .card-main { grid-template-columns: 42px minmax(0,1fr) auto !important; gap: 8px !important; }
+  .tile-icon { width: 42px !important; height: 42px !important; }
+  .open-app { min-width: 78px !important; max-width: 112px !important; font-size: 10px !important; }
+}
