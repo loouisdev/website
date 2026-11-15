@@ -25,21 +25,7 @@
     document.head.appendChild(analyticsScript);
   }
 
-  // Apply the supplied Uiverse .fancy markup to every native/button-style action.
-  document.querySelectorAll('button, a.open-app, a.sport-btn, a.tool-btn, a.btn, a.seo-tool-cta, a.d-primary, a.legal-home, a.back, a.tool-back').forEach((element) => {
-    if (element.classList.contains('fancy')) return;
-    element.classList.add('fancy');
-    const label = document.createElement('span');
-    label.className = 'text';
-    while (element.firstChild) label.appendChild(element.firstChild);
-    element.appendChild(label);
-    ['top-key', 'bottom-key-1', 'bottom-key-2'].forEach((className) => {
-      const key = document.createElement('span');
-      key.className = className;
-      key.setAttribute('aria-hidden', 'true');
-      element.appendChild(key);
-    });
-  });
+  // Keep buttons native and simple; no injected decoration or animation.
 
   document.querySelectorAll('a[target="_blank"]').forEach((link) => {
     const rel = new Set((link.getAttribute('rel') || '').split(/\s+/).filter(Boolean));
