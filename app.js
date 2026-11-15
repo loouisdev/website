@@ -132,7 +132,7 @@
     { name:"HeartRateReser", category:"Outils · Sport", description:"Outil gratuit en ligne : calculateur de fréquence cardiaque de réserve. Utilisation directement dans le navigateur, sans compte.", href:"/tools/heart-rate-reserve/" },
     { name:"PaceConvert", category:"Outils · Sport", description:"Outil gratuit en ligne : convertisseur allure et vitesse. Utilisation directement dans le navigateur, sans compte.", href:"/tools/pace-converter/" },
     { name:"PDFInfoCleaner", category:"Outils · PDF", description:"Outil gratuit en ligne : nettoyeur de métadonnées pdf. Utilisation directement dans le navigateur, sans compte.", href:"/tools/pdf-metadata-cleaner/" },
-    { name:"DiscountCalc", category:"Outils · Calculs", description:"Outil gratuit en ligne : calculateur de réduction. Utilisation directement dans le navigateur, sans compte.", href:"/tools/discount-calculator/" },
+    { name:"DiscountTool", category:"Outils · Calculs", description:"Outil gratuit en ligne : calculateur de réduction. Utilisation directement dans le navigateur, sans compte.", href:"/tools/discount-calculator/" },
     { name:"DateDifference", category:"Outils · Quotidien", description:"Outil gratuit en ligne : calculateur de différence entre dates. Utilisation directement dans le navigateur, sans compte.", href:"/tools/date-difference/" },
     { name:"TimeCalc", category:"Outils · Calculs", description:"Outil gratuit en ligne : additionneur de durées. Utilisation directement dans le navigateur, sans compte.", href:"/tools/time-calculator/" },
     { name:"PaceSplits", category:"Outils · Sport", description:"Outil gratuit en ligne : calculateur de passages running. Utilisation directement dans le navigateur, sans compte.", href:"/tools/pace-splits/" },
