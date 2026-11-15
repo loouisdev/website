@@ -1946,7 +1946,7 @@ button.fancy:hover .bottom-key-2 { width: 0.625rem !important; right: 0.625rem !
   background: #fff0f0 !important;
   box-shadow: 0 4px 16px rgba(220, 38, 38, .10) !important;
 }
-.app-grid .app-card.app-card-project, .app-grid .app-card.app-card-external:hover {
+.app-grid .app-card.app-card-project:hover, .app-grid .app-card.app-card-external:hover {
   border-color: #b91c1c !important;
   background: #ffe5e5 !important;
 }
