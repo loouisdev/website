@@ -2284,3 +2284,145 @@ body { color: var(--ll-ink) !important; }
 @media (max-width: 360px) {
   .app-directory-grid { grid-template-columns: 1fr; }
 }
+
+
+/* Liste déroulante du catalogue — présentation en panneaux */
+.app-directory { margin-top: 30px !important; }
+.app-directory-details {
+  border: 1px solid #A6F2D1 !important;
+  border-radius: 18px !important;
+  background: #FEFFFF !important;
+  box-shadow: 0 8px 24px rgba(10, 105, 81, .06) !important;
+}
+.app-directory-details > summary {
+  position: relative;
+  min-height: 94px !important;
+  display: grid !important;
+  grid-template-columns: 46px minmax(0, 1fr) auto 38px !important;
+  align-items: center !important;
+  gap: 15px !important;
+  padding: 18px 22px !important;
+  background: linear-gradient(105deg, #F0FFF9 0%, #FFFFFF 72%) !important;
+  color: #087B61 !important;
+  list-style: none !important;
+  cursor: pointer;
+}
+.app-directory-details > summary::-webkit-details-marker { display: none !important; }
+.directory-summary-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #A6F2D1;
+  border-radius: 13px;
+  background: #DDFBF0;
+  color: #008568;
+  font-size: 23px;
+}
+.directory-summary-copy { display: grid; gap: 3px; }
+.directory-summary-copy > small {
+  color: #008568 !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: 1.2px;
+}
+.directory-summary-copy > strong {
+  color: #123B36 !important;
+  font-size: 18px !important;
+  line-height: 1.25;
+}
+.directory-summary-copy > em {
+  color: #66877E !important;
+  font-size: 12px !important;
+  font-style: normal;
+}
+.directory-summary-count {
+  padding: 7px 11px;
+  border: 1px solid #BCE9DC;
+  border-radius: 999px;
+  background: #F2FFF9;
+  color: #087B61;
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.directory-summary-count small { font-size: 11px; font-weight: 600; }
+.directory-chevron {
+  width: 36px !important;
+  height: 36px !important;
+  border: 1px solid #A6F2D1 !important;
+  border-radius: 11px !important;
+  background: #DDFBF0 !important;
+  color: #087B61 !important;
+  font-size: 20px !important;
+}
+.app-directory-details[open] > summary {
+  border-bottom: 1px solid #DDF4E9;
+  background: #F5FFF9 !important;
+}
+.app-directory-details[open] .directory-chevron { transform: rotate(180deg); }
+.app-directory-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  padding: 18px !important;
+  border-top: 0 !important;
+  background: #FAFFFC;
+}
+.app-directory-grid > section {
+  padding: 14px !important;
+  border: 1px solid #D7F1E7;
+  border-radius: 13px;
+  background: #FFFFFF;
+}
+.app-directory-grid h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px !important;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #E7F5EF;
+  color: #087B61 !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+}
+.app-directory-grid > section:nth-child(1) h3::before { content: "🏃"; }
+.app-directory-grid > section:nth-child(2) h3::before { content: "✈️"; }
+.app-directory-grid > section:nth-child(3) h3::before { content: "📅"; }
+.app-directory-grid > section:nth-child(4) h3::before { content: "🏠"; }
+.app-directory-grid ul { gap: 6px !important; }
+.app-directory-grid li { margin: 0 !important; }
+.app-directory-grid a {
+  display: block;
+  padding: 8px 9px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: #F4FBF7;
+  color: #176B58 !important;
+  font-size: 12px !important;
+  font-weight: 650;
+  line-height: 1.25;
+  text-decoration: none !important;
+}
+.app-directory-grid a:hover {
+  border-color: #BCE9DC;
+  background: #E5F9EF;
+  color: #005D49 !important;
+  text-decoration: none !important;
+}
+@media (max-width: 1000px) {
+  .app-directory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 600px) {
+  .app-directory-details > summary {
+    grid-template-columns: 40px minmax(0, 1fr) 34px !important;
+    gap: 10px !important;
+    min-height: 82px !important;
+    padding: 13px !important;
+  }
+  .directory-summary-icon { width: 38px; height: 38px; }
+  .directory-summary-copy > strong { font-size: 15px !important; }
+  .directory-summary-copy > em { font-size: 11px !important; }
+  .directory-summary-count { display: none; }
+  .app-directory-grid { grid-template-columns: 1fr !important; padding: 12px !important; }
+  .app-directory-grid > section { padding: 12px !important; }
+}
