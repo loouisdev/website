@@ -1497,3 +1497,20 @@ button.fancy:hover::before { width: 1.5625rem !important; }
 button.fancy:hover .top-key { width: 1.5625rem !important; left: 0.625rem !important; }
 button.fancy:hover .bottom-key-1 { width: 1.5625rem !important; right: 1.875rem !important; }
 button.fancy:hover .bottom-key-2 { width: 0.625rem !important; right: 0.625rem !important; }
+
+
+/* Unified Loouis Launcher application design: mint identity and consistent controls. */
+:root{--ll-ink:#123b36;--ll-muted:#55736d;--ll-line:#bce9dc;--ll-green:#008568;--ll-green-dark:#006b55;--ll-bg:#f1fffa}
+body{color:var(--ll-ink);background-color:var(--ll-bg);font-family:Inter,"Segoe UI",system-ui,sans-serif}
+:where(.local-header,.sport-topbar,.house-top,.bar,.p-top,.d-topbar,.tool-top,.seo-tool-header){background:#fff!important;border-bottom:1px solid var(--ll-line)!important;box-shadow:none!important;backdrop-filter:none!important}
+:where(.local-brand,.sport-brand,.house-brand,.brand,.p-brand,.d-brand,.tool-brand,.seo-tool-brand){color:var(--ll-ink)!important}
+:where(.local-home,.sport-back,.house-back,.back,.p-back,.d-back,.tool-back){color:var(--ll-green)!important}
+:where(.local-hero,.sport-card,.sport-panel,.card,.panel,.house-hero,.p-hero,.tool-hero,.tool-card,.la-panel,.ft-card,.seo-tool-hero){border-color:var(--ll-line)!important;border-radius:14px!important;box-shadow:0 4px 16px rgba(0,100,75,.045)!important}
+:where(.local-hero,.sport-card,.sport-panel,.card,.panel,.tool-card,.la-panel,.ft-card){background:#fff!important}
+:where(.local-eyebrow,.sport-eyebrow,.eyebrow,.d-eyebrow,.seo-tool-eyebrow){color:var(--ll-green)!important}
+:where(.local-hero h1,.sport-hero h1,.p-hero h1,.tool-hero h1){color:var(--ll-ink)!important}
+:where(button,.ft-btn,.sport-btn,.tool-btn,.btn,.d-primary,.seo-tool-cta){border:1px solid var(--ll-green)!important;border-radius:7px!important;background:var(--ll-green)!important;color:#fff!important;box-shadow:none!important;transform:none!important;transition:none!important;animation:none!important}
+:where(button:hover,.ft-btn:hover,.sport-btn:hover,.tool-btn:hover,.btn:hover,.d-primary:hover,.seo-tool-cta:hover){background:var(--ll-green-dark)!important;border-color:var(--ll-green-dark)!important;box-shadow:none!important;transform:none!important}
+:where(input,select,textarea,.la-field input,.la-field select,.la-field textarea,.ft-field input,.ft-field select,.tool-field input,.tool-field select,.tool-field textarea){border-color:#b9dcd2!important;border-radius:7px!important;box-shadow:none!important}
+:where(input,select,textarea):focus{border-color:var(--ll-green)!important;outline:2px solid rgba(0,133,104,.14)!important;outline-offset:1px}
+@media(max-width:640px){:where(.local-main,.sport-main,.house-main,.p-main,.d-main,.tool-main,.seo-tool-main){padding-left:14px!important;padding-right:14px!important}:where(.la-grid,.sport-grid.two,.d-layout,.grid,.form-grid.two){grid-template-columns:minmax(0,1fr)!important}}
