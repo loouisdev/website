@@ -1941,17 +1941,18 @@ button.fancy:hover .bottom-key-2 { width: 0.625rem !important; right: 0.625rem !
 
 
 /* Project card: strong red external-development treatment */
-.app-grid .app-card.app-card-project {
+.app-grid .app-card.app-card-project, .app-grid .app-card.app-card-external {
   border: 2px solid #dc2626 !important;
   background: #fff0f0 !important;
   box-shadow: 0 4px 16px rgba(220, 38, 38, .10) !important;
 }
-.app-grid .app-card.app-card-project:hover {
+.app-grid .app-card.app-card-project, .app-grid .app-card.app-card-external:hover {
   border-color: #b91c1c !important;
   background: #ffe5e5 !important;
 }
 .app-card-project .app-copy h2,
-.app-card-project .app-category {
+.app-card-project .app-category,
+.app-card-external .app-category {
   color: #991b1b !important;
 }
 .project-badges {
