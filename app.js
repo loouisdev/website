@@ -18,11 +18,7 @@
 { name:'RecoveryCheck', category:'Sport', description:'Checklist de récupération après entraînement ou compétition : hydratation, repas, mobilité et sommeil.', href:'/recoverycheck/' },
 { name:'GroceryCheck', category:'Maison', description:'Liste de courses avec catégories, quantités et suivi des articles déjà achetés.', href:'/grocerycheck/' },
 { name:'FridgeCheck', category:'Maison', description:'Inventaire du frigo et des placards avec dates saisies et priorités d’utilisation.', href:'/fridgecheck/' },
-{ name:'CleanPlan', category:'Maison', description:'Génère un plan de ménage selon les pièces, le niveau et le temps disponible.', href:'/cleanplan/' },
-{ name:'QRMaker', category:'Outils', description:'Crée localement un QR code pour texte, lien, Wi-Fi, téléphone ou email.', href:'/tools/qr-code-generator/' },
-{ name:'PassGen', category:'Outils', description:'Génère des mots de passe aléatoires avec longueur et caractères personnalisables.', href:'/tools/password-generator/' },
-{ name:'UnitConvert', category:'Outils', description:'Convertis longueur, poids, température, vitesse, volume et surface.', href:'/tools/unit-converter/' },
-{ name:'JSONKit', category:'Outils', description:'Valide, formate et minifie du JSON directement dans le navigateur.', href:'/tools/json-formatter/' }
+{ name:'CleanPlan', category:'Maison', description:'Génère un plan de ménage selon les pièces, le niveau et le temps disponible.', href:'/cleanplan/' }
   ];
 
   const grid = document.querySelector('#appGrid');
