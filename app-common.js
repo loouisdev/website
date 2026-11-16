@@ -31,7 +31,7 @@
     const link=document.createElement('a');link.className='ll-account-link';link.href='/account/';link.textContent='Mon compte';siteHeader.append(link);
   }
   const cloudApps=new Set(["tripcheck","packcheck","focustimer","taskflow","dayplan","habitcheck","weekplan","pacecalc","splitcheck","raceplan","tracktimer","trainingcheck","meetcheck","warmup","recoverycheck","grocerycheck","fridgecheck","cleanplan"]);
-  const currentPathSlug=window.location.pathname.replace(/\\/+$/,'').split('/').pop();
+  const currentPathSlug=window.location.pathname.split('/').filter(Boolean).pop()||'';
   if(cloudApps.has(currentPathSlug)&&!document.querySelector('script[data-cloud-backup]')){
     const script=document.createElement('script');script.type='module';script.src='/cloud-backup.js';script.dataset.cloudBackup='true';document.head.append(script);
   }
