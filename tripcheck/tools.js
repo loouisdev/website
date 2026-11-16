@@ -6,11 +6,9 @@
 
   const style = document.createElement('style');
   style.textContent = `
-    .suite-link{display:inline-flex;align-items:center;gap:5px;margin-top:7px;color:#0b63f6;text-decoration:none;font-size:.76rem;font-weight:850}
-    .suite-link:hover{text-decoration:underline}
+    .suite-link{display:inline-flex;align-items:center;gap:5px;margin-top:7px;color:#068266;text-decoration:none;font-size:.76rem;font-weight:800}
+    .suite-link:hover{text-decoration:underline;color:#046B55}
     .check-item .suite-link{position:relative;z-index:2}
-    .suite-city-link{display:inline-flex;margin-top:10px;padding:8px 10px;border-radius:9px;background:#eaf2ff;color:#0b63f6;text-decoration:none;font-size:.78rem;font-weight:850}
-    .suite-city-link:hover{background:#dceaff}
   `;
   document.head.appendChild(style);
 
@@ -36,10 +34,7 @@
   };
 
   const links = {
-    entry: () => ({ label:'Préparer avec TravelDocs →', href:`/traveldocs/?${qs()}` }),
-    baggage: () => ({ label:'Préparer avec PackCheck →', href:`/packcheck/?${qs()}` }),
-    stay: () => ({ label:'Vérifier avec HotelCheck →', href:`/hotelcheck/?${qs()}` }),
-    home: () => ({ label:'Préparer avec HomeCheck →', href:'/homecheck/' })
+    baggage: () => ({ label:'Préparer avec PackCheck →', href:`/packcheck/?${qs()}` })
   };
 
   function addToolLinks() {
@@ -75,9 +70,9 @@
     label.innerHTML = `
       <input type="checkbox" data-task="clothes" ${checked ? 'checked' : ''}>
       <span class="check-copy">
-        <strong>Préparer mes vêtements avec WeatherPack</strong>
-        <p>Utilise la destination, les dates et la météo disponible pour savoir quoi emporter.</p>
-        <a class="suite-link" href="/weatherpack/?${qs()}" target="_blank" rel="noopener noreferrer">Ouvrir WeatherPack →</a>
+        <strong>Préparer mes vêtements avec PackCheck</strong>
+        <p>Utilise la destination et les dates pour préparer une valise adaptée.</p>
+        <a class="suite-link" href="/packcheck/" target="_blank" rel="noopener noreferrer">Ouvrir PackCheck →</a>
       </span>
       <span class="priority normal">À FAIRE</span>
     `;
@@ -88,17 +83,6 @@
     input?.dispatchEvent(new Event('change', { bubbles:true }));
   }
 
-  function addCityStarter() {
-    const card = document.querySelector('.destination-card');
-    if (!card || card.querySelector('.suite-city-link') || !destinationName()) return;
-    const a = document.createElement('a');
-    a.className = 'suite-city-link';
-    a.href = `/citystarter/?${new URLSearchParams({ destination:destinationName() })}`;
-    a.target = '_blank';
-    a.rel = 'noopener noreferrer';
-    a.textContent = 'Ouvrir dans CityStarter →';
-    card.appendChild(a);
-  }
 
   let running = false;
   function enhance() {
@@ -106,7 +90,6 @@
     running = true;
     addClothesTask();
     addToolLinks();
-    addCityStarter();
     running = false;
   }
 

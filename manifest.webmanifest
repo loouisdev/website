@@ -2,13 +2,13 @@
   "id": "/",
   "name": "Loouis Launcher",
   "short_name": "Loouis",
-  "description": "Applications et outils web gratuits pour le sport, la productivité, les voyages, la maison et le design.",
+  "description": "18 applications et outils web gratuits pour le sport, la productivité, les voyages et la maison.",
   "lang": "fr-BE",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "background_color": "#F5FFFB",
+  "theme_color": "#D3FCF4",
   "icons": [
     {
       "src": "/icon-192.png",
