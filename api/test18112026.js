@@ -1,7 +1,7 @@
 import { neon } from '@neondatabase/serverless';
 
 const sql = neon(process.env.DATABASE_URL);
-const MAX_RECORDS_PER_REQUEST = 50;
+const MAX_RECORDS_PER_REQUEST = 10;
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -17,7 +17,7 @@ export default async function handler(req, res) {
     }
     const { runId, records } = req.body || {};
     if (typeof runId !== 'string' || !/^film-[a-z0-9]+$/.test(runId)) return res.status(400).json({ error: 'Identifiant de session invalide.' });
-    if (!Array.isArray(records) || records.length < 1 || records.length > MAX_RECORDS_PER_REQUEST) return res.status(400).json({ error: 'Lot invalide (1 à 50 enregistrements).' });
+    if (!Array.isArray(records) || records.length < 1 || records.length > MAX_RECORDS_PER_REQUEST) return res.status(400).json({ error: 'Lot invalide (1 à 10 événements).' });
     const payload = JSON.stringify(records.map((item) => ({
       sequence: Number(item.sequence) || 0,
       source: 'test18112026',
