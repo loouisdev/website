@@ -16,7 +16,7 @@
 </section>
 <section class="layout">
 <div class="panel"><h2 class="section-title">PARAMÈTRES DE SIMULATION</h2><div class="status"><span class="dot" id="dot"></span><span id="status">SYSTÈME EN ATTENTE</span></div>
-<div class="controls" style="margin-top:23px"><div class="field"><label for="target">Intensité du flux</label><input id="target" type="range" min="10" max="10" step="1" value="10" disabled><output id="targetValue">10 événements/s · MAXIMUM</output><div class="hint">Intensité maximale autorisée pour cette simulation</div></div><div class="field"><label>Durée</label><output>CONTINUE</output><div class="hint">Arrêt manuel — aucune limite de temps</div></div></div>
+<div class="intensity" style="margin-top:23px"><div class="field"><label>INTENSITÉ DU FLUX</label><output id="targetValue">10 événements/s · MAXIMUM</output><div class="hint">Débit fixe maximal de la simulation</div></div></div>
 <div class="bar"><span id="progress"></span></div><div class="actions"><button id="start">DÉMARRER LA SIMULATION</button><button id="stop" class="secondary" disabled>ARRÊTER LE TEST</button><button id="refresh" class="secondary">ACTUALISER</button></div>
 <div id="alert" class="alert" role="alert"><div class="alert-head"><strong>ALERTE FILTRE ANTI-DDoS — NIVEAU CRITIQUE</strong></div><p>Pic de requêtes détecté. Le seuil de tolérance du protocole est dépassé. Le mécanisme de filtrage est en cours d’évaluation.</p><small>ÉVÉNEMENT DE SCÉNARIO · SIMULATION ACTIVE</small></div>
 </div>
