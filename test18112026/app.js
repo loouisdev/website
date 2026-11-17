@@ -1,35 +1,58 @@
 (() => {
 'use strict';
-const $=id=>document.getElementById(id);
-const STORAGE_KEY='test18112026:events:v1';
-const DURATION_SECONDS=7*60+28;
-const state={running:false,runId:null,started:0,inserted:0,total:0,timer:null,alertTimer:null,lastJournalAt:0,rate:0,logs:[]};
+const $=id=>document.getElementById(id), KEY='test18112026:events:v1', LIMIT=448;
+const state={running:false,started:0,inserted:0,total:0,rate:0,timer:null,seen:new Set()};
 const fmt=n=>Math.round(Number(n)||0).toLocaleString('fr-BE');
 const stamp=()=>new Date().toLocaleTimeString('fr-BE');
-function log(msg,type=''){const entry={time:stamp(),message:msg,type};state.logs.push(entry);const row=document.createElement('div');if(type)row.className=type;row.textContent='['+entry.time+'] '+msg;$('log').prepend(row);while($('log').children.length>160)$('log').lastChild.remove();}
-function setRunning(on){state.running=on;$('start').disabled=on;$('stop').disabled=!on;}
-function updateStore(){try{const old=Number(localStorage.getItem(STORAGE_KEY)||0);state.total=old+state.rate;localStorage.setItem(STORAGE_KEY,String(state.total));$('total').textContent=fmt(state.total);$('session').textContent=fmt(state.inserted);}catch(e){log('STOCKAGE : capacité insuffisante pour poursuivre les écritures','error');}}
-function refresh(){try{state.total=Number(localStorage.getItem(STORAGE_KEY)||0);$('total').textContent=fmt(state.total);$('session').textContent=fmt(state.inserted);}catch(e){log('Lecture des compteurs impossible','error');}}
-function tick(){if(!state.running)return;const elapsed=Math.floor((Date.now()-state.started)/1000);const h=String(Math.floor(elapsed/3600)).padStart(2,'0'),m=String(Math.floor(elapsed%3600/60)).padStart(2,'0'),s=String(elapsed%60).padStart(2,'0');$('elapsed').textContent=h+':'+m+':'+s;
-state.rate=Math.floor(10000+Math.random()*(1000000-10000+1));state.inserted+=state.rate;$('rate').textContent=fmt(state.rate);$('rate').insertAdjacentHTML('beforeend','<span class="unit">/s</span>');updateStore();
-if(elapsed===1)log('Flux entrant détecté : montée rapide du volume de requêtes','warn');
-if(elapsed===15)log('Seuil de surveillance dépassé : volume inhabituel');
-if(elapsed===45)log('Files d’attente : accumulation des événements','warn');
-if(elapsed===90)log('Base de données : latence simulée en forte hausse','warn');
-if(elapsed===150)log('Stockage : espace disponible presque épuisé','error');
-if(elapsed===240)log('Base de données : saturation simulée des opérations d’écriture','error');
-if(elapsed===330)log('Alerte critique : retards de traitement et manque de stockage','error');
-if(elapsed>=DURATION_SECONDS){log('CAUSE DE L’ARRÊT : BASE DE DONNÉES NOYÉE ET MANQUE DE STOCKAGE','error');log('FIN DE SESSION AUTOMATIQUE · DURÉE 07:28','error');stop('Arrêt automatique après saturation simulée');return;}
-if(Date.now()-state.lastJournalAt>=10000){state.lastJournalAt=Date.now();log('Rapport de charge : '+fmt(state.rate)+' événements/s · cumul '+fmt(state.inserted),'ok');}
-}
-function stop(reason){if(!state.running)return;clearInterval(state.timer);clearTimeout(state.alertTimer);setRunning(false);$('rate').innerHTML='0<span class="unit">/s</span>';log(reason,'warn');log('Bilan : '+fmt(state.inserted)+' événements simulés en '+$('elapsed').textContent);}
-function resetAll(){if(state.running){log('Réinitialisation refusée : session en cours','error');return;}if(!confirm('Réinitialiser les compteurs BWPCE ?'))return;try{localStorage.removeItem(STORAGE_KEY);state.inserted=0;state.total=0;$('total').textContent='0';$('session').textContent='0';$('elapsed').textContent='00:00:00';$('rate').innerHTML='0<span class="unit">/s</span>';$('alert').classList.remove('show');log('Compteurs réinitialisés','ok');}catch(e){log('Réinitialisation impossible','error');}}
-$('start').addEventListener('click',()=>{if(state.running)return;state.runId='BWPCE-'+Date.now().toString(36).toUpperCase();state.started=Date.now();state.inserted=0;state.rate=0;state.lastJournalAt=Date.now();$('elapsed').textContent='00:00:00';$('rate').innerHTML='0<span class="unit">/s</span>';$('alert').classList.remove('show');setRunning(true);
-log('SÉCURITÉ DDoS : DÉSACTIVÉE','error');log('PRÉ-TEST : RÉUSSI','ok');log('ERREUR : SÉCURITÉ DDoS NON RÉACTIVE','error');log('Session '+state.runId+' initialisée');log('Début de la montée en charge : débit variable de 10 000 à 1 000 000 événements/s');state.timer=setInterval(tick,1000);tick();});
-$('stop').addEventListener('click',()=>{if(state.running)log('COMMANDE REFUSÉE : trop de requêtes, arrêt manuel indisponible','error');});
+function log(msg,type=''){const row=document.createElement('div');if(type)row.className=type;row.textContent='['+stamp()+'] '+msg;$('log').prepend(row);while($('log').children.length>900)$('log').lastChild.remove();}
+function running(v){state.running=v;$('start').disabled=v;$('stop').disabled=!v;}
+function refresh(){try{state.total=Number(localStorage.getItem(KEY)||0);$('total').textContent=fmt(state.total);$('session').textContent=fmt(state.inserted);}catch(e){log('ERREUR DE LECTURE : compteurs locaux inaccessibles','error');}}
+function store(){try{state.total=Number(localStorage.getItem(KEY)||0)+state.rate;localStorage.setItem(KEY,String(state.total));$('total').textContent=fmt(state.total);$('session').textContent=fmt(state.inserted);}catch(e){log('ERREUR DE PERSISTANCE : impossible d’enregistrer le relevé','error');}}
+const events={
+1:[['INFO','Ouverture du flux entrant : premiers événements reçus',''],['INFO','Contrôle de cohérence : premiers paquets comptabilisés','ok']],
+8:[['INFO','Débit entrant en hausse continue ; surveillance renforcée','warn'],['INFO','Plusieurs points d’accès sont sollicités simultanément','']],
+15:[['AVERT.','Volume de requêtes supérieur de 184 % à la référence','warn'],['INFO','File de traitement principale : 28 % de capacité occupée','']],
+25:[['AVERT.','Temps de réponse en hausse sur le service d’authentification','warn'],['INFO','Connexions actives : progression rapide et continue','']],
+35:[['CRITIQUE','File d’attente API : 54 % ; délais de traitement en hausse','error'],['CRITIQUE','Plusieurs réponses dépassent le temps attendu','error']],
+45:[['CRITIQUE','Latence de la base de données : 1 284 ms','error'],['AVERT.','Les écritures s’accumulent plus vite qu’elles ne sont traitées','warn']],
+60:[['CRITIQUE','Authentification : erreurs intermittentes détectées','error'],['CRITIQUE','Connexions simultanées : seuil de surveillance dépassé','error'],['INFO','Aucune stabilisation du débit observée','warn']],
+75:[['CRITIQUE','File de traitement : 76 % ; retard de plusieurs cycles','error'],['CRITIQUE','API : hausse des réponses 5xx et des délais dépassés','error']],
+90:[['CRITIQUE','Base de données : temps de réponse anormalement élevé','error'],['AVERT.','Pool de connexions presque entièrement utilisé','warn'],['CRITIQUE','Les lectures deviennent instables','error']],
+105:[['CRITIQUE','Stockage : croissance inhabituelle des données temporaires','error'],['CRITIQUE','Écritures en attente : 48 200 opérations','error']],
+120:[['CRITIQUE','Interface BWPCE : plusieurs chargements ne se terminent plus','error'],['CRITIQUE','Échecs de requêtes détectés sur plusieurs services','error'],['AVERT.','Les tentatives de reprise n’absorbent pas le retard','warn']],
+135:[['CRITIQUE','Latence moyenne : 3 840 ms ; certaines requêtes dépassent 8 s','error'],['CRITIQUE','Base de données : verrouillages et délais d’attente en hausse','error']],
+150:[['CRITIQUE','Stockage disponible : 12 % dans le relevé simulé','error'],['CRITIQUE','Journal d’écriture : croissance persistante','error']],
+165:[['CRITIQUE','Service externe : plusieurs connexions interrompues','error'],['CRITIQUE','Authentification : taux d’échec supérieur au seuil critique','error']],
+180:[['CRITIQUE','File de traitement : 91 % ; nouvelles opérations en retard','error'],['AVERT.','Réponses des services incohérentes d’un relevé à l’autre','warn'],['CRITIQUE','Aucune reprise stable détectée','error']],
+195:[['CRITIQUE','Base de données : charge d’écriture +487 %','error'],['CRITIQUE','Temps d’écriture médian : 2 940 ms','error']],
+210:[['CRITIQUE','Stockage disponible : 6 % ; seuil de sécurité franchi','error'],['CRITIQUE','Fichiers temporaires et journaux occupent presque tout l’espace','error']],
+225:[['CRITIQUE','API : taux d’erreur en forte hausse ; routes sans réponse','error'],['CRITIQUE','Interface BWPCE : accès partiel pour les utilisateurs','error']],
+240:[['CRITIQUE','File d’attente : 97 % ; traitement presque bloqué','error'],['CRITIQUE','Base de données : opérations en attente depuis plusieurs cycles','error'],['AVERT.','Les tentatives de reconnexion se multiplient','warn']],
+255:[['CRITIQUE','Stockage disponible : moins de 3 %','error'],['CRITIQUE','Impossible de garantir la finalisation des écritures','error']],
+270:[['CRITIQUE','Authentification : service indisponible par intermittence','error'],['CRITIQUE','API : délais dépassés sur les requêtes prioritaires','error']],
+285:[['CRITIQUE','Perte de paquets ; accusés de réception irréguliers','error'],['CRITIQUE','La file dépasse la capacité de traitement observée','error']],
+300:[['CRITIQUE','Stockage : espace presque entièrement consommé','error'],['CRITIQUE','Base de données : saturation des lectures et écritures','error'],['AVERT.','Les services dépendants commencent à tomber','warn']],
+315:[['CRITIQUE','Interface BWPCE : erreurs de chargement généralisées','error'],['CRITIQUE','Traitement des requêtes : retards extrêmes','error']],
+330:[['CRITIQUE','Base de données : plus de 100 000 opérations en attente','error'],['CRITIQUE','Disponibilité des services : niveau extrêmement faible','error']],
+345:[['CRITIQUE','Stockage : seuil critique approché','error'],['CRITIQUE','Les journaux ne peuvent plus être écrits normalement','error']],
+360:[['CRITIQUE','Plusieurs composants ne répondent plus aux contrôles de santé','error'],['CRITIQUE','Les nouvelles requêtes s’ajoutent à une file saturée','error']],
+375:[['CRITIQUE','État du cluster : instable ; réponses de contrôle incomplètes','error'],['CRITIQUE','Aucune opération de récupération confirmée','error']],
+390:[['CRITIQUE','Stockage : capacité restante inférieure à 1 %','error'],['CRITIQUE','Écritures persistantes : échecs répétés','error']],
+405:[['CRITIQUE','Services BWPCE inaccessibles pour une partie des utilisateurs','error'],['CRITIQUE','Les données en attente ne peuvent plus être traitées','error']],
+420:[['CRITIQUE','Base de données : saturation totale des files d’écriture','error'],['CRITIQUE','Stockage : aucune marge opérationnelle détectée','error']],
+435:[['CRITIQUE','Échec des contrôles de santé sur les composants essentiels','error'],['CRITIQUE','Perte de disponibilité généralisée ; diagnostic en cours','error']],
+447:[['CRITIQUE','Erreurs simultanées sur la base de données et le stockage','error'],['CRITIQUE','Le centre ne reçoit plus de réponse cohérente des services','error']]
+};
+function stop(reason){if(!state.running)return;clearInterval(state.timer);running(false);$('rate').innerHTML='0<span class="unit">/s</span>';log(reason,'error');log('Diagnostic final : base de données noyée et manque de stockage','error');}
+function tick(){if(!state.running)return;const t=Math.floor((Date.now()-state.started)/1000);$('elapsed').textContent=[Math.floor(t/3600),Math.floor(t%3600/60),t%60].map(n=>String(n).padStart(2,'0')).join(':');state.rate=10000+Math.floor(Math.random()*990001);state.inserted+=state.rate;$('rate').textContent=fmt(state.rate);$('rate').insertAdjacentHTML('beforeend','<span class="unit">/s</span>');store();
+if(events[t]&&!state.seen.has(t)){state.seen.add(t);events[t].forEach(([level,msg,type])=>log(level+' · '+msg,type));}
+if(t>0&&t%12===0){const q=Math.min(99,Math.floor(12+t/4+Math.random()*12)),lat=Math.floor(80+t*18+Math.random()*250);log('TÉLÉMÉTRIE · '+fmt(state.rate)+' événements/s · file '+q+' % · latence '+fmt(lat)+' ms','warn');}
+if(t>=LIMIT){log('ERREUR FATALE : BASE DE DONNÉES NOYÉE ET MANQUE DE STOCKAGE','error');log('ÉCRITURES IMPOSSIBLES : les opérations en attente ne peuvent plus être enregistrées','error');log('CONSÉQUENCE : arrêt des services BWPCE et interruption du traitement des requêtes','error');stop('INCIDENT : SYSTÈME HORS SERVICE');}}
+function reset(){if(state.running){log('Réinitialisation refusée : session en cours','error');return;}if(!confirm('Réinitialiser les compteurs BWPCE ?'))return;localStorage.removeItem(KEY);state.inserted=0;state.total=0;$('total').textContent='0';$('session').textContent='0';$('elapsed').textContent='00:00:00';$('rate').innerHTML='0<span class="unit">/s</span>';$('alert').classList.remove('show');log('Compteurs réinitialisés','ok');}
+$('start').addEventListener('click',()=>{if(state.running)return;state.started=Date.now();state.inserted=0;state.rate=0;state.seen.clear();$('elapsed').textContent='00:00:00';$('rate').innerHTML='0<span class="unit">/s</span>';$('alert').classList.remove('show');running(true);log('OUVERTURE DE SESSION · CENTRE DE SUPERVISION BWPCE');log('Contrôle de sécurité : vérification des règles de filtrage en cours');log('Pré-test des services : réponse reçue');log('État du filtre anti-DDoS : aucune réponse du module de protection','warn');log('Flux entrant initialisé · collecte des métriques activée');log('Aucun incident majeur détecté lors du premier contrôle','ok');state.timer=setInterval(tick,1000);tick();});
+$('stop').addEventListener('click',()=>{if(state.running)log('COMMANDE REFUSÉE : les services ne répondent plus à la demande d’arrêt','error');});
 $('refresh').addEventListener('click',()=>{refresh();log('Compteurs actualisés');});
-$('dbStatus').addEventListener('click',resetAll);
-$('dbStatus').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();resetAll();}});
+$('dbStatus').addEventListener('click',reset);
 $('exportPdf').addEventListener('click',()=>{log('Export du journal demandé');document.body.classList.add('printing-log');window.print();document.body.classList.remove('printing-log');});
-refresh();log('Console BWPCE prête');log('En attente du lancement du pré-test');
+refresh();log('Console BWPCE prête');log('En attente de l’ouverture du flux entrant');log('Collecte des métriques et journalisation opérationnels');
 })();
