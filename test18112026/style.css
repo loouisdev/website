@@ -20,3 +20,5 @@ main{width:min(1180px,calc(100% - 36px));margin:0 auto;padding:30px 0 58px}.top{
 @keyframes alertPulse{to{border-color:#ff5268;box-shadow:0 0 28px #ff526844,inset 0 0 18px #ff526811}}
 @keyframes barFlow{to{background-position:200% 0}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+
+.pill.db-error{border-color:#8e3543;color:#ff7181}.pill.db-error:before{background:var(--red);box-shadow:0 0 12px var(--red)}
