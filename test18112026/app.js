@@ -1,0 +1,18 @@
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const state={running:false,runId:null,started:0,inserted:0,lastCount:0,lastTick:0,timer:null,writer:null};
+const log=(msg)=>{const row=document.createElement('div');row.textContent='['+new Date().toLocaleTimeString('fr-BE')+'] '+msg;$('log').prepend(row);};
+const fmt=n=>Number(n||0).toLocaleString('fr-BE');
+async function api(method,body){const r=await fetch('/api/test18112026',{method,headers:{'content-type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});const data=await r.json().catch(()=>({error:'Réponse serveur invalide'}));if(!r.ok)throw new Error(data.error||'Erreur API');return data;}
+async function refresh(){try{const d=await api('GET');$('total').textContent=fmt(d.total);$('session').textContent=fmt(state.inserted);if(state.running&&state.lastTick){const sec=(Date.now()-state.lastTick)/1000;$('rate').innerHTML=fmt(Math.round((state.inserted-state.lastCount)/Math.max(sec,1)))+'<span class="unit">/s</span>';} }catch(e){log('Lecture base impossible : '+e.message);}}
+function setRunning(on){state.running=on;$('start').disabled=on;$('stop').disabled=!on;$('status').textContent=on?'INJECTION EN COURS':'SYSTÈME EN ATTENTE';$('dot').style.background=on?'var(--lime)':'var(--cyan)';}
+async function sendBatch(){if(!state.running)return;const perSecond=Number($('target').value);const n=Math.min(50,Math.max(1,Math.round(perSecond/4)));const records=Array.from({length:n},(_,i)=>({sequence:state.inserted+i+1,source:'test18112026',sample:'synthetic-load',createdAt:new Date().toISOString()}));try{const d=await api('POST',{runId:state.runId,records});state.inserted+=d.inserted;$('session').textContent=fmt(state.inserted);$('total').textContent=fmt(d.total);log(d.inserted+' enregistrements confirmés par Neon');}catch(e){log('ÉCHEC ÉCRITURE : '+e.message);$('status').textContent='ERREUR DE CONNEXION';setRunning(false);clearInterval(state.writer);}}
+function tick(){if(!state.running)return;const elapsed=Math.floor((Date.now()-state.started)/1000);$('elapsed').textContent=String(Math.floor(elapsed/60)).padStart(2,'0')+':'+String(elapsed%60).padStart(2,'0');$('progress').style.width=Math.min(100,elapsed/Number($('duration').value)*100)+'%';$('rate').innerHTML=fmt(Math.min(Number($('target').value),Math.round(state.inserted/Math.max(elapsed,1))) )+'<span class="unit">/s</span>';if(elapsed>=Math.max(8,Math.floor(Number($('duration').value)*.72))&&!$('alert').classList.contains('show')){$('alert').classList.add('show');log('ALERTE PROTOCOLE : seuil de dose dépassé');}if(elapsed>=Number($('duration').value)){stop('Durée prévue atteinte');}}
+function stop(reason='Arrêt demandé'){if(!state.running)return;setRunning(false);clearInterval(state.writer);clearInterval(state.timer);log(reason+' — '+state.inserted+' écritures confirmées');refresh();}
+$('target').addEventListener('input',()=> $('targetValue').textContent=$('target').value+' données/s');
+$('duration').addEventListener('input',()=> $('durationValue').textContent=$('duration').value+' secondes');
+$('start').addEventListener('click',()=>{if(state.running)return;state.runId='film-'+Date.now().toString(36);state.inserted=0;state.started=Date.now();$('alert').classList.remove('show');$('progress').style.width='0';$('elapsed').textContent='00:00';setRunning(true);log('Nouvelle session '+state.runId);state.writer=setInterval(sendBatch,250);state.timer=setInterval(tick,250);sendBatch();});
+$('stop').addEventListener('click',()=>stop());$('refresh').addEventListener('click',refresh);
+refresh();setInterval(refresh,5000);log('Console prête — connexion Neon en attente de test');
+})();
