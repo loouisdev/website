@@ -2,26 +2,34 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const STORAGE_KEY='test18112026:events:v1';
-const BATCH_SIZE=100;
-const BATCH_INTERVAL_MS=200;
-const MAX_STORED_EVENTS=3000;
-const ALERT_DELAY_MS=4500;
-const state={running:false,runId:null,started:0,inserted:0,writer:null,timer:null,alertTimer:null,alerted:false,busy:false,lastInserted:0,lastRateAt:0,lastJournalAt:0,batches:0};
-const fmt=n=>Number(n||0).toLocaleString('fr-BE');
-const log=(msg,type='')=>{const row=document.createElement('div');if(type)row.className=type;row.textContent='['+new Date().toLocaleTimeString('fr-BE')+'] '+msg;$('log').prepend(row);while($('log').children.length>120)$('log').lastChild.remove();};
-function readStore(){try{const raw=localStorage.getItem(STORAGE_KEY);if(!raw)return {total:0,events:[]};const data=JSON.parse(raw);return {total:Number.isFinite(Number(data.total))?Number(data.total):0,events:Array.isArray(data.events)?data.events:[]};}catch(e){throw new Error('Stockage indisponible ou illisible.');}}
-function refresh(){try{const data=readStore();$('total').textContent=fmt(data.total);$('session').textContent=fmt(state.inserted);$('dbStatus').textContent='BWPCE · SESSION ACTIVE';$('dbStatus').classList.remove('db-error');}catch(e){$('dbStatus').textContent='BWPCE · ERREUR';$('dbStatus').classList.add('db-error');log(e.message,'error');}}
-function setRunning(on){state.running=on;$('start').disabled=on;$('stop').disabled=!on;$('status').textContent=on?'FLUX MAX':'SYSTÈME EN ATTENTE';$('dot').style.background=on?'var(--lime)':'var(--cyan)';$('dot').style.boxShadow='none';document.querySelector('.status').classList.toggle('active',on);}
-function sendBatch(){if(!state.running||state.busy)return;state.busy=true;try{const data=readStore();const now=new Date().toISOString();const records=Array.from({length:BATCH_SIZE},(_,i)=>({id:data.total+i+1,runId:state.runId,sequence:state.inserted+i+1,source:'bwpce',sample:'traffic-event',createdAt:now}));data.total+=records.length;data.events=data.events.concat(records).slice(-MAX_STORED_EVENTS);localStorage.setItem(STORAGE_KEY,JSON.stringify(data));state.inserted+=records.length;state.batches++;$('session').textContent=fmt(state.inserted);$('total').textContent=fmt(data.total);}catch(e){log('ÉCRITURE IMPOSSIBLE : '+e.message,'error');log('Le flux reste actif ; vérifie la capacité du navigateur.','warn');}finally{state.busy=false;}}
-function showAlert(){if(!state.running||state.alerted)return;state.alerted=true;$('alert').classList.add('show');log('ALERTE FILTRE : anomalie de trafic détectée','warn');log('Analyse du flux : vérification des événements en cours','warn');}
-function tick(){if(!state.running)return;const now=Date.now();const elapsed=Math.floor((now-state.started)/1000);const h=String(Math.floor(elapsed/3600)).padStart(2,'0'),m=String(Math.floor(elapsed%3600/60)).padStart(2,'0'),s=String(elapsed%60).padStart(2,'0');$('elapsed').textContent=h+':'+m+':'+s;if(now-state.lastRateAt>=1000){const rate=state.inserted-state.lastInserted;$('rate').textContent=fmt(rate);$('rate').insertAdjacentHTML('beforeend','<span class="unit">/s</span>');state.lastInserted=state.inserted;state.lastRateAt=now;}if(now-state.lastJournalAt>=2000){state.lastJournalAt=now;log('Trafic mesuré : '+fmt(state.inserted)+' événements · '+fmt(state.batches)+' lots traités','ok');log('Compteurs actualisés · débit : '+fmt(state.inserted-state.lastInserted)+' événements/s');if(state.alerted)log('Filtre : surveillance renforcée maintenue','warn');else log('Contrôle périodique : flux en fonctionnement');}}
-function stop(reason='Arrêt demandé'){if(!state.running)return;clearInterval(state.writer);clearInterval(state.timer);clearTimeout(state.alertTimer);setRunning(false);$('rate').innerHTML='0<span class="unit">/s</span>';log(reason+' · '+fmt(state.inserted)+' événements comptabilisés','warn');log('Session terminée · '+fmt(state.batches)+' lots traités');refresh();}
-function resetAll(){if(!window.confirm('Réinitialiser toutes les données BWPCE de cette page ?'))return;if(state.running){log('Réinitialisation refusée : arrête le flux manuellement avant de réinitialiser.','error');return;}try{localStorage.removeItem(STORAGE_KEY);state.inserted=0;state.runId=null;state.batches=0;$('session').textContent='0';$('total').textContent='0';$('elapsed').textContent='00:00:00';$('rate').innerHTML='0<span class="unit">/s</span>';$('alert').classList.remove('show');log('Données de la session réinitialisées','ok');refresh();}catch(e){log('Réinitialisation impossible : '+e.message,'error');}}
-$('start').addEventListener('click',()=>{if(state.running)return;try{readStore();}catch(e){log(e.message,'error');refresh();return;}state.runId='bwpce-'+Date.now().toString(36);state.inserted=0;state.started=Date.now();state.lastInserted=0;state.lastRateAt=Date.now();state.lastJournalAt=Date.now();state.alerted=false;state.busy=false;state.batches=0;$('alert').classList.remove('show');$('elapsed').textContent='00:00:00';$('rate').innerHTML='0<span class="unit">/s</span>';setRunning(true);log('Nouvelle session BWPCE : '+state.runId,'ok');log('Initialisation des compteurs et du flux');log('Collecte des événements : démarrée');state.writer=setInterval(sendBatch,BATCH_INTERVAL_MS);state.timer=setInterval(tick,250);state.alertTimer=setTimeout(showAlert,ALERT_DELAY_MS);sendBatch();});
-$('stop').addEventListener('click',()=>{if(!state.running)return;log('Trop de requêtes : action impossible pour le moment','error');$('status').textContent='FLUX MAX · ARRÊT REFUSÉ';});
-$('refresh').addEventListener('click',()=>{refresh();log('Actualisation manuelle des compteurs');});
+const DURATION_SECONDS=7*60+28;
+const state={running:false,runId:null,started:0,inserted:0,total:0,timer:null,alertTimer:null,lastJournalAt:0,rate:0,logs:[]};
+const fmt=n=>Math.round(Number(n)||0).toLocaleString('fr-BE');
+const stamp=()=>new Date().toLocaleTimeString('fr-BE');
+function log(msg,type=''){const entry={time:stamp(),message:msg,type};state.logs.push(entry);const row=document.createElement('div');if(type)row.className=type;row.textContent='['+entry.time+'] '+msg;$('log').prepend(row);while($('log').children.length>160)$('log').lastChild.remove();}
+function setRunning(on){state.running=on;$('start').disabled=on;$('stop').disabled=!on;}
+function updateStore(){try{const old=Number(localStorage.getItem(STORAGE_KEY)||0);state.total=old+state.rate;localStorage.setItem(STORAGE_KEY,String(state.total));$('total').textContent=fmt(state.total);$('session').textContent=fmt(state.inserted);}catch(e){log('STOCKAGE : capacité insuffisante pour poursuivre les écritures','error');}}
+function refresh(){try{state.total=Number(localStorage.getItem(STORAGE_KEY)||0);$('total').textContent=fmt(state.total);$('session').textContent=fmt(state.inserted);}catch(e){log('Lecture des compteurs impossible','error');}}
+function tick(){if(!state.running)return;const elapsed=Math.floor((Date.now()-state.started)/1000);const h=String(Math.floor(elapsed/3600)).padStart(2,'0'),m=String(Math.floor(elapsed%3600/60)).padStart(2,'0'),s=String(elapsed%60).padStart(2,'0');$('elapsed').textContent=h+':'+m+':'+s;
+state.rate=Math.floor(10000+Math.random()*(1000000-10000+1));state.inserted+=state.rate;$('rate').textContent=fmt(state.rate);$('rate').insertAdjacentHTML('beforeend','<span class="unit">/s</span>');updateStore();
+if(elapsed===1)log('Flux entrant détecté : montée rapide du volume de requêtes','warn');
+if(elapsed===15)log('Seuil de surveillance dépassé : volume inhabituel');
+if(elapsed===45)log('Files d’attente : accumulation des événements','warn');
+if(elapsed===90)log('Base de données : latence simulée en forte hausse','warn');
+if(elapsed===150)log('Stockage : espace disponible presque épuisé','error');
+if(elapsed===240)log('Base de données : saturation simulée des opérations d’écriture','error');
+if(elapsed===330)log('Alerte critique : retards de traitement et manque de stockage','error');
+if(elapsed>=DURATION_SECONDS){log('CAUSE DE L’ARRÊT : BASE DE DONNÉES NOYÉE ET MANQUE DE STOCKAGE','error');log('FIN DE SESSION AUTOMATIQUE · DURÉE 07:28','error');stop('Arrêt automatique après saturation simulée');return;}
+if(Date.now()-state.lastJournalAt>=10000){state.lastJournalAt=Date.now();log('Rapport de charge : '+fmt(state.rate)+' événements/s · cumul '+fmt(state.inserted),'ok');}
+}
+function stop(reason){if(!state.running)return;clearInterval(state.timer);clearTimeout(state.alertTimer);setRunning(false);$('rate').innerHTML='0<span class="unit">/s</span>';log(reason,'warn');log('Bilan : '+fmt(state.inserted)+' événements simulés en '+$('elapsed').textContent);}
+function resetAll(){if(state.running){log('Réinitialisation refusée : session en cours','error');return;}if(!confirm('Réinitialiser les compteurs BWPCE ?'))return;try{localStorage.removeItem(STORAGE_KEY);state.inserted=0;state.total=0;$('total').textContent='0';$('session').textContent='0';$('elapsed').textContent='00:00:00';$('rate').innerHTML='0<span class="unit">/s</span>';$('alert').classList.remove('show');log('Compteurs réinitialisés','ok');}catch(e){log('Réinitialisation impossible','error');}}
+$('start').addEventListener('click',()=>{if(state.running)return;state.runId='BWPCE-'+Date.now().toString(36).toUpperCase();state.started=Date.now();state.inserted=0;state.rate=0;state.lastJournalAt=Date.now();$('elapsed').textContent='00:00:00';$('rate').innerHTML='0<span class="unit">/s</span>';$('alert').classList.remove('show');setRunning(true);
+log('SÉCURITÉ DDoS : DÉSACTIVÉE','error');log('PRÉ-TEST : RÉUSSI','ok');log('ERREUR : SÉCURITÉ DDoS NON RÉACTIVE','error');log('Session '+state.runId+' initialisée');log('Début de la montée en charge : débit variable de 10 000 à 1 000 000 événements/s');log('Arrêt programmé : 07 min 28 s');state.timer=setInterval(tick,1000);tick();});
+$('stop').addEventListener('click',()=>{if(state.running)log('COMMANDE REFUSÉE : trop de requêtes, arrêt manuel indisponible','error');});
+$('refresh').addEventListener('click',()=>{refresh();log('Compteurs actualisés');});
 $('dbStatus').addEventListener('click',resetAll);
-$('dbStatus').setAttribute('role','button');$('dbStatus').setAttribute('tabindex','0');$('dbStatus').setAttribute('aria-label','Cliquer pour réinitialiser les données BWPCE');
 $('dbStatus').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();resetAll();}});
-refresh();window.addEventListener('storage',e=>{if(e.key===STORAGE_KEY){refresh();log('Données mises à jour depuis un autre onglet');}});log('Console BWPCE initialisée');log('Prêt à démarrer une nouvelle session');
+$('exportPdf').addEventListener('click',()=>{log('Export du journal demandé');document.body.classList.add('printing-log');window.print();document.body.classList.remove('printing-log');});
+refresh();log('Console BWPCE prête');log('En attente du lancement du pré-test');
 })();
