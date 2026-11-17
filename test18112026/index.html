@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fr-BE">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b10"><meta name="robots" content="noindex,nofollow">
+<title>TEST 18/11/2026 — Console de test</title>
+<style>
+:root{color-scheme:dark;--bg:#090b10;--panel:#11151d;--line:#242c38;--muted:#84909f;--lime:#c9ff45;--cyan:#4ce6d2;--red:#ff5268}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#243027 0,transparent 48%),var(--bg);color:#edf2f7;font:14px/1.5 Inter,ui-sans-serif,system-ui,Arial;min-height:100vh}
+main{width:min(1120px,calc(100% - 32px));margin:0 auto;padding:34px 0 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:22px}.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--lime);font-weight:800}.title{font-size:clamp(24px,4vw,38px);letter-spacing:-.045em;margin:5px 0}.sub{color:var(--muted);margin:0}.pill{border:1px solid #3c5142;color:var(--lime);border-radius:999px;padding:7px 12px;font-size:11px;letter-spacing:.1em;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0}.panel{background:linear-gradient(145deg,#151b24,#10141b);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}.metric-label{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.1em}.metric{font-size:clamp(24px,4vw,36px);font-weight:750;letter-spacing:-.04em;margin-top:7px;font-variant-numeric:tabular-nums}.unit{font-size:11px;color:var(--muted);margin-left:5px}
+.layout{display:grid;grid-template-columns:1.25fr .75fr;gap:12px}.section-title{font-size:13px;letter-spacing:.04em;margin:0 0 18px}.status{display:flex;align-items:center;gap:9px;color:var(--cyan);font-weight:700}.dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field label{display:block;color:var(--muted);font-size:11px;margin-bottom:7px}.field input{width:100%;accent-color:var(--lime)}.field output{display:block;font-size:20px;font-weight:700;margin-top:5px}.actions{display:flex;gap:9px;margin-top:18px;flex-wrap:wrap}button{border:0;border-radius:8px;padding:11px 17px;font-weight:800;cursor:pointer;background:var(--lime);color:#10150a}button.secondary{background:#202834;color:#e8edf3;border:1px solid #344050}button:disabled{opacity:.4;cursor:not-allowed}.bar{height:7px;background:#242c36;border-radius:20px;overflow:hidden;margin-top:18px}.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--lime));transition:width .2s}.log{height:180px;overflow:auto;font:11px/1.8 ui-monospace,monospace;color:#9ca9b7}.log div{border-bottom:1px solid #202833;padding:3px 0}.alert{display:none;margin-top:16px;border:1px solid #77313d;background:linear-gradient(120deg,#321820,#1c141b);border-radius:10px;padding:16px;color:#ffdce1}.alert.show{display:block;animation:flash .8s ease-in-out 2}.alert strong{display:block;color:#ff6b7d;font-size:14px;letter-spacing:.08em}.alert p{margin:6px 0 0;color:#e9b9c0}@keyframes flash{50%{border-color:#ff5268;box-shadow:0 0 22px #ff526822}}.foot{color:#637080;font-size:10px;margin-top:18px}
+@media(max-width:760px){main{width:min(100% - 22px,600px);padding-top:22px}.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.top{align-items:flex-start}.pill{font-size:9px}.panel{padding:15px}}
+</style>
+</head>
+<body><main>
+<header class="top"><div><div class="eyebrow">UNITÉ DE TEST · SESSION 18.11.2026</div><h1 class="title">TEST 18/11/2026</h1><p class="sub">Console de mesure — flux d’injection de données</p></div><span class="pill">NEON DATABASE · LIVE</span></header>
+<section class="grid">
+<div class="panel"><div class="metric-label">Enregistrements totaux</div><div class="metric" id="total">—</div></div>
+<div class="panel"><div class="metric-label">Débit actuel</div><div class="metric" id="rate">0<span class="unit">/s</span></div></div>
+<div class="panel"><div class="metric-label">Écrits pendant ce test</div><div class="metric" id="session">0</div></div>
+<div class="panel"><div class="metric-label">Durée de session</div><div class="metric" id="elapsed">00:00</div></div>
+</section>
+<section class="layout">
+<div class="panel"><h2 class="section-title">PARAMÈTRES DU FLUX</h2><div class="status"><span class="dot" id="dot"></span><span id="status">SYSTÈME EN ATTENTE</span></div>
+<div class="controls" style="margin-top:22px"><div class="field"><label for="target">Débit cible</label><input id="target" type="range" min="10" max="200" step="10" value="100"><output id="targetValue">100 données/s</output></div><div class="field"><label for="duration">Durée prévue</label><input id="duration" type="range" min="10" max="180" step="10" value="60"><output id="durationValue">60 secondes</output></div></div>
+<div class="bar"><span id="progress"></span></div><div class="actions"><button id="start">LANCER LE TEST</button><button id="stop" class="secondary" disabled>ARRÊTER</button><button id="refresh" class="secondary">ACTUALISER</button></div>
+<div id="alert" class="alert" role="alert"><strong>ALERTE PROTOCOLE — NIVEAU CRITIQUE</strong><p>Doses d’injection trop élevées. Seuil de tolérance dépassé. Vérification du protocole requise.</p></div>
+<p class="foot">La mesure des écritures et le compteur proviennent de la base. L’alerte protocole est un événement scénarisé pour la séquence.</p>
+</div>
+<div class="panel"><h2 class="section-title">JOURNAL SYSTÈME</h2><div class="log" id="log" aria-live="polite"></div></div>
+</section>
+<footer class="foot">SESSION 18.11.2026 · CONSOLE PRIVÉE · ACCÈS DIRECT UNIQUEMENT</footer>
+</main><script src="./app.js" defer></script></body></html>
