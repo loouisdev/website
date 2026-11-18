@@ -3,6 +3,7 @@
 const $=id=>document.getElementById(id), KEY='test18112026:events:v1', LIMIT=448;
 const state={running:false,started:0,inserted:0,total:0,rate:0,timer:null,seen:new Set()};
 const fmt=n=>Math.round(Number(n)||0).toLocaleString('fr-BE');
+function cleanupDuration(lines){let s=Math.ceil(lines),y=Math.floor(s/31536000);s%=31536000;let d=Math.floor(s/86400);s%=86400;let h=Math.floor(s/3600);s%=3600;let m=Math.floor(s/60);s%=60;return [y?y+' an'+(y>1?'s':''):null,d?d+' jour'+(d>1?'s':''):null,h?h+' h':null,m?m+' min':null,s?s+' s':null].filter(Boolean).join(' ')||'0 s';}
 const stamp=()=>new Date().toLocaleTimeString('fr-BE');
 function log(msg,type=''){const row=document.createElement('div');if(type)row.className=type;row.textContent='['+stamp()+'] '+msg;$('log').prepend(row);while($('log').children.length>900)$('log').lastChild.remove();}
 function running(v){state.running=v;$('start').disabled=v;$('stop').disabled=!v;}
@@ -43,7 +44,7 @@ const events={
 435:[['CRITIQUE','Échec des contrôles de santé sur les composants essentiels','error'],['CRITIQUE','Perte de disponibilité généralisée ; diagnostic en cours','error']],
 447:[['CRITIQUE','Erreurs simultanées sur la base de données et le stockage','error'],['CRITIQUE','Le centre ne reçoit plus de réponse cohérente des services','error'],['CRITIQUE','Dernier contrôle : authentification, API et interface injoignables','error']]
 };
-function stop(reason){if(!state.running)return;clearInterval(state.timer);running(false);$('rate').innerHTML='0<span class="unit">/s</span>';log(reason,'error');log('Diagnostic final : base de données noyée et manque de stockage','error');}
+function stop(reason){if(!state.running)return;clearInterval(state.timer);running(false);$('rate').innerHTML='0<span class="unit">/s</span>';log(reason,'error');log('Diagnostic final : base de données noyée et manque de stockage','error');log('BILAN FINAL · LIGNES ÉCRITES AU TOTAL : '+fmt(state.inserted),'error');log('ESTIMATION DE NETTOYAGE · à raison d’une ligne supprimée par seconde : '+cleanupDuration(state.inserted),'warn');}
 function tick(){if(!state.running)return;const t=Math.floor((Date.now()-state.started)/1000);$('elapsed').textContent=[Math.floor(t/3600),Math.floor(t%3600/60),t%60].map(n=>String(n).padStart(2,'0')).join(':');state.rate=10000+Math.floor(Math.random()*990001);state.inserted+=state.rate;$('rate').textContent=fmt(state.rate);$('rate').insertAdjacentHTML('beforeend','<span class="unit">/s</span>');store();
 if(events[t]&&!state.seen.has(t)){state.seen.add(t);events[t].forEach(([level,msg,type])=>log(level+' · '+msg,type));}
 if(t>0&&t%12===0){const q=Math.min(99,Math.floor(12+t/4+Math.random()*12)),lat=Math.floor(80+t*18+Math.random()*250);log('TÉLÉMÉTRIE · '+fmt(state.rate)+' événements/s · file '+q+' % · latence '+fmt(lat)+' ms','warn');}
