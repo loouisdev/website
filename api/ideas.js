@@ -131,7 +131,14 @@ module.exports = async function handler(req, res) {
     if (error && error.code === 'DATABASE_NOT_CONFIGURED') {
       return reply(res, 503, { error: 'Configure DATABASE_URL dans les variables d’environnement Vercel pour activer les idées.' });
     }
-    console.error('Ideas API error:', error && error.name ? error.name : 'UnknownError');
+    const diagnostic = error && typeof error === 'object' ? {
+      name: error.name || 'UnknownError',
+      code: typeof error.code === 'string' ? error.code : undefined,
+      message: typeof error.message === 'string'
+        ? error.message.replace(/postgres(?:ql)?:\\/\\/[^\\s'"\x60]+/gi, '[DATABASE_URL masquée]').slice(0, 500)
+        : undefined
+    } : { name: 'UnknownError' };
+    console.error('Ideas API error:', JSON.stringify(diagnostic));
     return reply(res, 500, { error: 'Le service est momentanément indisponible.' });
   }
 };
