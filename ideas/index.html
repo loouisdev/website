@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#D3FCF4">
+<meta name="description" content="Propose une amélioration pour Loouis Launcher, découvre les idées de la communauté et vote sans inscription.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://www.loouis.xyz/ideas/">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_BE">
+<meta property="og:site_name" content="Loouis Launcher"><meta property="og:title" content="Boîte à idées publique — Loouis Launcher">
+<meta property="og:description" content="Propose une amélioration, découvre les idées de la communauté et vote sans créer de compte.">
+<meta property="og:url" content="https://www.loouis.xyz/ideas/"><meta property="og:image" content="https://www.loouis.xyz/icon-512.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Boîte à idées publique — Loouis Launcher">
+<meta name="twitter:description" content="Propose une amélioration et vote sans inscription."><meta name="twitter:image" content="https://www.loouis.xyz/icon-512.png">
+<title>Boîte à idées publique — Loouis Launcher</title>
+<link rel="icon" href="/logo.png" type="image/png"><link rel="stylesheet" href="/app-common.css"><link rel="stylesheet" href="./ideas.css">
+<script src="/app-common.js" defer></script><script src="./ideas.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Boîte à idées Loouis Launcher","url":"https://www.loouis.xyz/ideas/","applicationCategory":"CommunityApplication","operatingSystem":"Any","inLanguage":"fr-BE","isAccessibleForFree":true,"description":"Boîte à idées publique permettant de proposer des fonctionnalités et de voter sans inscription.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
+</head>
+<body>
+<header class="idea-topbar">
+<a class="idea-brand" href="/" aria-label="Loouis Launcher, accueil"><img src="/logo.png" alt="" width="36" height="36"><span>Loouis <b>Launcher</b></span></a>
+<a class="idea-back" href="/">Retour aux applications</a>
+</header>
+<nav class="idea-breadcrumb" aria-label="Fil d’Ariane"><a href="/">Accueil</a> <span aria-hidden="true">/</span> <span aria-current="page">Boîte à idées</span></nav>
+<main class="idea-main">
+<section class="idea-hero" aria-labelledby="ideaPageTitle">
+<div class="idea-hero-copy"><p class="idea-eyebrow">COMMUNAUTÉ LOOUIS</p><h1 id="ideaPageTitle">Une idée pour Loouis ? <span>Propose-la.</span></h1>
+<p>Partage une fonctionnalité, un nouvel outil ou une amélioration. Les visiteurs votent pour faire remonter les idées les plus utiles.</p>
+<div class="idea-hero-points"><span>Sans inscription</span><span>Propositions publiques</span><span>Un vote par idée et navigateur</span></div></div>
+<div class="idea-stats" aria-label="Statistiques"><div class="idea-stat"><strong id="ideaTotal">—</strong><span>idées publiées</span></div><div class="idea-stat"><strong id="ideaVotes">—</strong><span>votes de la communauté</span></div></div>
+</section>
+<div class="idea-layout">
+<section class="idea-form-panel" aria-labelledby="ideaFormTitle">
+<div class="idea-section-heading"><p class="idea-eyebrow">CONTRIBUER</p><h2 id="ideaFormTitle">Proposer une idée</h2></div>
+<p class="idea-message" id="ideaMessage" role="status" aria-live="polite"></p>
+<form class="idea-form" id="ideaForm">
+<label class="idea-field"><span>Titre de l’idée</span><input type="text" name="title" minlength="5" maxlength="100" placeholder="Ex. Ajouter un calculateur de VMA" required></label>
+<label class="idea-field"><span>Catégorie</span><select name="category" required><option value="feature">Nouvelle fonctionnalité</option><option value="tool">Nouvel outil</option><option value="design">Design et ergonomie</option><option value="bug">Correction d’un problème</option><option value="other">Autre</option></select></label>
+<label class="idea-field"><span>Description</span><textarea id="ideaDescription" name="description" minlength="20" maxlength="1200" placeholder="Explique ce que tu aimerais, comment cela fonctionnerait et pourquoi ce serait utile…" required></textarea><small id="ideaDescriptionCount">0 / 1 200</small></label>
+<label class="idea-honeypot" aria-hidden="true">Ne pas remplir<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+<button class="idea-submit" id="ideaSubmit" type="submit">Publier mon idée</button>
+<p class="idea-form-note">Aucun compte, nom ou e-mail demandé. Une proposition est visible par tous. Évite d’ajouter des informations personnelles.</p>
+</form></section>
+<section class="idea-feed-panel" aria-labelledby="ideaFeedTitle">
+<div class="idea-feed-top"><div class="idea-section-heading"><p class="idea-eyebrow">LES PROPOSITIONS</p><h2 id="ideaFeedTitle">Les idées de la communauté</h2></div>
+<div class="idea-feed-controls"><label><span class="idea-honeypot">Rechercher</span><input class="idea-search" id="ideaSearch" type="search" placeholder="Rechercher…" aria-label="Rechercher une idée"></label>
+<label><span class="idea-honeypot">Trier</span><select class="idea-sort" id="ideaSort" aria-label="Trier"><option value="popular">Populaires</option><option value="recent">Récentes</option></select></label></div></div>
+<div class="idea-filter-row" role="group" aria-label="Filtrer par catégorie">
+<button class="idea-filter is-active" type="button" data-idea-filter="all" aria-pressed="true">Tout</button><button class="idea-filter" type="button" data-idea-filter="feature" aria-pressed="false">Fonctionnalités</button><button class="idea-filter" type="button" data-idea-filter="tool" aria-pressed="false">Outils</button><button class="idea-filter" type="button" data-idea-filter="design" aria-pressed="false">Design</button><button class="idea-filter" type="button" data-idea-filter="bug" aria-pressed="false">Corrections</button><button class="idea-filter" type="button" data-idea-filter="other" aria-pressed="false">Autres</button>
+</div>
+<p class="idea-visible-count" id="ideaVisibleCount" aria-live="polite">Chargement…</p><div class="idea-list" id="ideaList" role="list"><div class="idea-empty"><p>Chargement des idées…</p></div></div>
+</section></div>
+<section class="idea-guide" aria-labelledby="ideaGuideTitle"><p class="idea-eyebrow">COMMENT ÇA MARCHE ?</p><h2 id="ideaGuideTitle">Une boîte à idées ouverte à tous</h2>
+<div class="idea-guide-grid"><div><h3>Proposer sans compte</h3><p>Écris un titre, choisis une catégorie et explique ton idée. Elle est publiée immédiatement si les champs sont valides.</p></div><div><h3>Voter pour les idées utiles</h3><p>Un identifiant anonyme sécurisé est conservé dans un cookie. Il permet un vote par idée et navigateur.</p></div></div>
+<h3>Règles de publication</h3><p>Ne publie pas de coordonnées, données privées, mots de passe ou contenu illégal. Les propositions abusives peuvent être supprimées. Consulte la <a href="/privacy/">politique de confidentialité</a> et les <a href="/terms/">conditions d’utilisation</a>.</p>
+</section></main>
+<footer class="idea-legal-footer"><span>© 2026 Loouis Launcher</span><a href="mailto:website@loouis.xyz">Contact</a><a href="/legal/">Mentions légales</a><a href="/privacy/">Confidentialité</a><a href="/cookies/">Cookies</a><a href="/terms/">Conditions d’utilisation</a></footer>
+</body></html>
