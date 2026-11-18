@@ -135,7 +135,7 @@ module.exports = async function handler(req, res) {
       name: error.name || 'UnknownError',
       code: typeof error.code === 'string' ? error.code : undefined,
       message: typeof error.message === 'string'
-        ? error.message.replace(/postgres(?:ql)?:\\/\\/[^\\s'"\x60]+/gi, '[DATABASE_URL masquée]').slice(0, 500)
+        ? error.message.replace(/postgres(?:ql)?:\/\/[^\s'"]+/gi, '[DATABASE_URL masquée]').slice(0, 500)
         : undefined
     } : { name: 'UnknownError' };
     console.error('Ideas API error:', JSON.stringify(diagnostic));
