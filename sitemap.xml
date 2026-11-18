@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.loouis.xyz/</loc><lastmod>2026-11-16</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://www.loouis.xyz/</loc><lastmod>2026-11-18</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://www.loouis.xyz/tripcheck/</loc><lastmod>2026-11-16</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.loouis.xyz/packcheck/</loc><lastmod>2026-11-16</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.loouis.xyz/focustimer/</loc><lastmod>2026-11-16</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -19,6 +19,7 @@
   <url><loc>https://www.loouis.xyz/grocerycheck/</loc><lastmod>2026-11-16</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.loouis.xyz/fridgecheck/</loc><lastmod>2026-11-16</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.loouis.xyz/cleanplan/</loc><lastmod>2026-11-16</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.loouis.xyz/ideas/</loc><lastmod>2026-11-18</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.loouis.xyz/legal/</loc><lastmod>2026-11-16</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>
   <url><loc>https://www.loouis.xyz/privacy/</loc><lastmod>2026-11-16</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>
   <url><loc>https://www.loouis.xyz/cookies/</loc><lastmod>2026-11-16</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>
