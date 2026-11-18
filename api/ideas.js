@@ -44,7 +44,7 @@ function ipHash(req) {
   return createHmac('sha256', secret).update(String(ip)).digest('hex');
 }
 async function allowed(dbQuery, req, action, max) {
-  const rows = await dbQuery(
+  const rows = await dbQuery.query(
     "WITH expired AS (DELETE FROM public.idea_rate_limits WHERE window_started_at < now() - interval '24 hours' RETURNING ip_hash), " +
     "bumped AS (" +
       "INSERT INTO public.idea_rate_limits (ip_hash, action, window_started_at, request_count) VALUES ($1, $2, now(), 1) " +
