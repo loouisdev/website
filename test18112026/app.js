@@ -3,7 +3,7 @@
 const $=id=>document.getElementById(id), KEY='test18112026:events:v1', LIMIT=448;
 const state={running:false,started:0,inserted:0,total:0,rate:0,timer:null,seen:new Set()};
 const fmt=n=>Math.round(Number(n)||0).toLocaleString('fr-BE');
-function cleanupDuration(lines){let s=Math.ceil(lines),y=Math.floor(s/31536000);s%=31536000;let d=Math.floor(s/86400);s%=86400;let h=Math.floor(s/3600);s%=3600;let m=Math.floor(s/60);s%=60;return [y?y+' an'+(y>1?'s':''):null,d?d+' jour'+(d>1?'s':''):null,h?h+' h':null,m?m+' min':null,s?s+' s':null].filter(Boolean).join(' ')||'0 s';}
+function cleanupDuration(lines){let s=Math.ceil(lines/10.83),y=Math.floor(s/31536000);s%=31536000;let d=Math.floor(s/86400);s%=86400;let h=Math.floor(s/3600);s%=3600;let m=Math.floor(s/60);s%=60;return [y?y+' an'+(y>1?'s':''):null,d?d+' jour'+(d>1?'s':''):null,h?h+' h':null,m?m+' min':null,s?s+' s':null].filter(Boolean).join(' ')||'0 s';}
 const stamp=()=>new Date().toLocaleTimeString('fr-BE');
 function log(msg,type=''){const row=document.createElement('div');if(type)row.className=type;row.textContent='['+stamp()+'] '+msg;$('log').prepend(row);while($('log').children.length>900)$('log').lastChild.remove();}
 function running(v){state.running=v;$('start').disabled=v;$('stop').disabled=!v;}
