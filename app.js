@@ -19,7 +19,10 @@
 { name:'GroceryCheck', category:'Maison', description:'Liste de courses avec catégories, quantités et suivi des articles déjà achetés.', href:'/grocerycheck/' },
 { name:'FridgeCheck', category:'Maison', description:'Inventaire du frigo et des placards avec dates saisies et priorités d’utilisation.', href:'/fridgecheck/' },
 { name:'CleanPlan', category:'Maison', description:'Génère un plan de ménage selon les pièces, le niveau et le temps disponible.', href:'/cleanplan/' },
-{ name:'Boîte à idées', category:'Communauté', description:'Propose des améliorations pour Loouis Launcher et vote pour les idées de la communauté, sans inscription.', href:'/ideas/' }
+{ name:'Boîte à idées', category:'Communauté', description:'Propose des améliorations pour Loouis Launcher et vote pour les idées de la communauté, sans inscription.', href:'/ideas/' },
+{ name:'ScamRadar', category:'Communauté', description:'Consulte et partage des signalements communautaires de sites et messages suspects.', href:'/scamradar/' },
+{ name:'StatusBoard', category:'Communauté', description:'Découvre les états de fonctionnement rapportés par la communauté pour les services en ligne.', href:'/statusboard/' },
+{ name:'FreeAlternatives', category:'Communauté', description:'Trouve des alternatives gratuites, freemium et open source aux logiciels payants.', href:'/freealternatives/' }
   ];
 
   const grid = document.querySelector('#appGrid');
