@@ -121,7 +121,9 @@ async function submit(q,req,b,app,user) {
   const authorLabel = user?'Membre':'Visiteur';
   if (app==='scamradar') {
     const type=clean(b.reportType,24), title=clean(b.title,140), summary=clean(b.summary,1600);
-    const url=safeUrl(b.targetUrl), category=clean(b.category,40);
+    let url=safeUrl(b.targetUrl);
+    if (url) { const parsed = new URL(url); parsed.search = ''; parsed.hash = ''; url = parsed.toString(); }
+    const category=clean(b.category,40);
     if (!['website','email','sms','message','other'].includes(type)||count(title)<6||count(summary)<20||!CATEGORIES.scamradar.has(category)||url===null) return {status:400,body:{error:'Vérifie les champs et décris les faits sans données personnelles.'}};
     if (/(\+?\d[\d\s().-]{7,}\d)|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}/.test(summary)) return {status:400,body:{error:'Ne publie pas de numéro de téléphone ni d’adresse e-mail personnelle.'}};
     if (!await rateLimit(q,req,'submit_scam',3)) return {status:429,body:{error:'Trop de propositions. Réessaie dans une heure.'}};
@@ -212,8 +214,8 @@ module.exports = async function handler(req,res) {
     } else return reply(res,400,{error:'Action inconnue.'});
     return reply(res,result.status,result.body);
   } catch (error) {
-    const status=error?.status||(error?.code==='DATABASE_NOT_CONFIGURED'?503:500);
+    const status=error?.status||(error?.code==='DATABASE_NOT_CONFIGURED'?503:error?.code==='23505'?409:500);
     if (status>=500) console.error('Community API error:',JSON.stringify({name:error?.name||'Error',code:error?.code,message:String(error?.message||'UnknownError').replace(/postgres(?:ql)?:\/\/[^\s'"]+/gi,'[DATABASE_URL masquée]').slice(0,400)}));
-    return reply(res,status,{error:status===401?'Session invalide ou expirée. Reconnecte-toi.':status===503?'Configure DATABASE_URL dans Vercel.':'Le service est momentanément indisponible.'});
+    return reply(res,status,{error:status===401?'Session invalide ou expirée. Reconnecte-toi.':status===503?'Configure DATABASE_URL dans Vercel.':status===409?'Cette proposition existe déjà dans la base.':'Le service est momentanément indisponible.'});
   }
 };

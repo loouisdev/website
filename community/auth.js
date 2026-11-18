@@ -10,8 +10,13 @@ export async function sessionState() {
   return {auth,session:result.data?.session||null,user:result.data?.user||null};
 }
 export async function authHeaders() {
-  try { const state=await sessionState(); return state.session?.token?{Authorization:'Bearer '+state.session.token}:{}; }
-  catch { return {}; }
+  const state=await sessionState();
+  if(!state.user) return {};
+  const result=await state.auth.token();
+  if(result.error) throw new Error(result.error.message||'Impossible de vérifier la session.');
+  const token=result.data?.token;
+  if(!token) throw new Error('Aucun jeton de session disponible. Reconnecte-toi.');
+  return {Authorization:'Bearer '+token};
 }
 export async function setupAuthUI() {
   const root=document.getElementById('authWidget');

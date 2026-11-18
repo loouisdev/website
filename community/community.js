@@ -43,7 +43,7 @@ function textOf(x){
 function card(x){
  let title='',meta='';
  if(app==='scamradar'){
-  title=x.title;meta='<span class="comm-chip">'+esc(x.category)+'</span><span class="comm-chip">'+esc(x.report_type)+'</span>'+(x.target_url?'<a class="comm-url" href="'+esc(x.target_url)+'" target="_blank" rel="noopener noreferrer">'+esc(new URL(x.target_url).hostname)+'</a>':'');
+  title=x.title;meta='<span class="comm-chip">'+esc(x.category)+'</span><span class="comm-chip">'+esc(x.report_type)+'</span>'+(x.target_url?'<span class="comm-url">'+esc(new URL(x.target_url).hostname)+'</span>':'');
  }else if(app==='statusboard'){
   title=x.service_name;meta='<span class="comm-state state-'+esc(x.reported_state)+'">'+esc(stateNames[x.reported_state]||'État rapporté')+'</span><span class="comm-chip">'+esc(x.category)+'</span>'+(x.service_url?'<a class="comm-url" href="'+esc(x.service_url)+'" target="_blank" rel="noopener noreferrer">Site officiel</a>':'');
  }else{
@@ -55,7 +55,7 @@ function render(){
  if(busy){list.innerHTML='<p class="comm-empty">Chargement…</p>';return;}
  const term=search.value.trim().toLocaleLowerCase('fr-BE'), visible=items.filter(x=>!term||textOf(x).includes(term));
  document.getElementById('communityVisible').textContent=visible.length+' contribution(s)';
- list.innerHTML=visible.length?visible.map(card).join():'<div class="comm-empty"><strong>'+esc(cfg.empty)+'</strong><p>Tu peux proposer la première contribution.</p></div>';
+ list.innerHTML=visible.length?visible.map(card).join(''):'<div class="comm-empty"><strong>'+esc(cfg.empty)+'</strong><p>Tu peux proposer la première contribution.</p></div>';
 }
 async function load(){
  busy=true;render();
