@@ -74,16 +74,16 @@ module.exports = async function handler(req, res) {
     const query = db();
     if (req.method === 'GET') {
       const voter = getVoter(req, res);
-      await query("DELETE FROM public.idea_rate_limits WHERE window_started_at < now() - interval '24 hours'");
+      await query.query("DELETE FROM public.idea_rate_limits WHERE window_started_at < now() - interval '24 hours'");
       const sort = req.query && req.query.sort === 'recent' ? 'recent' : 'popular';
       const order = sort === 'recent' ? 'i.created_at DESC' : 'i.vote_count DESC, i.created_at DESC';
-      const rows = await query(
+      const rows = await query.query(
         "SELECT i.id, i.title, i.description, i.category, i.status, i.vote_count, i.created_at, " +
         "EXISTS (SELECT 1 FROM public.idea_votes v WHERE v.idea_id = i.id AND v.voter_id = $1::uuid) AS has_voted " +
         "FROM public.ideas i WHERE i.status <> 'declined' ORDER BY " + order + " LIMIT 100",
         [voter]
       );
-      const stats = await query("SELECT count(*)::int AS total, COALESCE(sum(vote_count),0)::int AS votes FROM public.ideas WHERE status <> 'declined'");
+      const stats = await query.query("SELECT count(*)::int AS total, COALESCE(sum(vote_count),0)::int AS votes FROM public.ideas WHERE status <> 'declined'");
       return reply(res, 200, { ideas: rows, stats: stats[0] || { total: 0, votes: 0 } });
     }
 
@@ -100,7 +100,7 @@ module.exports = async function handler(req, res) {
       if (length(description) < 20 || length(description) > 1200) return reply(res, 400, { error: 'La description doit contenir entre 20 et 1 200 caractères.' });
       if (!CATEGORIES.has(category)) return reply(res, 400, { error: 'Choisis une catégorie valide.' });
       if (!(await allowed(query, req, 'submit', 3))) return reply(res, 429, { error: 'Trop de propositions. Réessaie dans une heure.' });
-      const rows = await query(
+      const rows = await query.query(
         "INSERT INTO public.ideas (title, description, category) VALUES ($1,$2,$3) RETURNING id,title,description,category,status,vote_count,created_at",
         [title, description, category]
       );
@@ -112,7 +112,7 @@ module.exports = async function handler(req, res) {
       if (!UUID.test(id)) return reply(res, 400, { error: 'Cette idée est invalide.' });
       if (!(await allowed(query, req, 'vote', 40))) return reply(res, 429, { error: 'Trop de votes. Réessaie dans une heure.' });
       const voter = getVoter(req, res);
-      const result = await query(
+      const result = await query.query(
         "WITH fresh_vote AS (" +
           "INSERT INTO public.idea_votes (idea_id,voter_id) SELECT i.id,$2::uuid FROM public.ideas i " +
           "WHERE i.id=$1::uuid AND i.status <> 'declined' ON CONFLICT (idea_id,voter_id) DO NOTHING RETURNING idea_id" +
