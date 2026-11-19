@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#FDF8F5">
+        <meta name="theme-color" content="#1A1A1A">
   <title>Nowel List — Ma liste de Noël</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,6 +39,7 @@
       color: var(--text);
       line-height: 1.6;
       min-height: 100vh;
+      padding-bottom: 2rem;
     }
 
     .skip-link {
@@ -140,14 +141,52 @@
 
     .gift-item:hover {
       border-color: var(--accent);
-      box-shadow: 0 2px 8px rgba(179, 38, 30, 0.1);
+      box-shadow: 0 2px 8px rgba(179, 38, 30, 0.15);
+    }
+
+    .no-take-section {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .no-take-section h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      text-wrap: balance;
+      color: var(--text);
+    }
+
+    .no-take-item {
+      display: grid;
+      grid-template-columns: 120px 1fr auto;
+      gap: 1rem;
+      align-items: center;
+      padding: 1rem 1rem 1rem 1.25rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 0;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .no-take-item:hover {
+      border-color: var(--accent);
+      box-shadow: 0 2px 8px rgba(179, 38, 30, 0.15);
+    }
+
+    .no-take-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
     }
 
     .gift-image {
       width: 120px;
       height: 120px;
       overflow: hidden;
-      background: var(--border);
       flex-shrink: 0;
     }
 
@@ -168,7 +207,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, var(--border) 0%, #D4CFC5 100%);
+      background: linear-gradient(135deg, var(--border) 0%, #C9BFC4 100%);
       color: var(--text-muted);
       font-size: 0.7rem;
       font-weight: 500;
@@ -214,55 +253,9 @@
       letter-spacing: 0.02em;
     }
 
-    .add-section {
-      margin-top: 3rem;
-      padding-top: 2rem;
-      border-top: 1px solid var(--border);
-    }
 
-    .add-section h2 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.5rem;
-      font-weight: 600;
-      margin-bottom: 1.25rem;
-      text-wrap: balance;
-    }
 
-    .add-form {
-      display: grid;
-      gap: 1rem;
-    }
 
-    .toast {
-      position: fixed;
-      bottom: 2rem;
-      left: 50%;
-      transform: translateX(-50%) translateY(100px);
-      background: var(--text);
-      color: var(--bg);
-      padding: 0.75rem 1.25rem;
-      border-radius: 4px;
-      font-size: 0.875rem;
-      font-weight: 500;
-      opacity: 0;
-      transition: transform 0.3s ease, opacity 0.3s ease;
-      z-index: 1000;
-      pointer-events: none;
-    }
-
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
-      opacity: 1;
-    }
-
-    footer {
-      text-align: center;
-      padding: 2rem;
-      color: var(--text-muted);
-      font-size: 0.8rem;
-      border-top: 1px solid var(--border);
-      margin-top: 3rem;
-    }
 
     @media (max-width: 600px) {
       header {
@@ -289,6 +282,43 @@
         justify-self: start;
         margin-top: 0.25rem;
       }
+
+      .no-take-item {
+        grid-template-columns: 80px 1fr;
+        gap: 0.75rem;
+        padding: 0.85rem;
+      }
+
+      .no-take-image {
+        width: 80px;
+        height: 80px;
+      }
+
+      .no-take-price {
+        grid-column: 1 / -1;
+        justify-self: start;
+        margin-top: 0.25rem;
+      }
+
+      .no-take-form {
+        grid-template-columns: 1fr;
+      }
+
+      .no-take-title {
+        width: 100%;
+      }
+
+      .no-take-price {
+        width: 100%;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .submit-btn {
+        width: 100%;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -303,6 +333,7 @@
         scroll-behavior: auto;
       }
     }
+
   </style>
 </head>
 <body>
@@ -332,59 +363,15 @@
 
     <ul class="gift-list" id="giftList">
     </ul>
+
+    <section class="no-take-section">
+      <h2>Les choses à ne pas prendre</h2>
+      <ul class="no-take-list" id="noTakeList">
+      </ul>
+    </section>
   </main>
 
-  <footer>
-    <p>Nowel List — fait pour Noël</p>
-  </footer>
-
   <script>
-    (function() {
-      const initialGifts = [
-        {
-          title: "Casque audio sans fil",
-          description: "Pour écouter la radio en silence pendant les préparatifs.",
-          price: 79.99,
-          image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=240&h=240&fit=crop"
-        },
-        {
-          title: "Bonbons artisanaux",
-          description: "Un compartiment de bonbons faits maison pour tout le monde.",
-          price: 18.50,
-          image: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=240&h=240&fit=crop"
-        },
-        {
-          title: "Chaussettes en laine",
-          description: "Chaussettes épaisses pour les pieds froids le matin.",
-          price: 14.00,
-          image: "https://images.unsplash.com/photo-1586350977771-b3b0abd50c82?w=240&h=240&fit=crop"
-        }
-      ];
-
-      let gifts = [...initialGifts];
-
-      const giftListEl = document.getElementById('giftList');
-      const giftCountEl = document.getElementById('giftCount');
-
-      function render() {
-        giftListEl.innerHTML = '';
-        gifts.forEach(function(gift) {
-          const li = document.createElement('li');
-          li.className = 'gift-item';
-          li.innerHTML =
-            '<div class="gift-image">' +
-              '<img src="' + gift.image + '" alt="" loading="lazy" onerror="this.parentElement.innerHTML=\'<div class=placeholder>Image</div>\'">' +
-            '</div>' +
-            '<div class="gift-details">' +
-              '<h3 class="gift-title">' + gift.title + '</h3>' +
-              '<p class="gift-description">' + gift.description + '</p>' +
-            '</div>' +
-            '<span class="gift-price">' + gift.price.toFixed(2) + ' €</span>';
-          giftListEl.appendChild(li);
-        });
-        giftCountEl.innerHTML = '<strong>' + gifts.length + '</strong> cadeaux sur ta liste';
-      }
-
       render();
     })();
   </script>
