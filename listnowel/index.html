@@ -364,15 +364,86 @@
     <ul class="gift-list" id="giftList">
     </ul>
 
-    <section class="no-take-section">
-      <h2>Les choses à ne pas prendre</h2>
-      <ul class="no-take-list" id="noTakeList">
-      </ul>
-    </section>
+    <p class="gift-count" id="noTakeCount"><strong>3</strong> choses à ne pas prendre</p>
+
+    <ul class="no-take-list" id="noTakeList">
+    </ul>
   </main>
 
   <script>
-      render();
+    (function() {
+      const giftListEl = document.getElementById('giftList');
+      const giftCountEl = document.getElementById('giftCount');
+      const noTakeListEl = document.getElementById('noTakeList');
+      const noTakeCountEl = document.getElementById('noTakeCount');
+
+      const gifts = [
+        {
+          title: "Casque audio sans fil",
+          description: "Pour écouter la radio en silence pendant les préparatifs.",
+          price: 79.99,
+          image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=240&h=240&fit=crop"
+        },
+        {
+          title: "Bonbons artisanaux",
+          description: "Un compartiment de bonbons faits maison pour tout le monde.",
+          price: 18.50,
+          image: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=240&h=240&fit=crop"
+        },
+        {
+          title: "Chaussettes en laine",
+          description: "Chaussettes épaisses pour les pieds froids le matin.",
+          price: 14.00,
+          image: "https://images.unsplash.com/photo-1586350977771-b3b0abd50c82?w=240&h=240&fit=crop"
+        }
+      ];
+
+      const noTakeList = [
+        {
+          title: "Chocolat noir",
+          description: "Il finit toujours trop vite.",
+          price: 6.50,
+          image: "https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=240&h=240&fit=crop"
+        },
+        {
+          title: "Vêtements sans étiquette",
+          description: "Souvent trop grand ou trop petit.",
+          price: 25.00,
+          image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=240&h=240&fit=crop"
+        },
+        {
+          title: "Cuisinière électrique",
+          description: "Pas assez d'espace dans la cuisine.",
+          price: 49.99,
+          image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=240&h=240&fit=crop"
+        }
+      ];
+
+      function renderList(list, container, countEl, labelSingular, labelPlural) {
+        container.innerHTML = '';
+        list.forEach(function(item) {
+          const li = document.createElement('li');
+          li.className = 'gift-item';
+          if (container.id === 'noTakeList') {
+            li.className = 'no-take-item';
+          }
+          li.innerHTML =
+            '<div class="gift-image">' +
+              '<img src="' + item.image + '" alt="" loading="lazy">' +
+            '</div>' +
+            '<div class="gift-details">' +
+              '<h3 class="gift-title">' + item.title + '</h3>' +
+              '<p class="gift-description">' + item.description + '</p>' +
+            '</div>' +
+            '<span class="gift-price">' + item.price.toFixed(2) + ' €</span>';
+          container.appendChild(li);
+        });
+        const count = list.length;
+        countEl.innerHTML = '<strong>' + count + '</strong> ' + (count === 1 ? labelSingular : labelPlural);
+      }
+
+      renderList(gifts, giftListEl, giftCountEl, 'cadeau sur ta liste', 'cadeaux sur ta liste');
+      renderList(noTakeList, noTakeListEl, noTakeCountEl, 'chose à ne pas prendre', 'choses à ne pas prendre');
     })();
   </script>
 </body>
