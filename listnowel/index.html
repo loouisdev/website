@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FDF8F5">
+  <title>Nowel List — Ma liste de Noël</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+  <style>
+    :root {
+      --bg: #FDF8F5;
+      --bg-card: #FFFFFF;
+      --text: #1A1A1A;
+      --text-muted: #6B6B6B;
+      --accent: #B3261E;
+      --accent-green: #2D6A4F;
+      --accent-soft: #F7E8E8;
+      --border: #EDE5DF;
+      --price-bg: #B3261E;
+      --price-text: #FFFFFF;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      background: var(--text);
+      color: var(--bg);
+      padding: 8px 16px;
+      border-radius: 0 0 8px 8px;
+      z-index: 100;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    .skip-link:focus {
+      top: 0;
+    }
+
+    header {
+      padding: 3rem 2rem 2rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .header-content {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .logo svg {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      text-wrap: balance;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      font-weight: 400;
+    }
+
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .gift-count {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      font-weight: 500;
+    }
+
+    .gift-count strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .gift-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .gift-item {
+      display: grid;
+      grid-template-columns: 120px 1fr auto;
+      gap: 1rem;
+      align-items: center;
+      padding: 1rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 0;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .gift-item:hover {
+      border-color: var(--accent);
+      box-shadow: 0 2px 8px rgba(179, 38, 30, 0.1);
+    }
+
+    .gift-image {
+      width: 120px;
+      height: 120px;
+      overflow: hidden;
+      background: var(--border);
+      flex-shrink: 0;
+    }
+
+    .gift-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gift-image img[src=""] {
+      display: none;
+    }
+
+    .gift-image .placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--border) 0%, #D4CFC5 100%);
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .gift-details {
+      min-width: 0;
+    }
+
+    .gift-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 1.3;
+      margin-bottom: 0.35rem;
+      text-wrap: balance;
+    }
+
+    .gift-description {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 0.5rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .gift-price {
+      display: inline-flex;
+      align-items: center;
+      background: var(--price-bg);
+      color: var(--price-text);
+      padding: 0.3rem 0.7rem;
+      border-radius: 0;
+      font-size: 0.85rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      letter-spacing: 0.02em;
+    }
+
+    .add-section {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .add-section h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+      text-wrap: balance;
+    }
+
+    .add-form {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--text);
+      color: var(--bg);
+      padding: 0.75rem 1.25rem;
+      border-radius: 4px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      opacity: 0;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      z-index: 1000;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      border-top: 1px solid var(--border);
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 2rem 1.25rem 1.5rem;
+      }
+
+      main {
+        padding: 1.25rem;
+      }
+
+      .gift-item {
+        grid-template-columns: 80px 1fr;
+        gap: 0.75rem;
+        padding: 0.85rem;
+      }
+
+      .gift-image {
+        width: 80px;
+        height: 80px;
+      }
+
+      .gift-price {
+        grid-column: 1 / -1;
+        justify-self: start;
+        margin-top: 0.25rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+  <header>
+    <div class="header-content">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="18" y="4" width="4" height="6" fill="#B3261E"/>
+          <rect x="10" y="11" width="20" height="5" fill="#B3261E"/>
+          <rect x="6" y="17" width="28" height="5" fill="#B3261E"/>
+          <rect x="3" y="24" width="34" height="5" fill="#2D6A4F"/>
+          <rect x="13" y="31" width="14" height="4" fill="#2D6A4F"/>
+          <circle cx="20" cy="22" r="1.75" fill="#FFFFFF"/>
+          <circle cx="12" cy="29" r="1.25" fill="#FFFFFF"/>
+          <circle cx="28" cy="29" r="1.25" fill="#FFFFFF"/>
+        </svg>
+        <h1>Nowel List</h1>
+      </div>
+      <p class="subtitle">Ta liste de cadeaux de Noël</p>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <p class="gift-count" id="giftCount"><strong>3</strong> cadeaux sur ta liste</p>
+
+    <ul class="gift-list" id="giftList">
+    </ul>
+  </main>
+
+  <footer>
+    <p>Nowel List — fait pour Noël</p>
+  </footer>
+
+  <script>
+    (function() {
+      const initialGifts = [
+        {
+          title: "Casque audio sans fil",
+          description: "Pour écouter la radio en silence pendant les préparatifs.",
+          price: 79.99,
+          image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=240&h=240&fit=crop"
+        },
+        {
+          title: "Bonbons artisanaux",
+          description: "Un compartiment de bonbons faits maison pour tout le monde.",
+          price: 18.50,
+          image: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=240&h=240&fit=crop"
+        },
+        {
+          title: "Chaussettes en laine",
+          description: "Chaussettes épaisses pour les pieds froids le matin.",
+          price: 14.00,
+          image: "https://images.unsplash.com/photo-1586350977771-b3b0abd50c82?w=240&h=240&fit=crop"
+        }
+      ];
+
+      let gifts = [...initialGifts];
+
+      const giftListEl = document.getElementById('giftList');
+      const giftCountEl = document.getElementById('giftCount');
+
+      function render() {
+        giftListEl.innerHTML = '';
+        gifts.forEach(function(gift) {
+          const li = document.createElement('li');
+          li.className = 'gift-item';
+          li.innerHTML =
+            '<div class="gift-image">' +
+              '<img src="' + gift.image + '" alt="" loading="lazy" onerror="this.parentElement.innerHTML=\'<div class=placeholder>Image</div>\'">' +
+            '</div>' +
+            '<div class="gift-details">' +
+              '<h3 class="gift-title">' + gift.title + '</h3>' +
+              '<p class="gift-description">' + gift.description + '</p>' +
+            '</div>' +
+            '<span class="gift-price">' + gift.price.toFixed(2) + ' €</span>';
+          giftListEl.appendChild(li);
+        });
+        giftCountEl.innerHTML = '<strong>' + gifts.length + '</strong> cadeaux sur ta liste';
+      }
+
+      render();
+    })();
+  </script>
+</body>
+</html>
