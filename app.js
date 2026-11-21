@@ -58,7 +58,7 @@
   { name:'TicTacToe', category:'Jeu', description:'Joue au morpion contre un adversaire contrôlé par l’ordinateur.', href:'/tictactoe/' },
   { name:'FlashCards', category:'Productivité', description:'Crée des cartes de révision temporaires et révise-les dans cette page.', href:'/flashcards/' },
   { name:'KeyTrainer', category:'Jeu', description:'Entraîne-toi à taper un texte et mesure ta vitesse ainsi que ta précision.', href:'/keytrainer/' },
-  { name:'WorkoutRandom', category:'Sport', description:'Génère une séance aléatoire selon le temps disponible et le type d’entraînement.', href:'/workoutrandom/' }
+  { name:'WorkoutRandom', category:'Sport', description:'Génère une séance aléatoire selon le temps disponible et le type d’entraînement.', href:'/workoutrandom/' },
   { name:'FlexboxStudio', category:'Création web', description:'Configure Flexbox et visualise l’alignement des éléments.', href:'/flexboxstudio/' },
   { name:'GridMaker', category:'Création web', description:'Construis une grille CSS et récupère les propriétés prêtes à copier.', href:'/gridmaker/' },
   { name:'AnimationStudio', category:'Création web', description:'Crée une animation CSS avec durée, répétition et aperçu.', href:'/animationstudio/' },
