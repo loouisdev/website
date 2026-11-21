@@ -69,6 +69,19 @@
     quicktimer: { name: 'QuickTimer', related: ['textcheck', 'pricecalc'] },
     pricecalc: { name: 'PriceCalc', related: ['convertcheck', 'quicktimer'] },
     contrastcheck: { name: 'ContrastCheck', related: ['colorstudio', 'responsivecheck'] },
+    multitimer: { name: 'MultiTimer', related: ["quicktimer","textcheck"] }
+    datediff: { name: 'DateDiff', related: ["quicktimer","textcheck"] }
+    randompick: { name: 'RandomPick', related: ["quicktimer","textcheck"] }
+    percentcheck: { name: 'PercentCheck', related: ["quicktimer","textcheck"] }
+    timezone: { name: 'TimeZone', related: ["quicktimer","textcheck"] }
+    faviconmaker: { name: 'FaviconMaker', related: ["quicktimer","textcheck"] }
+    shadowmaker: { name: 'ShadowMaker', related: ["quicktimer","textcheck"] }
+    fontpair: { name: 'FontPair', related: ["quicktimer","textcheck"] }
+    pacecompare: { name: 'PaceCompare', related: ["pacecalc","splitcheck"] }
+    reactiontest: { name: 'ReactionTest', related: ["quicktimer","textcheck"] }
+    yesorno: { name: 'YesOrNo', related: ["quicktimer","textcheck"] }
+    typingtest: { name: 'TypingTest', related: ["quicktimer","textcheck"] }
+    noisemixer: { name: 'NoiseMixer', related: ["quicktimer","textcheck"] }
   };
   const appLabels = Object.fromEntries(
     Object.entries(appDirectory).map(([slug, details]) => [slug, details.name])
