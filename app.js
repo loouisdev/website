@@ -49,7 +49,16 @@
   { name:'ReactionTest', category:'Jeu', description:'Mesure ton temps de réaction avec un test simple et immédiat.', href:'/reactiontest/' },
   { name:'YesOrNo', category:'Loisir', description:'Obtiens une réponse aléatoire pour trancher une petite décision.', href:'/yesorno/' },
   { name:'TypingTest', category:'Jeu', description:'Teste ta vitesse de frappe en mots par minute et ta précision.', href:'/typingtest/' },
-  { name:'NoiseMixer', category:'Bien-être', description:'Mélange des sons de bruit blanc, rose et brun générés dans le navigateur.', href:'/noisemixer/' }
+  { name:'NoiseMixer', category:'Bien-être', description:'Mélange des sons de bruit blanc, rose et brun générés dans le navigateur.', href:'/noisemixer/' },
+  { name:'VATCheck', category:'Outils', description:'Calcule la TVA, le montant hors taxe et le prix toutes taxes comprises.', href:'/vatcheck/' },
+  { name:'QRScanner', category:'Outils', description:'Décode un QR code depuis une image directement dans ton navigateur.', href:'/qrscanner/' },
+  { name:'FileSize', category:'Outils', description:'Convertis une taille de fichier entre octets, Ko, Mo, Go et To.', href:'/filesize/' },
+  { name:'PasswordCheck', category:'Sécurité', description:'Évalue la robustesse d’un mot de passe localement, sans l’envoyer ni le sauvegarder.', href:'/passwordcheck/' },
+  { name:'RadiusMaker', category:'Création web', description:'Crée un border-radius CSS personnalisé avec aperçu et code à copier.', href:'/radiusmaker/' },
+  { name:'TicTacToe', category:'Jeu', description:'Joue au morpion contre un adversaire contrôlé par l’ordinateur.', href:'/tictactoe/' },
+  { name:'FlashCards', category:'Productivité', description:'Crée des cartes de révision temporaires et révise-les dans cette page.', href:'/flashcards/' },
+  { name:'KeyTrainer', category:'Jeu', description:'Entraîne-toi à taper un texte et mesure ta vitesse ainsi que ta précision.', href:'/keytrainer/' },
+  { name:'WorkoutRandom', category:'Sport', description:'Génère une séance aléatoire selon le temps disponible et le type d’entraînement.', href:'/workoutrandom/' }
   ];
 
   const grid = document.querySelector('#appGrid');
