@@ -82,6 +82,15 @@
     yesorno: { name: 'YesOrNo', related: ["quicktimer","textcheck"] },
     typingtest: { name: 'TypingTest', related: ["quicktimer","textcheck"] },
     noisemixer: { name: 'NoiseMixer', related: ["quicktimer","textcheck"] },
+    vatcheck: { name: 'VATCheck', related: ['pricecalc','percentcheck','filesize'] },
+    qrscanner: { name: 'QRScanner', related: ['qrstudio','imagelab','filesize'] },
+    filesize: { name: 'FileSize', related: ['convertcheck','imagelab','vatcheck'] },
+    passwordcheck: { name: 'PasswordCheck', related: ['passwordforge','jsoncheck','textcheck'] },
+    radiusmaker: { name: 'RadiusMaker', related: ['shadowmaker','gradientmaker','fontpair'] },
+    tictactoe: { name: 'TicTacToe', related: ['yesorno','reactiontest','randompick'] },
+    flashcards: { name: 'FlashCards', related: ['taskflow','dayplan','typingtest'] },
+    keytrainer: { name: 'KeyTrainer', related: ['typingtest','reactiontest','quicktimer'] },
+    workoutrandom: { name: 'WorkoutRandom', related: ['warmup','trainingcheck','recoverycheck'] },
   };
   const appLabels = Object.fromEntries(
     Object.entries(appDirectory).map(([slug, details]) => [slug, details.name])
