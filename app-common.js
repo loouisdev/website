@@ -57,6 +57,19 @@
     fridgecheck: { name: 'FridgeCheck', related: ['grocerycheck', 'cleanplan'] },
     cleanplan: { name: 'CleanPlan', related: ['fridgecheck', 'grocerycheck'] },
   };
+  qrstudio: { name: 'QRStudio', related: ['qrstudio'] },
+  jsoncheck: { name: 'JSONCheck', related: ['qrstudio'] },
+  convertcheck: { name: 'ConvertCheck', related: ['qrstudio'] },
+  passwordforge: { name: 'PasswordForge', related: ['qrstudio'] },
+  textcheck: { name: 'TextCheck', related: ['qrstudio'] },
+  colorstudio: { name: 'ColorStudio', related: ['qrstudio'] },
+  imagelab: { name: 'ImageLab', related: ['qrstudio'] },
+  markdownview: { name: 'MarkdownView', related: ['qrstudio'] },
+  gradientmaker: { name: 'GradientMaker', related: ['qrstudio'] },
+  responsivecheck: { name: 'ResponsiveCheck', related: ['qrstudio'] },
+  quicktimer: { name: 'QuickTimer', related: ['qrstudio'] },
+  pricecalc: { name: 'PriceCalc', related: ['qrstudio'] },
+  contrastcheck: { name: 'ContrastCheck', related: ['qrstudio'] },
   const appLabels = Object.fromEntries(
     Object.entries(appDirectory).map(([slug, details]) => [slug, details.name])
   );
