@@ -59,6 +59,25 @@
   { name:'FlashCards', category:'Productivité', description:'Crée des cartes de révision temporaires et révise-les dans cette page.', href:'/flashcards/' },
   { name:'KeyTrainer', category:'Jeu', description:'Entraîne-toi à taper un texte et mesure ta vitesse ainsi que ta précision.', href:'/keytrainer/' },
   { name:'WorkoutRandom', category:'Sport', description:'Génère une séance aléatoire selon le temps disponible et le type d’entraînement.', href:'/workoutrandom/' }
+  { name:'FlexboxStudio', category:'Création web', description:'Configure Flexbox et visualise l’alignement des éléments.', href:'/flexboxstudio/' },
+  { name:'GridMaker', category:'Création web', description:'Construis une grille CSS et récupère les propriétés prêtes à copier.', href:'/gridmaker/' },
+  { name:'AnimationStudio', category:'Création web', description:'Crée une animation CSS avec durée, répétition et aperçu.', href:'/animationstudio/' },
+  { name:'GlassMaker', category:'Création web', description:'Génère un effet glassmorphism personnalisable.', href:'/glassmaker/' },
+  { name:'NeoMaker', category:'Création web', description:'Compose un effet neumorphism clair ou sombre.', href:'/neomaker/' },
+  { name:'ButtonStudio', category:'Création web', description:'Personnalise un bouton et copie son CSS.', href:'/buttonstudio/' },
+  { name:'TextEffect', category:'Création web', description:'Crée des effets de texte avec ombre, espacement et transformation.', href:'/texteffect/' },
+  { name:'BlobMaker', category:'Création web', description:'Crée une forme organique avec border-radius et exporte le CSS.', href:'/blobmaker/' },
+  { name:'ClipPathStudio', category:'Création web', description:'Génère des formes CSS avec clip-path.', href:'/clippathstudio/' },
+  { name:'TransformLab', category:'Création web', description:'Teste rotate, scale, skew et translate en direct.', href:'/transformlab/' },
+  { name:'LoaderMaker', category:'Création web', description:'Crée un loader CSS animé et copie son code.', href:'/loadermaker/' },
+  { name:'TooltipMaker', category:'Création web', description:'Personnalise une infobulle CSS avec sa position.', href:'/tooltipmaker/' },
+  { name:'ClampCalc', category:'Création web', description:'Calcule une valeur fluide avec CSS clamp().', href:'/clampcalc/' },
+  { name:'PatternMaker', category:'Création web', description:'Compose des motifs CSS avec repeating gradients.', href:'/patternmaker/' },
+  { name:'CursorStudio', category:'Création web', description:'Teste les curseurs CSS et copie la propriété cursor.', href:'/cursorstudio/' },
+  { name:'ComponentCSS', category:'Création web', description:'Génère le style CSS d’une carte composant réutilisable.', href:'/componentcss/' },
+  { name:'FilterStudio', category:'Création web', description:'Combine les filtres CSS et observe le rendu.', href:'/filterstudio/' },
+  { name:'3DCardMaker', category:'Création web', description:'Crée une carte 3D avec perspective et rotations.', href:'/3dcardmaker/' },
+  { name:'ScrollbarMaker', category:'Création web', description:'Personnalise une scrollbar avec les pseudo-éléments CSS.', href:'/scrollbarmaker/' }
   ];
 
   const grid = document.querySelector('#appGrid');
