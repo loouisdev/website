@@ -24,6 +24,19 @@
 { name:'ScamRadar', category:'Communauté', description:'Consulte et partage des signalements communautaires de sites et messages suspects.', href:'/scamradar/' },
 { name:'StatusBoard', category:'Communauté', description:'Découvre les états de fonctionnement rapportés par la communauté pour les services en ligne.', href:'/statusboard/' },
 { name:'FreeAlternatives', category:'Communauté', description:'Trouve des alternatives gratuites, freemium et open source aux logiciels payants.', href:'/freealternatives/' }
+  { name:'QRStudio', category:'Outils', description:'Crée des QR codes à partir d’un lien ou d’un texte.', href:'/qrstudio/' },
+  { name:'JSONCheck', category:'Développement', description:'Formate et valide du JSON directement dans ton navigateur.', href:'/jsoncheck/' },
+  { name:'ConvertCheck', category:'Outils', description:'Convertis rapidement les distances, poids, températures et volumes.', href:'/convertcheck/' },
+  { name:'PasswordForge', category:'Outils', description:'Génère un mot de passe robuste sans jamais l’enregistrer.', href:'/passwordforge/' },
+  { name:'TextCheck', category:'Outils', description:'Compte les mots et caractères, nettoie et transforme tes textes.', href:'/textcheck/' },
+  { name:'ColorStudio', category:'Création', description:'Compose des palettes et récupère les codes HEX, RGB et HSL.', href:'/colorstudio/' },
+  { name:'ImageLab', category:'Création', description:'Compresse, redimensionne et convertis tes images localement.', href:'/imagelab/' },
+  { name:'MarkdownView', category:'Développement', description:'Écris du Markdown et prévisualise le rendu instantanément.', href:'/markdownview/' },
+  { name:'GradientMaker', category:'Création', description:'Crée un dégradé et copie le CSS prêt à utiliser.', href:'/gradientmaker/' },
+  { name:'ResponsiveCheck', category:'Développement', description:'Teste l’affichage d’une page à différentes tailles d’écran.', href:'/responsivecheck/' },
+  { name:'QuickTimer', category:'Productivité', description:'Lance un minuteur ou un chronomètre sans historique.', href:'/quicktimer/' },
+  { name:'PriceCalc', category:'Outils', description:'Calcule la TVA, les réductions, les marges et les prix TTC.', href:'/pricecalc/' },
+  { name:'ContrastCheck', category:'Développement', description:'Vérifie le contraste entre deux couleurs selon les critères WCAG.', href:'/contrastcheck/' }
   ];
 
   const grid = document.querySelector('#appGrid');
@@ -73,6 +86,7 @@
     calendarClock:'<rect x="3" y="4" width="18" height="17"/><path d="M16 2v4M8 2v4M3 9h18m9 4v3l2 1"/>'
   };
   const appIcons = {
+    QRStudio:'qr',JSONCheck:'code',ConvertCheck:'ruler',PasswordForge:'lock',TextCheck:'type',ColorStudio:'palette',ImageLab:'image',MarkdownView:'file',GradientMaker:'palette',ResponsiveCheck:'monitor',QuickTimer:'timer',PriceCalc:'percent',ContrastCheck:'palette',
     TripCheck:'compass',PackCheck:'package',WeatherPack:'cloud',HotelCheck:'bed',HomeCheck:'house',
     TravelDocs:'file',CityStarter:'pin',OneDayCheck:'calendar',FocusTimer:'timer',TaskFlow:'list',
     DayPlan:'calendar',HabitCheck:'repeat',WeekPlan:'calendar',PaceCalc:'gauge',SplitCheck:'route',
