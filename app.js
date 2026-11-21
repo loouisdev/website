@@ -36,7 +36,7 @@
   { name:'ResponsiveCheck', category:'Développement', description:'Teste l’affichage d’une page à différentes tailles d’écran.', href:'/responsivecheck/' },
   { name:'QuickTimer', category:'Productivité', description:'Lance un minuteur ou un chronomètre sans historique.', href:'/quicktimer/' },
   { name:'PriceCalc', category:'Outils', description:'Calcule la TVA, les réductions, les marges et les prix TTC.', href:'/pricecalc/' },
-  { name:'ContrastCheck', category:'Développement', description:'Vérifie le contraste entre deux couleurs selon les critères WCAG.', href:'/contrastcheck/' }
+  { name:'ContrastCheck', category:'Développement', description:'Vérifie le contraste entre deux couleurs selon les critères WCAG.', href:'/contrastcheck/' },
   { name:'MultiTimer', category:'Productivité', description:'Lance plusieurs minuteurs indépendants en même temps.', href:'/multitimer/' },
   { name:'DateDiff', category:'Outils', description:'Calcule l’écart entre deux dates en jours, semaines, mois et années.', href:'/datediff/' },
   { name:'RandomPick', category:'Outils', description:'Tire au sort un élément dans ta liste, sans répétition ou avec répétition.', href:'/randompick/' },
