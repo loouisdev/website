@@ -23,7 +23,7 @@
 { name:'Boîte à idées', category:'Communauté', description:'Propose des améliorations pour Loouis Launcher et vote pour les idées de la communauté, sans inscription.', href:'/ideas/' },
 { name:'ScamRadar', category:'Communauté', description:'Consulte et partage des signalements communautaires de sites et messages suspects.', href:'/scamradar/' },
 { name:'StatusBoard', category:'Communauté', description:'Découvre les états de fonctionnement rapportés par la communauté pour les services en ligne.', href:'/statusboard/' },
-{ name:'FreeAlternatives', category:'Communauté', description:'Trouve des alternatives gratuites, freemium et open source aux logiciels payants.', href:'/freealternatives/' }
+{ name:'FreeAlternatives', category:'Communauté', description:'Trouve des alternatives gratuites, freemium et open source aux logiciels payants.', href:'/freealternatives/' },
   { name:'QRStudio', category:'Outils', description:'Crée des QR codes à partir d’un lien ou d’un texte.', href:'/qrstudio/' },
   { name:'JSONCheck', category:'Développement', description:'Formate et valide du JSON directement dans ton navigateur.', href:'/jsoncheck/' },
   { name:'ConvertCheck', category:'Outils', description:'Convertis rapidement les distances, poids, températures et volumes.', href:'/convertcheck/' },
