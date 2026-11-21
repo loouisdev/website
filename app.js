@@ -37,6 +37,19 @@
   { name:'QuickTimer', category:'Productivité', description:'Lance un minuteur ou un chronomètre sans historique.', href:'/quicktimer/' },
   { name:'PriceCalc', category:'Outils', description:'Calcule la TVA, les réductions, les marges et les prix TTC.', href:'/pricecalc/' },
   { name:'ContrastCheck', category:'Développement', description:'Vérifie le contraste entre deux couleurs selon les critères WCAG.', href:'/contrastcheck/' }
+  { name:'MultiTimer', category:'Productivité', description:'Lance plusieurs minuteurs indépendants en même temps.', href:'/multitimer/' },
+  { name:'DateDiff', category:'Outils', description:'Calcule l’écart entre deux dates en jours, semaines, mois et années.', href:'/datediff/' },
+  { name:'RandomPick', category:'Outils', description:'Tire au sort un élément dans ta liste, sans répétition ou avec répétition.', href:'/randompick/' },
+  { name:'PercentCheck', category:'Outils', description:'Calcule un pourcentage, une évolution, une remise ou une proportion.', href:'/percentcheck/' },
+  { name:'TimeZone', category:'Outils', description:'Compare l’heure actuelle dans plusieurs villes du monde.', href:'/timezone/' },
+  { name:'FaviconMaker', category:'Création', description:'Crée un favicon à partir d’un texte ou d’un emoji et exporte-le en PNG.', href:'/faviconmaker/' },
+  { name:'ShadowMaker', category:'Création web', description:'Compose une ombre CSS avec aperçu en direct et code à copier.', href:'/shadowmaker/' },
+  { name:'FontPair', category:'Création web', description:'Teste des associations de polices système sur un aperçu de page.', href:'/fontpair/' },
+  { name:'PaceCompare', category:'Sport', description:'Compare deux performances de course avec allure et vitesse moyenne.', href:'/pacecompare/' },
+  { name:'ReactionTest', category:'Jeu', description:'Mesure ton temps de réaction avec un test simple et immédiat.', href:'/reactiontest/' },
+  { name:'YesOrNo', category:'Loisir', description:'Obtiens une réponse aléatoire pour trancher une petite décision.', href:'/yesorno/' },
+  { name:'TypingTest', category:'Jeu', description:'Teste ta vitesse de frappe en mots par minute et ta précision.', href:'/typingtest/' },
+  { name:'NoiseMixer', category:'Bien-être', description:'Mélange des sons de bruit blanc, rose et brun générés dans le navigateur.', href:'/noisemixer/' }
   ];
 
   const grid = document.querySelector('#appGrid');
