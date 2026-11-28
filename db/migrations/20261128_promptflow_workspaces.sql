@@ -32,3 +32,12 @@ CREATE TABLE IF NOT EXISTS public.promptflow_workspace_invites (
 );
 CREATE INDEX IF NOT EXISTS promptflow_workspace_invites_expiry_idx
   ON public.promptflow_workspace_invites (expires_at);
+
+
+-- Keep a member's personal prompt ID separate from its shared workspace ID.
+ALTER TABLE public.promptflow_prompts
+  ADD COLUMN IF NOT EXISTS workspace_prompt_id uuid;
+
+CREATE UNIQUE INDEX IF NOT EXISTS promptflow_prompts_user_workspace_prompt_uidx
+  ON public.promptflow_prompts(user_id, workspace_prompt_id)
+  WHERE workspace_prompt_id IS NOT NULL;
