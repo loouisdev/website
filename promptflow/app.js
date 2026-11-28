@@ -379,7 +379,7 @@ function updateGeneratedPrompt() {
     const name = input.dataset.var;
     const value = input.value || "{{"+name+"}}";
     const escapedName=name.split("").map(char=>".^$*+?()[]{}|\\".includes(char)?"\\"+char:char).join("");
-    output = output.replace(new RegExp("\\\\{\\\\{\\\\s*"+escapedName+"(?::(?:text|textarea|number|url|date|email|select))?(?:\\\\|[^{}]{1,160})?\\\\s*\\\\}\\\\}","g"),()=>value);
+    output = output.replace(new RegExp("\\{\\{\\s*"+escapedName+"(?::(?:text|textarea|number|url|date|email|select))?(?:\\|[^{}]{1,160})?\\s*\\}\\}","g"),()=>value);
   });
   $("#generatedPrompt").value = output;
 }
