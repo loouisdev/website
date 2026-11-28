@@ -1,30 +1,13 @@
 'use strict';
 const { neon } = require('@neondatabase/serverless');
-const { randomBytes, createHash, createPublicKey, verify, randomUUID } = require('node:crypto');
-const AUTH_BASE_URL = 'https://ep-green-mode-zagy4kke.neonauth.c-2.eu-west-2.aws.neon.tech/neondb/auth';
-const AUTH_ORIGIN = new URL(AUTH_BASE_URL).origin;
-const AUTH_JWKS_URL = AUTH_BASE_URL + '/.well-known/jwks.json';
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-let sql, jwks = {keys:[],expires:0};
+const { randomBytes, createHash, randomUUID } = require('node:crypto');
+const { getUser, UUID } = require('../lib/neon-auth');
+let sql;
 function db(){if(!process.env.DATABASE_URL){const e=new Error('DATABASE_URL manquant');e.code='DATABASE_NOT_CONFIGURED';throw e;}if(!sql)sql=neon(process.env.DATABASE_URL);return sql;}
 function reply(res,status,data){res.statusCode=status;res.setHeader('Content-Type','application/json; charset=utf-8');res.setHeader('Cache-Control','no-store, max-age=0');res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','no-referrer');res.end(JSON.stringify(data));}
 function sameOrigin(req){if(!req.headers.origin||!req.headers.host)return true;try{return new URL(req.headers.origin).host.toLowerCase()===String(req.headers.host).toLowerCase();}catch{return false;}}
 function bodyOf(req){if(req.body&&typeof req.body==='object')return req.body;if(typeof req.body==='string')return JSON.parse(req.body);return {};}
 const clean=(value,max=20000)=>typeof value==='string'?value.trim().replace(/\r\n?/g,'\n').slice(0,max):'';
-async function keys(){if(jwks.expires>Date.now()&&jwks.keys.length)return jwks.keys;const response=await fetch(AUTH_JWKS_URL,{headers:{Accept:'application/json'},signal:AbortSignal.timeout(5000)});if(!response.ok)throw new Error('AUTH_JWKS_UNAVAILABLE');const data=await response.json();if(!Array.isArray(data.keys)||!data.keys.length)throw new Error('AUTH_JWKS_EMPTY');jwks={keys:data.keys,expires:Date.now()+600000};return jwks.keys;}
-async function getUser(req){
-  const header=String(req.headers.authorization||'');const match=header.match(/^Bearer\s+([A-Za-z0-9._-]{30,8192})$/i);if(!match)return null;
-  try{
-    const parts=match[1].split('.');if(parts.length!==3)throw new Error('jwt');const decode=v=>Buffer.from(v,'base64url');
-    const head=JSON.parse(decode(parts[0]).toString('utf8'));const payload=JSON.parse(decode(parts[1]).toString('utf8'));
-    if(head.alg!=='EdDSA'||!head.kid)throw new Error('alg');
-    const keyData=(await keys()).find(key=>key.kid===head.kid&&key.kty==='OKP'&&key.crv==='Ed25519');if(!keyData)throw new Error('key');
-    const key=createPublicKey({key:keyData,format:'jwk'});if(!verify(null,Buffer.from(parts[0]+'.'+parts[1]),key,decode(parts[2])))throw new Error('sig');
-    const now=Math.floor(Date.now()/1000),aud=Array.isArray(payload.aud)?payload.aud:[payload.aud];
-    if(payload.iss!==AUTH_ORIGIN||!aud.includes(AUTH_ORIGIN)||!Number.isFinite(payload.exp)||payload.exp<=now||(payload.nbf&&payload.nbf>now)||!UUID.test(String(payload.sub||'')))throw new Error('claims');
-    return {id:payload.sub};
-  }catch(_){const e=new Error('Session invalide ou expirée. Reconnecte-toi.');e.status=401;throw e;}
-}
 function serialize(row){const source=row.payload&&typeof row.payload==='object'?row.payload:{};return {id:row.id,name:row.name,role:row.role,revision:Number(row.revision||1),payload:{prompts:sanitizePrompts(source.prompts),publishedAt:clean(source.publishedAt,40)||null},memberCount:Number(row.member_count||1),createdAt:row.created_at,updatedAt:row.updated_at};}
 function sanitizePrompts(input){
   if(!Array.isArray(input))return [];
@@ -96,6 +79,7 @@ async function handler(req,res){
   }catch(error){
     if(error&&error.code==='DATABASE_NOT_CONFIGURED')return reply(res,503,{error:'DATABASE_NOT_CONFIGURED',message:'Configure DATABASE_URL dans Vercel.'});
     if(Number(error&&error.status)===401)return reply(res,401,{error:error.message});
+    if(Number(error&&error.status)===503)return reply(res,503,{error:'Service d’authentification momentanément indisponible.'});
     console.error('PromptFlow workspaces error:',String(error&&error.message||error).slice(0,300));
     return reply(res,500,{error:'Service d’espaces momentanément indisponible.'});
   }
