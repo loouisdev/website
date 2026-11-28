@@ -19,6 +19,5 @@
   "action": {
     "default_title": "PromptFlow",
     "default_popup": "popup.html"
-  },
-  "icons": {}
+  }
 }
