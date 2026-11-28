@@ -171,7 +171,7 @@ function localPromptSnapshot() {
   let data = {};
   try { data = JSON.parse(localStorage.getItem("promptflow.library.v3") || "{}"); } catch (_) {}
   return (Array.isArray(data.prompts) ? data.prompts : []).slice(0,1000).map(item => ({
-    id: item.id, title: String(item.title || "").slice(0,120), content: String(item.content || "").slice(0,20000),
+    id: item.workspacePromptId || item.id, title: String(item.title || "").slice(0,120), content: String(item.content || "").slice(0,20000),
     category: String(item.category || "Autre").slice(0,60), model: String(item.model || "Tous les modèles").slice(0,40),
     tags: Array.isArray(item.tags) ? item.tags.slice(0,12).map(tag=>String(tag).slice(0,32)) : [],
     favorite: Boolean(item.favorite), updatedAt: item.updatedAt || new Date().toISOString()
@@ -222,18 +222,79 @@ function renderWorkspaceView(refresh = true) {
   $("#visibleCount").textContent = workspaceItems.length + " espace(s)";
   $("#saveStatus").textContent = "Espaces d’équipe · synchronisation manuelle";
 }
+function featureToast(message, tone = "success") {
+  let node = $("#pfFeatureToast");
+  if (!node) {
+    node = document.createElement("div");
+    node.id = "pfFeatureToast";
+    node.className = "pf-feature-toast";
+    node.setAttribute("role", "status");
+    node.setAttribute("aria-live", "polite");
+    document.body.append(node);
+  }
+  node.textContent = message;
+  node.dataset.tone = tone;
+  node.classList.add("is-visible");
+  window.clearTimeout(node._pfTimeout);
+  node._pfTimeout = window.setTimeout(() => node.classList.remove("is-visible"), 3600);
+}
+function featureDialog({title, description, label = "", placeholder = "", submit = "Continuer", value = "", readOnly = false, mode = "input", kicker = "ESPACE D’ÉQUIPE"}) {
+  return new Promise(resolve => {
+    const dialog = document.createElement("dialog");
+    dialog.className = "dialog pf-feature-dialog";
+    const field = label ? '<div class="form-field"><label for="pfFeatureValue">' + safe(label) + '</label><input id="pfFeatureValue" type="text" maxlength="240" ' +
+      (readOnly ? "readonly" : 'required autocomplete="off"') + ' placeholder="' + safe(placeholder) + '" value="' + safe(value) + '"></div>' : "";
+    const buttons = mode === "confirm"
+      ? '<button type="submit" class="button button-primary" value="confirm">' + safe(submit) + '</button>'
+      : '<button type="submit" class="button button-primary" value="confirm">' + safe(submit) + '</button>';
+    dialog.innerHTML = '<form method="dialog" class="dialog-card"><div class="dialog-header"><div><span class="dialog-kicker">' + safe(kicker) +
+      '</span><h2>' + safe(title) + '</h2></div><button type="submit" class="icon-close" value="cancel" aria-label="Fermer">×</button></div>' +
+      '<div class="dialog-content"><p class="dialog-intro">' + safe(description) + '</p>' + field + '</div>' +
+      '<div class="dialog-footer"><span class="muted-note">PromptFlow · espace privé à ton équipe</span><div><button type="submit" class="button button-quiet" value="cancel">Annuler</button>' + buttons + '</div></div></form>';
+    dialog.addEventListener("close", () => {
+      const accepted = dialog.returnValue === "confirm";
+      const input = $("#pfFeatureValue", dialog);
+      resolve(accepted ? (mode === "confirm" ? true : String(input?.value || "").trim()) : null);
+      dialog.remove();
+    }, {once:true});
+    document.body.append(dialog);
+    dialog.showModal();
+    window.setTimeout(() => $("#pfFeatureValue", dialog)?.focus(), 30);
+  });
+}
 async function createWorkspace() {
-  const name = prompt("Nom du nouvel espace d’équipe :");
-  if (!name?.trim()) return;
-  try { await workspaceRequest("create",{name:name.trim()}); await loadWorkspaces(); }
-  catch (error) { alert(error.message); }
+  const name = await featureDialog({
+    title: "Créer un espace d’équipe",
+    description: "Choisis un nom clair pour ton espace. Tu pourras ensuite inviter des membres avec un lien sécurisé.",
+    label: "Nom de l’espace",
+    placeholder: "Ex. : Équipe produit",
+    submit: "Créer l’espace",
+    kicker: "NOUVEL ESPACE"
+  });
+  if (!name) return;
+  try {
+    await workspaceRequest("create", {name});
+    await loadWorkspaces();
+    featureToast("Espace créé.");
+  } catch (error) { featureToast(error.message, "danger"); }
 }
 async function inviteToWorkspace(workspaceId) {
   try {
-    const data = await workspaceRequest("invite",{workspaceId});
-    const ok = await copyToClipboard(data.inviteUrl);
-    alert(ok ? "Lien d’invitation copié. Il expire dans 7 jours." : "Lien créé : " + data.inviteUrl);
-  } catch (error) { alert(error.message); }
+    const data = await workspaceRequest("invite", {workspaceId});
+    const confirmed = await featureDialog({
+      title: "Invitation prête",
+      description: "Ce lien est valable 7 jours et peut être utilisé jusqu’à 5 fois. Partage-le uniquement avec les personnes qui doivent rejoindre cet espace.",
+      label: "Lien d’invitation",
+      value: data.inviteUrl,
+      readOnly: true,
+      submit: "Copier le lien",
+      kicker: "INVITER UN MEMBRE"
+    });
+    if (confirmed !== null) {
+      const ok = await copyToClipboard(data.inviteUrl);
+      featureToast(ok ? "Lien d’invitation copié." : "Copie refusée par le navigateur. Le lien reste disponible dans la boîte de dialogue.", ok ? "success" : "warning");
+    }
+  } catch (error) { featureToast(error.message, "danger"); }
 }
 async function publishToWorkspace(workspaceId) {
   const space = workspaceItems.find(item=>item.id===workspaceId);
@@ -245,11 +306,19 @@ async function publishToWorkspace(workspaceId) {
     if(!previous||new Date(item.updatedAt||0)>=new Date(previous.updatedAt||0))merged.set(item.id,item);
   });
   const prompts=Array.from(merged.values()).slice(0,1000);
+  const confirmed = await featureDialog({
+    title: "Publier dans " + space.name,
+    description: prompts.length + " prompt(s) seront partagés avec les membres. Seuls le titre, le texte, la catégorie, le modèle, les tags et le favori sont publiés. Les notes privées, variantes, versions et liens publics restent personnels.",
+    submit: "Publier les prompts",
+    mode: "confirm",
+    kicker: "PUBLICATION D’ÉQUIPE"
+  });
+  if (!confirmed) return;
   try {
-    await workspaceRequest("save",{workspaceId,revision:Number(space.revision||1),prompts});
-    alert(prompts.length + " prompt(s) publiés. Les notes privées et historiques restent sur ton compte.");
+    await workspaceRequest("save", {workspaceId,revision:Number(space.revision||1),prompts});
+    featureToast(prompts.length + " prompt(s) publiés dans l’espace.");
     await loadWorkspaces();
-  } catch (error) { alert(error.message); }
+  } catch (error) { featureToast(error.message, "danger"); }
 }
 function importFromWorkspace(workspaceId) {
   const space = workspaceItems.find(item=>item.id===workspaceId);
@@ -259,12 +328,23 @@ function importFromWorkspace(workspaceId) {
   window.dispatchEvent(new CustomEvent("promptflow:import-workspace",{detail:{prompts,spaceName:space.name}}));
 }
 async function joinWorkspace() {
-  const value = prompt("Colle le lien d’invitation ou son code :");
-  if (!value?.trim()) return;
-  let code = value.trim();
-  try { code = new URL(code).searchParams.get("workspaceInvite") || code; } catch (_) {}
-  try { await workspaceRequest("join",{inviteCode:code}); await loadWorkspaces(); alert("Tu as rejoint l’espace."); }
-  catch (error) { alert(error.message); }
+  const value = await featureDialog({
+    title: "Rejoindre un espace",
+    description: "Colle le lien d’invitation reçu ou son code. Le lien doit encore être valide.",
+    label: "Lien ou code d’invitation",
+    placeholder: "https://www.loouis.xyz/promptflow/?workspaceInvite=…",
+    submit: "Rejoindre l’espace",
+    kicker: "INVITATION"
+  });
+  if (!value) return;
+  let code = value;
+  try { code = new URL(value).searchParams.get("workspaceInvite") || value; } catch (_) {}
+  try {
+    await workspaceRequest("join", {inviteCode:code});
+    pendingInvite = "";
+    await loadWorkspaces();
+    featureToast("Tu as rejoint l’espace.");
+  } catch (error) { featureToast(error.message, "danger"); }
 }
 async function copyToClipboard(value) {
   try { await navigator.clipboard.writeText(value); return true; }
