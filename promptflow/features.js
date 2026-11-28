@@ -1,3 +1,4 @@
+import { getNeonAccessToken } from "./neon-auth-client.mjs";
 const $ = (selector, root = document) => root.querySelector(selector);
 const safe = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const API = "/api/workspaces";
@@ -140,17 +141,16 @@ function previewTemplate(templateId) {
 }
 
 function authClient() {
-  if (!featureAuth) featureAuth = import("https://esm.sh/@neondatabase/auth").then(module => module.createAuthClient(new URL("/api/auth", location.origin).toString()));
+  if (!featureAuth) {
+    featureAuth = import("https://esm.sh/@neondatabase/auth")
+      .then(module => module.createAuthClient(new URL("/api/auth", location.origin).toString()))
+      .catch(error => { featureAuth = null; throw error; });
+  }
   return featureAuth;
 }
 async function sessionToken() {
-  try {
-    const client = await authClient();
-    const result = await client.getSession();
-    const data = result?.data || result;
-    const session = data?.session || data?.data?.session || null;
-    return session?.token || session?.jwt || data?.token || null;
-  } catch (_) { return null; }
+  const client = await authClient();
+  return getNeonAccessToken(client);
 }
 async function workspaceRequest(action, payload = {}) {
   const token = await sessionToken();
