@@ -373,6 +373,30 @@ async function usePrompt(promptId) {
   const prompt = getPrompt(promptId); if (!prompt) return;
   openPreview(promptId);
 }
+async function recordPromptUse(promptId) {
+  const prompt=getPrompt(promptId);if(!prompt)return;
+  prompt.usageCount+=1;
+  prompt.lastUsedAt=now();
+  prompt.updatedAt=now();
+  localSave();render();
+  if(!signedInUser)return;
+  const token=await getToken();
+  if(!token){toast("Copie enregistrée sur cet appareil. La synchronisation reprendra après reconnexion.");return;}
+  try{
+    const response=await fetch("/api/promptflow",{
+      method:"POST",
+      headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},
+      body:JSON.stringify({action:"use",promptId})
+    });
+    const data=await response.json();
+    if(!response.ok)throw new Error(data.error||"Usage non synchronisé");
+    prompt.usageCount=Math.max(prompt.usageCount,Number(data.usageCount)||0);
+    if(data.lastUsedAt)prompt.lastUsedAt=data.lastUsedAt;
+    localSave();render();
+  }catch(error){
+    toast("Copie enregistrée localement ; compteur cloud à resynchroniser.");
+  }
+}
 function duplicatePrompt(promptId) {
   const prompt = getPrompt(promptId); if (!prompt) return;
   const copy = structuredClone(prompt);
@@ -804,7 +828,7 @@ $("#promptNotes").addEventListener("input",()=>{$("#notesCharCount").textContent
 $("#variableFields").addEventListener("input",updateGeneratedPrompt);
 $("#copyGenerated").addEventListener("click",async()=>{
   const ok=await copyText($("#generatedPrompt").value);
-  if(ok){const prompt=getPrompt(activePreviewPromptId);if(prompt){prompt.usageCount+=1;prompt.lastUsedAt=now();prompt.updatedAt=now();localSave();render();queueSync();}toast("Prompt copié dans le presse-papiers.");}
+  if(ok){await recordPromptUse(activePreviewPromptId);toast("Prompt copié dans le presse-papiers.");}
   else toast("Copie impossible dans ce navigateur.");
 });
 $("#versionsBody").addEventListener("click",event=>{const button=event.target.closest('[data-action="restore-version"]');if(button)handleAction("restore-version",activeVersionPromptId,button);});
