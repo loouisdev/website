@@ -185,7 +185,7 @@ function workspaceCardsHTML() {
       '<div class="pf-workspace-stats"><span>' + count + ' prompt(s) partagés</span><span>' + Number(space.memberCount || 1) + ' membre(s)</span></div>' +
       '<div class="pf-workspace-actions"><button class="mini-button" data-pf-action="workspace-import" data-workspace="' + safe(space.id) + '"' + (count ? "" : " disabled") + '>Importer</button>' +
       (canEdit ? '<button class="mini-button" data-pf-action="workspace-publish" data-workspace="' + safe(space.id) + '">Publier ma bibliothèque</button>' : '') +
-      '<button class="mini-button strong" data-pf-action="workspace-invite" data-workspace="' + safe(space.id) + '">Inviter ↗</button></div></article>';
+      (["owner","admin"].includes(space.role) ? '<button class="mini-button strong" data-pf-action="workspace-invite" data-workspace="' + safe(space.id) + '">Inviter ↗</button>' : '') + '</div></article>';
   }).join("") + '</div>';
 }
 async function loadWorkspaces() {
@@ -254,6 +254,7 @@ function importFromWorkspace(workspaceId) {
   const space = workspaceItems.find(item=>item.id===workspaceId);
   const prompts = Array.isArray(space?.payload?.prompts) ? space.payload.prompts : [];
   if (!prompts.length) return;
+  $("#mainNav [data-view='all']")?.click();
   window.dispatchEvent(new CustomEvent("promptflow:import-workspace",{detail:{prompts,spaceName:space.name}}));
 }
 async function joinWorkspace() {
@@ -316,6 +317,10 @@ if($("#contentBody")) contentObserver.observe($("#contentBody"),{childList:true,
 const editorObserver = new MutationObserver(()=>{updateEditorQuality();});
 if($("#editorDialog")) editorObserver.observe($("#editorDialog"),{attributes:true,attributeFilter:["open"]});
 $("#accountButton")?.addEventListener("click",()=>setTimeout(()=>{if(featureView==="workspaces")loadWorkspaces();if(pendingInvite)setFeatureView("workspaces");},600));
+const accountDialogObserver = new MutationObserver(()=>{
+  if(!$("#accountDialog")?.open && featureView==="workspaces") loadWorkspaces();
+});
+if($("#accountDialog")) accountDialogObserver.observe($("#accountDialog"),{attributes:true,attributeFilter:["open"]});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&featureView==="workspaces")loadWorkspaces();});
 if(new URLSearchParams(location.search).get("workspaceInvite")) {
   setFeatureView("workspaces");
