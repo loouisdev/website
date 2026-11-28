@@ -181,9 +181,23 @@
         <div class="form-field" id="nameField" hidden><label for="accountName">Ton nom</label><input id="accountName" autocomplete="name" maxlength="80" placeholder="Comment t'appelles-tu ?"></div>
         <div class="form-field"><label for="accountEmail">Adresse e-mail</label><input id="accountEmail" type="email" autocomplete="email" required placeholder="toi@exemple.com"></div>
         <div class="form-field"><label for="accountPassword">Mot de passe</label><input id="accountPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="8 caractères minimum"></div>
+        <div class="account-links"><button type="button" id="forgotPasswordButton" class="text-button">Mot de passe oublié ?</button></div>
         <div id="accountMessage" class="account-message" role="status"></div>
       </div>
       <div class="dialog-footer"><span class="muted-note">Connexion sécurisée via Neon Auth.</span><div><button type="button" class="button button-quiet" data-close="accountDialog">Plus tard</button><button type="submit" class="button button-primary" id="accountSubmit">Se connecter</button></div></div>
+    </form>
+  </dialog>
+
+  <dialog id="resetPasswordDialog" class="dialog">
+    <form id="resetPasswordForm" class="dialog-card">
+      <div class="dialog-header"><div><span class="dialog-kicker">SÉCURITÉ DU COMPTE</span><h2>Nouveau mot de passe</h2></div><button type="button" class="icon-close" data-close="resetPasswordDialog">×</button></div>
+      <div class="dialog-content">
+        <p class="dialog-intro">Choisis un nouveau mot de passe pour retrouver l'accès à ta bibliothèque PromptFlow.</p>
+        <div class="form-field"><label for="resetPasswordValue">Nouveau mot de passe</label><input id="resetPasswordValue" type="password" autocomplete="new-password" minlength="8" required placeholder="8 caractères minimum"></div>
+        <div class="form-field"><label for="resetPasswordConfirm">Confirmer le mot de passe</label><input id="resetPasswordConfirm" type="password" autocomplete="new-password" minlength="8" required placeholder="Répète ton mot de passe"></div>
+        <div id="resetPasswordMessage" class="account-message" role="status"></div>
+      </div>
+      <div class="dialog-footer"><span class="muted-note">Utilise un mot de passe unique.</span><div><button type="submit" class="button button-primary" id="resetPasswordSubmit">Enregistrer le mot de passe</button></div></div>
     </form>
   </dialog>
 
