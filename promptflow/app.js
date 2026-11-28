@@ -339,7 +339,8 @@ function updateGeneratedPrompt() {
   $$("[data-var]",$("#variableFields")).forEach(input=>{
     const name = input.dataset.var;
     const value = input.value || "{{"+name+"}}";
-    output = output.replace(new RegExp("\\{\\{\\s*"+name+"\\s*\\}\\}","g"),()=>value);
+    const escapedName=name.replace(/[.*+?^${}()|[\\]\\\\]/g,"\\\\    output = output.replace(new RegExp("\\{\\{\\s*"+name+"\\s*\\}\\}","g"),()=>value);");
+    output = output.replace(new RegExp("\\{\\{\\s*"+escapedName+"\\s*\\}\\}","g"),()=>value);
   });
   $("#generatedPrompt").value = output;
 }
@@ -357,8 +358,7 @@ async function copyText(text) {
 }
 async function usePrompt(promptId) {
   const prompt = getPrompt(promptId); if (!prompt) return;
-  prompt.usageCount += 1; prompt.lastUsedAt=now(); prompt.updatedAt=now();
-  localSave(); render(); queueSync(); openPreview(promptId);
+  openPreview(promptId);
 }
 function duplicatePrompt(promptId) {
   const prompt = getPrompt(promptId); if (!prompt) return;
@@ -716,7 +716,7 @@ $("#promptNotes").addEventListener("input",()=>{$("#notesCharCount").textContent
 $("#variableFields").addEventListener("input",updateGeneratedPrompt);
 $("#copyGenerated").addEventListener("click",async()=>{
   const ok=await copyText($("#generatedPrompt").value);
-  if(ok){const prompt=getPrompt(activePreviewPromptId);if(prompt){prompt.lastUsedAt=now();localSave();queueSync();}toast("Prompt copié dans le presse-papiers.");}
+  if(ok){const prompt=getPrompt(activePreviewPromptId);if(prompt){prompt.usageCount+=1;prompt.lastUsedAt=now();prompt.updatedAt=now();localSave();render();queueSync();}toast("Prompt copié dans le presse-papiers.");}
   else toast("Copie impossible dans ce navigateur.");
 });
 $("#versionsBody").addEventListener("click",event=>{const button=event.target.closest('[data-action="restore-version"]');if(button)handleAction("restore-version",activeVersionPromptId,button);});
