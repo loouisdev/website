@@ -899,6 +899,32 @@ document.addEventListener("keydown",event=>{
   if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k"){event.preventDefault();$("#globalSearch").focus();}
   if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="n"){event.preventDefault();openEditor();}
 });
+window.addEventListener("promptflow:import-workspace",event=>{
+  const incoming=Array.isArray(event.detail?.prompts)?event.detail.prompts:[];
+  let added=0,updated=0;
+  incoming.forEach(item=>{
+    if(!item||!item.title||!item.content)return;
+    const existing=state.prompts.find(prompt=>prompt.id===item.id);
+    if(existing){
+      const remoteTime=new Date(item.updatedAt||0).getTime();
+      const localTime=new Date(existing.updatedAt||0).getTime();
+      if(remoteTime>localTime){
+        if(existing.title!==item.title||existing.content!==item.content)rememberVersion(existing);
+        Object.assign(existing,{title:String(item.title).slice(0,120),content:String(item.content).slice(0,20000),
+          category:String(item.category||"Autre").slice(0,60),model:String(item.model||"Tous les modèles").slice(0,40),
+          tags:Array.isArray(item.tags)?item.tags.slice(0,12):[],favorite:Boolean(item.favorite),updatedAt:item.updatedAt||now()});
+        updated++;
+      }
+    }else{
+      const prompt=normalizePrompt({...item,notes:"",collectionId:null,variants:[],versions:[],isPublic:false,shareCode:null,
+        createdAt:item.createdAt||now(),updatedAt:item.updatedAt||now()});
+      if(prompt){state.prompts.unshift(prompt);added++;}
+    }
+    state.deletedPromptIds=state.deletedPromptIds.filter(id=>id!==item.id);
+  });
+  if(added||updated){localSave();render();queueSync();toast(added+" prompt(s) importé(s), "+updated+" mis à jour depuis l’espace.");}
+  else toast("Les prompts de cet espace sont déjà à jour.");
+});
 async function boot() {
   localSave();render();
   await refreshSession();
