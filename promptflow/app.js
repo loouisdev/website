@@ -303,9 +303,10 @@ function openEditor(promptId = null) {
 }
 function updateEditorHints() {
   const text = $("#promptContent").value;
-  const variables = parseVariables(text);
+  const variables = parseVariableDefinitions(text);
   $("#promptCharCount").textContent = text.length.toLocaleString("fr-BE")+" / 20 000";
-  $("#variableHint").textContent = variables.length ? variables.length+" variable(s) détectée(s) : "+variables.map(x=>"{{"+x+"}}").join(", ") : "Astuce : utilise {{nom_variable}} pour créer des champs à remplir.";
+  const examples = variables.map(item => "{{"+item.name+(item.type!=="text"?":"+item.type:"")+(item.options.length?"|"+item.options.join("|"):"")+"}}");
+  $("#variableHint").textContent = variables.length ? variables.length+" variable(s) détectée(s) : "+examples.join(", ") : "Astuce : utilise {{nom_variable:type}} pour créer des champs typés.";
 }
 function parseVariables(content) {
   return parseVariableDefinitions(content).map(item => item.name);
