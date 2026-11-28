@@ -307,11 +307,35 @@ function updateEditorHints() {
   $("#variableHint").textContent = variables.length ? variables.length+" variable(s) détectée(s) : "+variables.map(x=>"{{"+x+"}}").join(", ") : "Astuce : utilise {{nom_variable}} pour créer des champs à remplir.";
 }
 function parseVariables(content) {
-  const found = [];
-  const pattern = /\{\{\s*([a-zA-Z0-9_.-]{1,60})\s*\}\}/g;
+  return parseVariableDefinitions(content).map(item => item.name);
+}
+function parseVariableDefinitions(content) {
+  const found = new Map();
+  const pattern = /\{\{\s*([a-zA-Z0-9_.-]{1,60})(?::(text|textarea|number|url|date|email|select))?(?:\|([^{}]{1,160}))?\s*\}\}/g;
   let match;
-  while ((match = pattern.exec(content))) if (!found.includes(match[1])) found.push(match[1]);
-  return found;
+  while ((match = pattern.exec(content))) {
+    if (!found.has(match[1])) found.set(match[1], {
+      name: match[1], type: match[2] || "text",
+      options: (match[3] || "").split("|").map(value => value.trim()).filter(Boolean).slice(0, 12)
+    });
+  }
+  return Array.from(found.values());
+}
+function variableFieldHTML(definition) {
+  const name = escapeHTML(definition.name);
+  const label = escapeHTML(definition.name.replace(/[_.-]/g, " "));
+  const idValue = "var-" + name;
+  let control = "";
+  if (definition.type === "textarea") {
+    control = '<textarea id="' + idValue + '" data-var="' + name + '" rows="3" placeholder="Renseigne ' + label + '…"></textarea>';
+  } else if (definition.type === "select") {
+    const options = definition.options.length ? definition.options : ["Option 1", "Option 2"];
+    control = '<select id="' + idValue + '" data-var="' + name + '">' + options.map(option => '<option value="' + escapeHTML(option) + '">' + escapeHTML(option) + '</option>').join("") + '</select>';
+  } else {
+    const type = ["number","url","date","email"].includes(definition.type) ? definition.type : "text";
+    control = '<input id="' + idValue + '" type="' + type + '" data-var="' + name + '" placeholder="Renseigne ' + label + '…" autocomplete="off"' + (type === "number" ? ' step="any"' : "") + '>';
+  }
+  return '<div class="form-field"><label for="' + idValue + '">' + label + ' <small>' + escapeHTML(definition.type) + '</small></label>' + control + '</div>';
 }
 function closeDialog(dialogId) { const dialog = $("#"+dialogId); if (dialog?.open) dialog.close(); }
 function savePrompt(event) {
@@ -339,8 +363,8 @@ function openPreview(promptId) {
   activePreviewPromptId = promptId;
   $("#previewHeading").textContent = prompt.title;
   $("#previewModel").textContent = prompt.model;
-  const variables = parseVariables(prompt.content);
-  $("#variableFields").innerHTML = variables.length ? variables.map(name=>'<div class="form-field"><label for="var-'+escapeHTML(name)+'">'+escapeHTML(name.replace(/[_.-]/g," "))+'</label><input id="var-'+escapeHTML(name)+'" data-var="'+escapeHTML(name)+'" placeholder="Renseigne '+escapeHTML(name)+'…" autocomplete="off"></div>').join("") : '<div class="no-variables">Ce prompt ne contient pas de variables. Tu peux le copier directement.</div>';
+  const variables = parseVariableDefinitions(prompt.content);
+  $("#variableFields").innerHTML = variables.length ? variables.map(variableFieldHTML).join("") : '<div class="no-variables">Ce prompt ne contient pas de variables. Tu peux le copier directement.</div>';
   updateGeneratedPrompt();
   $("#previewDialog").showModal();
   const first = $("#variableFields input");
@@ -354,7 +378,7 @@ function updateGeneratedPrompt() {
     const name = input.dataset.var;
     const value = input.value || "{{"+name+"}}";
     const escapedName=name.split("").map(char=>".^$*+?()[]{}|\\".includes(char)?"\\"+char:char).join("");
-    output = output.replace(new RegExp("\\{\\{\\s*"+escapedName+"\\s*\\}\\}","g"),()=>value);
+    output = output.replace(new RegExp("\\\\{\\\\{\\\\s*"+escapedName+"(?::(?:text|textarea|number|url|date|email|select))?(?:\\\\|[^{}]{1,160})?\\\\s*\\\\}\\\\}","g"),()=>value);
   });
   $("#generatedPrompt").value = output;
 }
