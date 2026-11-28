@@ -35,9 +35,11 @@ function normalizePrompt(item) {
   return {
     id: uuid(item.id) ? item.id : id(), title, content,
     category: String(item.category || "Autre").trim().slice(0, 60) || "Autre",
+    notes: String(item.notes || "").slice(0, 5000),
     model: String(item.model || "Tous les modèles").slice(0, 40),
     tags: tags.map(tag => String(tag).trim().slice(0, 32)).filter(Boolean).slice(0, 12),
     collectionId: uuid(item.collectionId) ? item.collectionId : null,
+    variants: Array.isArray(item.variants) ? item.variants.slice(0, 15).map(v => ({ id: String(v.id || id()), title: String(v.title || "Variante").slice(0, 80), content: String(v.content || "").slice(0, 20000), createdAt: v.createdAt || now() })).filter(v => v.content) : [],
     versions: Array.isArray(item.versions) ? item.versions.slice(-25).map(v => ({
       title: String(v.title || title).slice(0, 120), content: String(v.content || "").slice(0, 20000),
       category: String(v.category || "Autre").slice(0, 60), model: String(v.model || "Tous les modèles").slice(0, 40),
@@ -158,7 +160,7 @@ function filteredPrompts() {
     if (currentCategory && prompt.category !== currentCategory) return false;
     if (currentModel && prompt.model !== currentModel) return false;
     if (currentCollection && prompt.collectionId !== currentCollection) return false;
-    if (query && ![prompt.title,prompt.content,prompt.category,prompt.model,...prompt.tags].join(" ").toLocaleLowerCase("fr").includes(query)) return false;
+    if (query && ![prompt.title,prompt.content,prompt.category,prompt.model,prompt.notes,...prompt.tags,...(prompt.variants||[]).flatMap(v=>[v.title,v.content])].join(" ").toLocaleLowerCase("fr").includes(query)) return false;
     return true;
   });
   const sort = $("#sortSelect").value;
@@ -180,7 +182,7 @@ function cardHTML(prompt) {
     '<h3>'+escapeHTML(prompt.title)+'</h3><p class="prompt-excerpt">'+escapeHTML(short)+'</p><div class="prompt-meta">'+(collection?'<span class="collection-meta"><i style="background:'+safeColor(collection.color)+'"></i>'+escapeHTML(collection.name)+'</span>':"")+'<span>'+escapeHTML(prompt.model)+'</span></div>'+
     '<div class="tag-row">'+tags+'</div><div class="prompt-card-footer"><span class="used-count">'+prompt.usageCount+' utilisation'+(prompt.usageCount>1?"s":"")+'</span><div class="card-buttons">'+
     '<button class="mini-button strong" data-action="use" data-id="'+prompt.id+'">Utiliser ↗</button><button class="mini-button" data-action="edit" data-id="'+prompt.id+'" title="Modifier">Éditer</button><button class="mini-button" data-action="more" data-id="'+prompt.id+'" title="Plus d’actions">···</button></div></div>'+
-    '<div class="card-action-menu" data-menu="'+prompt.id+'" hidden><button data-action="versions" data-id="'+prompt.id+'">Historique des versions</button><button data-action="optimize" data-id="'+prompt.id+'">Améliorer le prompt</button><button data-action="share" data-id="'+prompt.id+'">Partager un lien</button><button data-action="duplicate" data-id="'+prompt.id+'">Dupliquer</button><button class="danger-text" data-action="delete" data-id="'+prompt.id+'">Supprimer</button></div></article>';
+    '<div class="card-action-menu" data-menu="'+prompt.id+'" hidden><button data-action="variants" data-id="'+prompt.id+'">Gérer les variantes ('+(prompt.variants||[]).length+')</button><button data-action="versions" data-id="'+prompt.id+'">Historique des versions</button><button data-action="optimize" data-id="'+prompt.id+'">Améliorer le prompt</button><button data-action="share" data-id="'+prompt.id+'">Partager un lien</button><button data-action="duplicate" data-id="'+prompt.id+'">Dupliquer</button><button class="danger-text" data-action="delete" data-id="'+prompt.id+'">Supprimer</button></div></article>';
 }
 function setHeader() {
   const headings = {
@@ -272,11 +274,13 @@ function openEditor(promptId = null) {
   $("#editorHeading").textContent = prompt ? "Modifier le prompt" : "Créer un prompt";
   $("#promptTitle").value = prompt?.title || "";
   $("#promptCategory").value = prompt?.category || "Autre";
+  $("#promptNotes").value = prompt?.notes || "";
   $("#promptModel").value = prompt?.model || "Tous les modèles";
   $("#promptCollection").value = prompt?.collectionId || "";
   $("#promptTags").value = (prompt?.tags || []).join(", ");
   $("#promptContent").value = prompt?.content || "";
   $("#promptFavorite").checked = Boolean(prompt?.favorite);
+  $("#notesCharCount").textContent=$("#promptNotes").value.length+" / 5 000";
   updateEditorHints();
   $("#editorDialog").showModal();
   setTimeout(()=>$("#promptTitle").focus(),30);
@@ -300,7 +304,7 @@ function savePrompt(event) {
   const title = $("#promptTitle").value.trim();
   const content = $("#promptContent").value.trim();
   if (!title || !content) return toast("Ajoute un nom et une instruction.");
-  const payload = { title, content, category:$("#promptCategory").value.trim()||"Autre", model:$("#promptModel").value,
+  const payload = { title, content, notes:$("#promptNotes").value.trim(), category:$("#promptCategory").value.trim()||"Autre", model:$("#promptModel").value,
     collectionId:$("#promptCollection").value||null, tags:$("#promptTags").value.split(",").map(x=>x.trim()).filter(Boolean).slice(0,12), favorite:$("#promptFavorite").checked };
   if (editingPromptId) {
     const prompt = getPrompt(editingPromptId);
@@ -358,7 +362,7 @@ async function usePrompt(promptId) {
 function duplicatePrompt(promptId) {
   const prompt = getPrompt(promptId); if (!prompt) return;
   const copy = structuredClone(prompt);
-  copy.id=id();copy.title="Copie de "+prompt.title;copy.favorite=false;copy.isPublic=false;copy.shareCode=null;copy.usageCount=0;copy.lastUsedAt=null;copy.versions=[];copy.createdAt=now();copy.updatedAt=now();
+  copy.id=id();copy.variants=[];copy.title="Copie de "+prompt.title;copy.favorite=false;copy.isPublic=false;copy.shareCode=null;copy.usageCount=0;copy.lastUsedAt=null;copy.versions=[];copy.createdAt=now();copy.updatedAt=now();
   state.prompts.unshift(copy);localSave();setView("all");toast("Prompt dupliqué.");queueSync();
 }
 function deletePrompt(promptId) {
@@ -370,6 +374,42 @@ function deletePrompt(promptId) {
 function toggleFavorite(promptId) {
   const prompt=getPrompt(promptId);if(!prompt)return;
   prompt.favorite=!prompt.favorite;prompt.updatedAt=now();localSave();render();queueSync();
+}
+function openVariants(promptId) {
+  const prompt=getPrompt(promptId);if(!prompt)return;
+  activeVariantsPromptId=promptId;
+  renderVariants();
+  $("#variantsDialog").showModal();
+}
+function renderVariants() {
+  const prompt=getPrompt(activeVariantsPromptId);if(!prompt)return;
+  const variants=prompt.variants||[];
+  $("#variantsHeading").textContent="Variantes · "+prompt.title;
+  $("#variantsList").innerHTML=variants.length?variants.map((variant,index)=>'<article class="version-item"><div><strong>'+escapeHTML(variant.title)+'</strong><small>Variante '+(index+1)+' · '+new Date(variant.createdAt).toLocaleString("fr-BE")+'</small><p>'+escapeHTML(variant.content.slice(0,170))+(variant.content.length>170?"…":"")+'</p></div><div class="variant-actions"><button class="mini-button strong" data-action="variant-apply" data-id="'+prompt.id+'" data-variant-id="'+variant.id+'">Utiliser</button><button class="mini-button danger-text" data-action="variant-delete" data-id="'+prompt.id+'" data-variant-id="'+variant.id+'">Supprimer</button></div></article>').join(""):'<div class="empty-state compact"><h3>Pas encore de variante</h3><p>Crée plusieurs formulations pour comparer différentes approches sans perdre ton prompt principal.</p></div>';
+  $("#variantContent").value=prompt.content;
+  $("#variantTitle").value="Variante "+(variants.length+1);
+}
+function saveVariant() {
+  const prompt=getPrompt(activeVariantsPromptId);if(!prompt)return;
+  const title=$("#variantTitle").value.trim()||"Variante";
+  const content=$("#variantContent").value.trim();
+  if(!content)return toast("Ajoute du texte avant d'enregistrer la variante.");
+  prompt.variants=prompt.variants||[];
+  if(prompt.variants.length>=15)return toast("Maximum de 15 variantes par prompt.");
+  prompt.variants.push({id:id(),title:title,content:content,createdAt:now()});
+  prompt.updatedAt=now();localSave();queueSync();renderVariants();render();
+  toast("Variante enregistrée.");
+}
+function applyVariant(promptId,variantId) {
+  const prompt=getPrompt(promptId);const variant=prompt?.variants?.find(v=>v.id===variantId);if(!prompt||!variant)return;
+  if(!confirm("Remplacer le prompt principal par « "+variant.title+" » ? La version actuelle sera conservée."))return;
+  rememberVersion(prompt);prompt.content=variant.content;prompt.updatedAt=now();
+  localSave();queueSync();render();renderVariants();toast("Variante appliquée. Version précédente conservée.");
+}
+function deleteVariant(promptId,variantId) {
+  const prompt=getPrompt(promptId);if(!prompt)return;
+  prompt.variants=(prompt.variants||[]).filter(v=>v.id!==variantId);
+  prompt.updatedAt=now();localSave();queueSync();renderVariants();render();toast("Variante supprimée.");
 }
 function openVersionHistory(promptId) {
   const prompt=getPrompt(promptId);if(!prompt)return;
@@ -623,6 +663,9 @@ async function handleAction(action, promptId, element) {
   if(action==="use")return usePrompt(promptId);
   if(action==="favorite")return toggleFavorite(promptId);
   if(action==="versions")return openVersionHistory(promptId);
+  if(action==="variants")return openVariants(promptId);
+  if(action==="variant-apply")return applyVariant(promptId,element.dataset.variantId);
+  if(action==="variant-delete")return deleteVariant(promptId,element.dataset.variantId);
   if(action==="restore-version")return restoreVersion(Number(element.dataset.index));
   if(action==="optimize")return openOptimizer(promptId);
   if(action==="share")return openShare(promptId);
@@ -662,10 +705,13 @@ $("#newPromptButton").addEventListener("click",()=>openEditor());
 $("#newCollectionSmall").addEventListener("click",()=>openCollectionEditor());
 $("#importButton").addEventListener("click",()=>$("#importFile").click());
 $("#exportButton").addEventListener("click",exportBackup);
+$("#saveVariantButton").addEventListener("click",saveVariant);
+$("#variantsList").addEventListener("click",event=>{const button=event.target.closest("[data-action]");if(button)handleAction(button.dataset.action,activeVariantsPromptId,button);});
 $("#importFile").addEventListener("change",event=>importBackup(event.target.files?.[0]));
 $("#editorForm").addEventListener("submit",savePrompt);
 $("#collectionForm").addEventListener("submit",saveCollection);
 $("#promptContent").addEventListener("input",updateEditorHints);
+$("#promptNotes").addEventListener("input",()=>{$("#notesCharCount").textContent=$("#promptNotes").value.length+" / 5 000";});
 $("#variableFields").addEventListener("input",updateGeneratedPrompt);
 $("#copyGenerated").addEventListener("click",async()=>{
   const ok=await copyText($("#generatedPrompt").value);
