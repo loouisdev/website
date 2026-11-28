@@ -237,7 +237,13 @@ async function inviteToWorkspace(workspaceId) {
 async function publishToWorkspace(workspaceId) {
   const space = workspaceItems.find(item=>item.id===workspaceId);
   if (!space) return;
-  const prompts = localPromptSnapshot();
+  const localPrompts = localPromptSnapshot();
+  const merged = new Map((Array.isArray(space.payload?.prompts)?space.payload.prompts:[]).map(item=>[item.id,item]));
+  localPrompts.forEach(item=>{
+    const previous=merged.get(item.id);
+    if(!previous||new Date(item.updatedAt||0)>=new Date(previous.updatedAt||0))merged.set(item.id,item);
+  });
+  const prompts=Array.from(merged.values()).slice(0,1000);
   try {
     await workspaceRequest("save",{workspaceId,revision:Number(space.revision||1),prompts});
     alert(prompts.length + " prompt(s) publiés. Les notes privées et historiques restent sur ton compte.");
@@ -248,25 +254,7 @@ function importFromWorkspace(workspaceId) {
   const space = workspaceItems.find(item=>item.id===workspaceId);
   const prompts = Array.isArray(space?.payload?.prompts) ? space.payload.prompts : [];
   if (!prompts.length) return;
-  let existing = [];
-  try { existing = JSON.parse(localStorage.getItem("promptflow.library.v3") || "{}").prompts || []; } catch (_) {}
-  const known = new Set(existing.map(item=>String(item.title||"")+"|"+String(item.content||"")));
-  const fresh = prompts.filter(item=>!known.has(String(item.title||"")+"|"+String(item.content||"")));
-  if (!fresh.length) return alert("Tous les prompts de cet espace sont déjà dans ta bibliothèque.");
-  $("#mainNav [data-view='all']")?.click();
-  fresh.forEach(item=>{
-    $("#newPromptButton")?.click();
-    $("#promptTitle").value=String(item.title||"Prompt partagé").slice(0,120);
-    $("#promptContent").value=String(item.content||"").slice(0,20000);
-    $("#promptCategory").value=String(item.category||"Autre").slice(0,60);
-    $("#promptModel").value=["ChatGPT","Claude","Gemini","Copilot","Autre","Tous les modèles"].includes(item.model)?item.model:"Tous les modèles";
-    $("#promptTags").value=Array.isArray(item.tags)?item.tags.join(", "):"";
-    $("#promptNotes").value="Importé depuis l’espace d’équipe « "+space.name+" ».";
-    $("#promptFavorite").checked=Boolean(item.favorite);
-    $("#promptContent").dispatchEvent(new Event("input",{bubbles:true}));
-    $("#editorForm").requestSubmit();
-  });
-  alert(fresh.length+" prompt(s) importés dans ta bibliothèque.");
+  window.dispatchEvent(new CustomEvent("promptflow:import-workspace",{detail:{prompts,spaceName:space.name}}));
 }
 async function joinWorkspace() {
   const value = prompt("Colle le lien d’invitation ou son code :");
