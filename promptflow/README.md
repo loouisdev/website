@@ -2,6 +2,12 @@
 
 PromptFlow est une application web autonome servie depuis `/promptflow/`. L'interface fonctionne sans compte en sauvegardant les données dans le navigateur. Un compte Neon Auth active la synchronisation de la bibliothèque sur le cloud.
 
+## Système visuel
+
+L'identité visuelle de PromptFlow est centralisée dans `design-system.css`, chargé après les styles de l'application et des fonctionnalités. Elle applique Host Grotesk, une palette blanc/noir/jaune, des surfaces neutres, des boutons arrondis et des états de focus visibles à la bibliothèque, aux statistiques, à la galerie, aux espaces d'équipe et aux dialogues.
+
+Les mises en page se réorganisent sur mobile et respectent `prefers-reduced-motion`. Les couleurs de statut restent réservées aux états réels. Le fichier peut être ajusté sans toucher à la logique métier de l'application.
+
 ## Fonctions principales
 
 - Création, modification, duplication et suppression des prompts
