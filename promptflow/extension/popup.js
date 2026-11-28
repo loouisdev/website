@@ -24,7 +24,7 @@ $("#items").addEventListener("click",async event=>{
   const item=button.closest(".item");const id=item.dataset.id;const snippets=await read();const selected=snippets.find(x=>x.id===id);if(!selected)return;
   if(button.dataset.action==="copy"){await navigator.clipboard.writeText(selected.content);$("#status").textContent="Texte copié.";}
   if(button.dataset.action==="open"){
-    const url=new URL("https://www.loouis.xyz/promptflow/");url.searchParams.set("capture",selected.content);
+    const url=new URL("https://www.loouis.xyz/promptflow/");url.searchParams.set("capture",selected.content.slice(0,10000));
     chrome.tabs.create({url:url.toString()});
   }
   if(button.dataset.action==="delete"){await chrome.storage.local.set({snippets:snippets.filter(x=>x.id!==id)});render();}
