@@ -230,9 +230,13 @@ module.exports = async function handler(req, res) {
     if (req.method === 'GET') {
       const share = clean(req.query && req.query.share, 64);
       if (share) {
-        const rows = await q.query('SELECT ' + PROMPT_SELECT + ' FROM public.promptflow_prompts WHERE is_public=true AND public_share_code=$1 LIMIT 1', [share]);
+        const rows = await q.query('SELECT id,title,content,category,model,tags,usage_count,updated_at FROM public.promptflow_prompts WHERE is_public=true AND public_share_code=$1 LIMIT 1', [share]);
         if (!rows.length) return reply(res, 404, { error: 'Ce lien de partage n’existe plus.' });
-        return reply(res, 200, { prompt: serializePrompt(rows[0]) });
+        const row = rows[0];
+        return reply(res, 200, { prompt: {
+          id: row.id, title: row.title, content: row.content, category: row.category,
+          model: row.model, tags: row.tags || [], usageCount: row.usage_count, updatedAt: row.updated_at
+        } });
       }
       if (req.query && req.query.public === '1') {
         const rows = await q.query('SELECT id,title,content,category,model,tags,usage_count,updated_at FROM public.promptflow_prompts WHERE is_public=true ORDER BY updated_at DESC LIMIT 100');
