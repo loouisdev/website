@@ -1,13 +1,9 @@
 'use strict';
 const { neon } = require('@neondatabase/serverless');
-const { createHmac, randomBytes, createPublicKey, verify } = require('node:crypto');
+const { createHmac, randomBytes } = require('node:crypto');
+const { getUser } = require('../lib/neon-auth');
 
-const AUTH_BASE_URL = 'https://ep-green-mode-zagy4kke.neonauth.c-2.eu-west-2.aws.neon.tech/neondb/auth';
-const AUTH_ORIGIN = new URL(AUTH_BASE_URL).origin;
-const AUTH_JWKS_URL = AUTH_BASE_URL + '/.well-known/jwks.json';
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 let sql;
-let jwks = { keys: [], expires: 0 };
 
 function db() {
   if (!process.env.DATABASE_URL) {
@@ -39,44 +35,6 @@ function bodyOf(req) {
 const clean = (value, max = 20000) => typeof value === 'string' ? value.trim().replace(/\r\n?/g, '\n').slice(0, max) : '';
 function safeTags(value) {
   return Array.isArray(value) ? value.map(v => clean(v, 32)).filter(Boolean).slice(0, 12) : [];
-}
-async function jwksKeys() {
-  if (jwks.expires > Date.now() && jwks.keys.length) return jwks.keys;
-  const response = await fetch(AUTH_JWKS_URL, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(5000) });
-  if (!response.ok) throw new Error('AUTH_JWKS_UNAVAILABLE');
-  const data = await response.json();
-  if (!Array.isArray(data.keys) || !data.keys.length) throw new Error('AUTH_JWKS_EMPTY');
-  jwks = { keys: data.keys, expires: Date.now() + 600000 };
-  return jwks.keys;
-}
-async function getUser(req) {
-  const header = String(req.headers.authorization || '');
-  if (!header) return null;
-  const match = header.match(/^Bearer\s+([A-Za-z0-9._-]{30,8192})$/i);
-  if (!match) { const e = new Error('Session invalide'); e.status = 401; throw e; }
-  try {
-    const parts = match[1].split('.');
-    if (parts.length !== 3) throw new Error('JWT invalide');
-    const decode = value => Buffer.from(value, 'base64url');
-    const head = JSON.parse(decode(parts[0]).toString('utf8'));
-    const payload = JSON.parse(decode(parts[1]).toString('utf8'));
-    if (head.alg !== 'EdDSA' || !head.kid) throw new Error('Algorithme invalide');
-    const keyData = (await jwksKeys()).find(key => key.kid === head.kid && key.kty === 'OKP' && key.crv === 'Ed25519');
-    if (!keyData) throw new Error('Clé de signature inconnue');
-    const key = createPublicKey({ key: keyData, format: 'jwk' });
-    if (!verify(null, Buffer.from(parts[0] + '.' + parts[1]), key, decode(parts[2]))) throw new Error('Signature invalide');
-    const now = Math.floor(Date.now() / 1000);
-    const audience = Array.isArray(payload.aud) ? payload.aud : [payload.aud];
-    if (payload.iss !== AUTH_ORIGIN || !audience.includes(AUTH_ORIGIN) || !Number.isFinite(payload.exp) ||
-        payload.exp <= now || (payload.nbf && payload.nbf > now) || !UUID.test(String(payload.sub || ''))) {
-      throw new Error('Claims invalides');
-    }
-    return { id: payload.sub };
-  } catch (_) {
-    const error = new Error('Session invalide ou expirée. Reconnecte-toi.');
-    error.status = 401;
-    throw error;
-  }
 }
 function rateHash(value) {
   const secret = process.env.PROMPTFLOW_RATE_LIMIT_SECRET || process.env.DATABASE_URL;
@@ -281,6 +239,7 @@ module.exports = async function handler(req, res) {
     if (error && error.code === 'DATABASE_NOT_CONFIGURED') return reply(res, 503, { error: 'DATABASE_NOT_CONFIGURED', message: 'Configure DATABASE_URL dans les variables Vercel.' });
     const status = Number(error && error.status);
     if (status === 401) return reply(res, 401, { error: error.message });
+    if (status === 503) return reply(res, 503, { error: 'Service d’authentification momentanément indisponible.' });
     const diagnostic = error && typeof error === 'object' ? {
       name: error.name || 'UnknownError',
       code: typeof error.code === 'string' ? error.code : undefined,
