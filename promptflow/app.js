@@ -48,7 +48,7 @@ function normalizePrompt(item) {
     favorite: Boolean(item.favorite), usageCount: Math.max(0, Number(item.usageCount) || 0),
     createdAt: item.createdAt || now(), updatedAt: item.updatedAt || item.createdAt || now(),
     lastUsedAt: item.lastUsedAt || null, isPublic: Boolean(item.isPublic),
-    shareCode: /^[A-Za-z0-9_-]{20,64}$/.test(String(item.shareCode || "")) ? item.shareCode : null
+    shareCode: /^[A-Za-z0-9_-]{20,64}$/.test(String(item.shareCode || "")) ? item.shareCode : null,
     workspacePromptId: uuid(item.workspacePromptId) ? item.workspacePromptId : null
   };
 }
