@@ -420,7 +420,8 @@ function openShare(promptId) {
   $("#shareUrl").placeholder="Création du lien en cours…";
   $("#disableShare").hidden=!prompt.shareCode;
   $("#shareDialog").showModal();
-  updateShare(true);
+  if(prompt.shareCode) { $("#disableShare").hidden=false; }
+  else updateShare(true);
 }
 async function cloudRequest(path, options={}) {
   const token=authClient?.getJWTToken?await authClient.getJWTToken():null;
