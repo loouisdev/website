@@ -339,7 +339,7 @@ function updateGeneratedPrompt() {
   $$("[data-var]",$("#variableFields")).forEach(input=>{
     const name = input.dataset.var;
     const value = input.value || "{{"+name+"}}";
-    const escapedName=name.replace(/[.*+?^${}()|[\\]\\\\]/g,"\\\\    output = output.replace(new RegExp("\\{\\{\\s*"+name+"\\s*\\}\\}","g"),()=>value);");
+    const escapedName=name.split("").map(char=>".^$*+?()[]{}|\\".includes(char)?"\\"+char:char).join("");
     output = output.replace(new RegExp("\\{\\{\\s*"+escapedName+"\\s*\\}\\}","g"),()=>value);
   });
   $("#generatedPrompt").value = output;
