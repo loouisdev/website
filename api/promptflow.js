@@ -140,7 +140,7 @@ async function syncLibrary(q, userId, body) {
     if (!title || !content) continue;
     const collectionId = UUID.test(String(item.collectionId || '')) ? item.collectionId : null;
     const versions = Array.isArray(item.versions) ? item.versions.slice(-25).map(version => ({
-      title: clean(version.title, 120), content: clean(version.content, 20000),
+      title: clean(version.title, 120), content: clean(version.content, 20000), notes: clean(version.notes, 5000),
       category: clean(version.category, 60), model: clean(version.model, 40),
       tags: safeTags(version.tags), savedAt: version.savedAt || null
     })) : [];
