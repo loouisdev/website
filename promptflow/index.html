@@ -186,6 +186,8 @@
       <div class="dialog-content">
         <p class="dialog-intro">Connecte-toi pour synchroniser tes prompts et collections entre tes appareils. Tes données locales restent disponibles.</p>
         <div id="accountModeTabs" class="mode-tabs"><button type="button" class="active" data-auth-mode="signin">Connexion</button><button type="button" data-auth-mode="signup">Créer un compte</button></div>
+        <button type="button" id="googleSignInButton" class="button button-quiet" style="width:100%;margin:12px 0 16px">Continuer avec Google ↗</button>
+        <div class="oauth-divider" aria-hidden="true"><span>OU AVEC E-MAIL</span></div>
         <div class="form-field" id="nameField" hidden><label for="accountName">Ton nom</label><input id="accountName" autocomplete="name" maxlength="80" placeholder="Comment t'appelles-tu ?"></div>
         <div class="form-field"><label for="accountEmail">Adresse e-mail</label><input id="accountEmail" type="email" autocomplete="email" required placeholder="toi@exemple.com"></div>
         <div class="form-field"><label for="accountPassword">Mot de passe</label><input id="accountPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="8 caractères minimum"></div>
