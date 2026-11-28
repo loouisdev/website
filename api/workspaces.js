@@ -1,7 +1,7 @@
 'use strict';
 const { neon } = require('@neondatabase/serverless');
 const { randomBytes, createHash, randomUUID } = require('node:crypto');
-const { getUser } = require('../lib/neon-auth');
+const { getUser, UUID } = require('../lib/neon-auth');
 let sql;
 function db(){if(!process.env.DATABASE_URL){const e=new Error('DATABASE_URL manquant');e.code='DATABASE_NOT_CONFIGURED';throw e;}if(!sql)sql=neon(process.env.DATABASE_URL);return sql;}
 function reply(res,status,data){res.statusCode=status;res.setHeader('Content-Type','application/json; charset=utf-8');res.setHeader('Cache-Control','no-store, max-age=0');res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','no-referrer');res.end(JSON.stringify(data));}
