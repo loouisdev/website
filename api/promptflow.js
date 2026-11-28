@@ -270,7 +270,7 @@ module.exports = async function handler(req, res) {
       const id = clean(body.promptId, 36);
       if (!UUID.test(id)) return reply(res, 400, { error: 'Prompt invalide.' });
       const rows = await q.query(
-        'UPDATE public.promptflow_prompts SET usage_count=usage_count+1,last_used_at=now() WHERE id=$1::uuid AND user_id=$2::uuid RETURNING usage_count,last_used_at',
+        'UPDATE public.promptflow_prompts SET usage_count=usage_count+1,last_used_at=now(),updated_at=now() WHERE id=$1::uuid AND user_id=$2::uuid RETURNING usage_count,last_used_at',
         [id, user.id]
       );
       if (!rows.length) return reply(res, 404, { error: 'Prompt introuvable.' });

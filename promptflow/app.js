@@ -204,6 +204,7 @@ function setHeader() {
   $("#filterToggle").hidden = view!=="all" && view!=="favorites" && view!=="recent";
   $("#sortSelect").hidden = view==="stats" || view==="collections";
   $("#exportButton").hidden = view==="shared";
+  $("#refreshPublicButton").hidden = view!=="shared";
   $("#newPromptButton").hidden = view==="shared" || view==="stats";
 }
 function renderLibrary() {
@@ -215,14 +216,20 @@ function renderLibrary() {
   $("#saveStatus").textContent = signedInUser ? "Synchronisé avec ton compte" : "Sauvegarde locale automatique";
 }
 function renderCollections() {
-  const cards = state.collections.map(collection => {
+  const query=searchQuery.toLocaleLowerCase("fr").trim();
+  const visibleCollections=state.collections.filter(collection=>{
+    if(!query)return true;
+    const prompts=state.prompts.filter(prompt=>prompt.collectionId===collection.id);
+    return [collection.name,...prompts.flatMap(prompt=>[prompt.title,prompt.content,...prompt.tags])].join(" ").toLocaleLowerCase("fr").includes(query);
+  });
+  const cards = visibleCollections.map(collection => {
     const prompts = state.prompts.filter(prompt=>prompt.collectionId===collection.id);
     return '<article class="collection-card"><div class="collection-card-top"><span class="collection-symbol" style="background:'+safeColor(collection.color)+'22;color:'+safeColor(collection.color)+'">▤</span><button class="mini-button" data-action="collection-edit" data-id="'+collection.id+'">Modifier</button></div><h3>'+escapeHTML(collection.name)+'</h3><p>'+prompts.length+' prompt'+(prompts.length>1?"s":"")+'</p><div class="collection-card-footer"><button class="mini-button strong" data-action="open-collection" data-id="'+collection.id+'">Ouvrir ↗</button><button class="mini-button danger-text" data-action="collection-delete" data-id="'+collection.id+'">Supprimer</button></div></article>';
   }).join("");
-  $("#contentBody").innerHTML = '<div class="section-toolbar"><span>'+state.collections.length+' collection(s)</span><button class="button button-primary" data-action="collection-new">＋ Nouvelle collection</button></div>'+
-    (cards ? '<div class="collection-grid">'+cards+'</div>' : '<div class="empty-state"><h3>Commence par créer une collection</h3><p>Regroupe les prompts qui appartiennent au même projet.</p><button class="button button-primary" data-action="collection-new">＋ Nouvelle collection</button></div>');
-  $("#panelCount").textContent = state.collections.length;
-  $("#visibleCount").textContent = state.collections.length+" collection(s)";
+  $("#contentBody").innerHTML = '<div class="section-toolbar"><span>'+visibleCollections.length+' / '+state.collections.length+' collection(s)</span><button class="button button-primary" data-action="collection-new">＋ Nouvelle collection</button></div>'+
+    (cards ? '<div class="collection-grid">'+cards+'</div>' : '<div class="empty-state"><h3>'+ (query?"Aucune collection trouvée":"Commence par créer une collection") +'</h3><p>'+ (query?"Essaie un autre mot-clé.":"Regroupe les prompts qui appartiennent au même projet.") +'</p><button class="button button-primary" data-action="collection-new">＋ Nouvelle collection</button></div>');
+  $("#panelCount").textContent = visibleCollections.length;
+  $("#visibleCount").textContent = visibleCollections.length+" collection(s)";
 }
 function renderStatsView() {
   const used = [...state.prompts].sort((a,b)=>b.usageCount-a.usageCount).slice(0,6);
@@ -238,22 +245,29 @@ function renderStatsView() {
   $("#visibleCount").textContent = "Statistiques locales";
 }
 let publicPrompts = [];
-async function renderShared() {
-  $("#contentBody").innerHTML = '<div class="loading-state">Chargement des prompts publics…</div>';
-  $("#panelCount").textContent = "…";
-  try {
-    const response = await fetch("/api/promptflow?public=1");
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.error || "Service indisponible");
-    publicPrompts = data.prompts || [];
-    $("#contentBody").innerHTML = publicPrompts.length ? '<div class="prompt-grid">'+publicPrompts.map(prompt => '<article class="prompt-card"><div class="prompt-card-top"><span class="category-badge">'+escapeHTML(prompt.category)+'</span><span class="public-badge">PUBLIC</span></div><h3>'+escapeHTML(prompt.title)+'</h3><p class="prompt-excerpt">'+escapeHTML(prompt.content.slice(0,145))+'</p><div class="prompt-meta"><span>'+escapeHTML(prompt.model)+'</span><span>'+Number(prompt.usageCount||0)+' utilisations</span></div><div class="tag-row">'+(prompt.tags||[]).slice(0,3).map(tag=>'<span class="tag">'+escapeHTML(tag)+'</span>').join("")+'</div><div class="prompt-card-footer"><span class="used-count">Prompt partagé</span><div class="card-buttons"><button class="mini-button strong" data-action="view-shared" data-id="'+prompt.id+'">Voir ↗</button><button class="mini-button" data-action="clone-public" data-id="'+prompt.id+'">＋ Ajouter</button></div></div></article>').join("")+'</div>' : '<div class="empty-state"><div class="empty-illustration">◇</div><h3>La bibliothèque publique est encore vide</h3><p>Connecte-toi et partage un prompt pour commencer à alimenter la communauté.</p><button class="button button-primary" data-action="account">Connecter mon compte</button></div>';
-    $("#panelCount").textContent = publicPrompts.length;
-    $("#visibleCount").textContent = publicPrompts.length+" prompt(s) public(s)";
-  } catch (error) {
-    $("#contentBody").innerHTML = '<div class="empty-state"><h3>Impossible de charger la bibliothèque publique</h3><p>Le service cloud nécessite la migration de base de données et la configuration Vercel.</p></div>';
-    $("#panelCount").textContent = "—";
-    $("#visibleCount").textContent = "Service indisponible";
+let publicPromptsLoaded = false;
+async function renderShared(force=false) {
+  if(!publicPromptsLoaded||force){
+    $("#contentBody").innerHTML = '<div class="loading-state">Chargement des prompts publics…</div>';
+    $("#panelCount").textContent = "…";
+    try {
+      const response = await fetch("/api/promptflow?public=1");
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Service indisponible");
+      publicPrompts = data.prompts || [];
+      publicPromptsLoaded = true;
+    } catch (error) {
+      $("#contentBody").innerHTML = '<div class="empty-state"><h3>Impossible de charger la bibliothèque publique</h3><p>Le service cloud est momentanément indisponible. Réessaie dans quelques instants.</p><button class="button button-quiet" data-action="refresh-public">Réessayer</button></div>';
+      $("#panelCount").textContent = "—";
+      $("#visibleCount").textContent = "Service indisponible";
+      return;
+    }
   }
+  const query=searchQuery.toLocaleLowerCase("fr").trim();
+  const visible=publicPrompts.filter(prompt=>!query||[prompt.title,prompt.content,prompt.category,prompt.model,...(prompt.tags||[])].join(" ").toLocaleLowerCase("fr").includes(query));
+  $("#contentBody").innerHTML = visible.length ? '<div class="prompt-grid">'+visible.map(prompt => '<article class="prompt-card"><div class="prompt-card-top"><span class="category-badge">'+escapeHTML(prompt.category)+'</span><span class="public-badge">PUBLIC</span></div><h3>'+escapeHTML(prompt.title)+'</h3><p class="prompt-excerpt">'+escapeHTML(prompt.content.slice(0,145))+'</p><div class="prompt-meta"><span>'+escapeHTML(prompt.model)+'</span><span>'+Number(prompt.usageCount||0)+' utilisations</span></div><div class="tag-row">'+(prompt.tags||[]).slice(0,3).map(tag=>'<span class="tag">'+escapeHTML(tag)+'</span>').join("")+'</div><div class="prompt-card-footer"><span class="used-count">Prompt partagé</span><div class="card-buttons"><button class="mini-button strong" data-action="view-shared" data-id="'+prompt.id+'">Voir ↗</button><button class="mini-button" data-action="clone-public" data-id="'+prompt.id+'">＋ Ajouter</button></div></div></article>').join("")+'</div>' : '<div class="empty-state"><div class="empty-illustration">◇</div><h3>'+ (query?"Aucun prompt correspondant":"La bibliothèque publique est encore vide") +'</h3><p>'+ (query?"Essaie un autre mot-clé.":"Connecte-toi et partage un prompt pour commencer à alimenter la communauté.") +'</p><button class="button button-quiet" data-action="refresh-public">Actualiser</button></div>';
+  $("#panelCount").textContent = visible.length;
+  $("#visibleCount").textContent = visible.length+" / "+publicPrompts.length+" prompt(s) public(s)";
 }
 function render() {
   renderNavigation(); renderStats(); syncFilters(); setHeader();
@@ -360,6 +374,30 @@ async function usePrompt(promptId) {
   const prompt = getPrompt(promptId); if (!prompt) return;
   openPreview(promptId);
 }
+async function recordPromptUse(promptId) {
+  const prompt=getPrompt(promptId);if(!prompt)return;
+  prompt.usageCount+=1;
+  prompt.lastUsedAt=now();
+  prompt.updatedAt=now();
+  localSave();render();
+  if(!signedInUser)return;
+  const token=await getToken();
+  if(!token){toast("Copie enregistrée sur cet appareil. La synchronisation reprendra après reconnexion.");return;}
+  try{
+    const response=await fetch("/api/promptflow",{
+      method:"POST",
+      headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},
+      body:JSON.stringify({action:"use",promptId})
+    });
+    const data=await response.json();
+    if(!response.ok)throw new Error(data.error||"Usage non synchronisé");
+    prompt.usageCount=Math.max(prompt.usageCount,Number(data.usageCount)||0);
+    if(data.lastUsedAt)prompt.lastUsedAt=data.lastUsedAt;
+    localSave();render();
+  }catch(error){
+    toast("Copie enregistrée localement ; compteur cloud à resynchroniser.");
+  }
+}
 function duplicatePrompt(promptId) {
   const prompt = getPrompt(promptId); if (!prompt) return;
   const copy = structuredClone(prompt);
@@ -465,7 +503,7 @@ function openShare(promptId) {
   else updateShare(true);
 }
 async function cloudRequest(path, options={}) {
-  const token=authClient?.getJWTToken?await authClient.getJWTToken():null;
+  const token=await getToken();
   const headers={"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{}),...(options.headers||{})};
   return fetch(path,{...options,headers});
 }
@@ -476,6 +514,7 @@ async function updateShare(enabled) {
     const data=await response.json();
     if(!response.ok)throw new Error(data.message||data.error||"Partage indisponible");
     prompt.isPublic=data.enabled;prompt.shareCode=data.shareCode;prompt.updatedAt=now();
+    publicPromptsLoaded=false;
     localSave();queueSync();
     $("#shareUrl").value=data.shareCode?new URL("?share="+encodeURIComponent(data.shareCode),location.href).toString():"";
     $("#disableShare").hidden=!data.enabled;
@@ -533,7 +572,8 @@ function applyOptimization() {
   localSave();closeDialog("optimizerDialog");render();queueSync();toast("Prompt amélioré. L'ancienne version est conservée.");
 }
 function exportBackup() {
-  const data={app:"PromptFlow",version:3,exportedAt:now(),prompts:state.prompts,collections:state.collections};
+  const prompts=state.prompts.map(prompt=>({...prompt,isPublic:false,shareCode:null}));
+  const data={app:"PromptFlow",version:3,exportedAt:now(),prompts,collections:state.collections};
   const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
   const url=URL.createObjectURL(blob);const link=document.createElement("a");
   link.href=url;link.download="promptflow-backup-"+new Date().toISOString().slice(0,10)+".json";
@@ -543,15 +583,29 @@ async function importBackup(file) {
   if(!file)return;
   try{
     const parsed=JSON.parse(await file.text());
-    if(!Array.isArray(parsed.prompts))throw new Error("invalid");
-    const importedCollections=(parsed.collections||[]).map(normalizeCollection).filter(Boolean);
-    const importedPrompts=parsed.prompts.map(normalizePrompt).filter(Boolean);
+    if(!parsed||parsed.app&&parsed.app!=="PromptFlow"||!Array.isArray(parsed.prompts))throw new Error("invalid");
+    const collectionMap=new Map();
+    const importedCollections=[];
+    const rawCollections=Array.isArray(parsed.collections)?parsed.collections:[];
+    rawCollections.forEach(raw=>{
+      const collection=normalizeCollection(raw);
+      if(!collection)return;
+      const key=String(raw.id||collection.id);
+      const existing=state.collections.concat(importedCollections).find(item=>item.name.toLocaleLowerCase("fr")===collection.name.toLocaleLowerCase("fr"));
+      if(existing){collectionMap.set(key,existing.id);return;}
+      const newId=id();
+      collectionMap.set(key,newId);
+      importedCollections.push({...collection,id:newId});
+    });
+    const importedPrompts=parsed.prompts.map(raw=>{
+      const prompt=normalizePrompt(raw);
+      if(!prompt)return null;
+      return {...prompt,id:id(),collectionId:collectionMap.get(String(raw.collectionId||""))||null,isPublic:false,shareCode:null};
+    }).filter(Boolean);
     if(!importedPrompts.length&&!importedCollections.length)throw new Error("empty");
-    const ids=new Set(state.prompts.map(x=>x.id));
-    importedPrompts.forEach(prompt=>{if(ids.has(prompt.id))prompt.id=id();ids.add(prompt.id);});
-    state.collections=state.collections.concat(importedCollections.filter(c=>!state.collections.some(old=>old.id===c.id)));
-    state.prompts=importedPrompts.concat(state.prompts);state.deletedPromptIds=[];state.deletedCollectionIds=[];
-    localSave();render();queueSync();toast(importedPrompts.length+" prompt(s) importé(s).");
+    state.collections=state.collections.concat(importedCollections);
+    state.prompts=importedPrompts.concat(state.prompts);
+    localSave();render();queueSync();toast(importedPrompts.length+" prompt(s) importé(s). Les liens publics ne sont pas réimportés.");
   }catch(error){toast("Fichier JSON PromptFlow invalide.");}
   finally{$("#importFile").value="";}
 }
@@ -565,6 +619,7 @@ function renderAuthMode() {
   $("#accountHeading").textContent=authMode==="signup"?"Crée ton espace PromptFlow.":"Retrouve ta bibliothèque partout.";
   $("#nameField").hidden=authMode!=="signup";
   $("#accountSubmit").textContent=authMode==="signup"?"Créer mon compte":"Se connecter";
+  $("#forgotPasswordButton").hidden=authMode!=="signin";
   $("#accountModeTabs").querySelectorAll("[data-auth-mode]").forEach(button=>button.classList.toggle("active",button.dataset.authMode===authMode));
   $("#accountPassword").autocomplete=authMode==="signup"?"new-password":"current-password";
 }
@@ -603,22 +658,80 @@ async function accountSubmit(event) {
     if(result?.error)throw new Error(result.error.message||"Connexion impossible.");
     await refreshSession();
     if(!signedInUser){$("#accountMessage").textContent="Vérifie ton adresse e-mail si une confirmation est demandée, puis connecte-toi.";return;}
+    const token=await getToken();
+    if(!token){$("#accountMessage").textContent="La connexion est valide, mais le jeton de synchronisation n'est pas disponible. Ferme cette fenêtre puis réessaie.";return;}
     closeDialog("accountDialog");toast("Connecté. Synchronisation de ta bibliothèque…");await syncNow();
   }catch(error){$("#accountMessage").textContent=error.message||"La connexion a échoué.";}
   finally{authBusy=false;$("#accountSubmit").disabled=false;}
+}
+async function requestPasswordReset() {
+  if(!authClient?.requestPasswordReset){$("#accountMessage").textContent="La récupération de mot de passe n'est pas disponible pour cette session.";return;}
+  const email=$("#accountEmail").value.trim();
+  if(!email||!$("#accountEmail").checkValidity()){
+    $("#accountMessage").textContent="Entre d'abord une adresse e-mail valide.";
+    $("#accountEmail").focus();
+    return;
+  }
+  const button=$("#forgotPasswordButton");
+  button.disabled=true;
+  $("#accountMessage").textContent="Envoi de l'e-mail de récupération…";
+  try{
+    const redirectTo=new URL("?resetPassword=1",location.origin+location.pathname).toString();
+    const result=await authClient.requestPasswordReset({email,redirectTo});
+    if(result?.error)throw new Error(result.error.message||"Impossible d'envoyer l'e-mail.");
+    $("#accountMessage").textContent="Si un compte correspond à cette adresse, un lien de récupération vient d'être envoyé.";
+  }catch(error){
+    $("#accountMessage").textContent=error.message||"L'envoi du lien de récupération a échoué.";
+  }finally{button.disabled=false;}
+}
+async function resetPasswordSubmit(event) {
+  event.preventDefault();
+  const password=$("#resetPasswordValue").value;
+  const confirmation=$("#resetPasswordConfirm").value;
+  const token=new URLSearchParams(location.search).get("token");
+  if(password.length<8){$("#resetPasswordMessage").textContent="Le mot de passe doit contenir au moins 8 caractères.";return;}
+  if(password!==confirmation){$("#resetPasswordMessage").textContent="Les deux mots de passe ne correspondent pas.";return;}
+  if(!token){$("#resetPasswordMessage").textContent="Le lien est incomplet ou a expiré. Demande un nouveau lien.";return;}
+  if(!authClient?.resetPassword){$("#resetPasswordMessage").textContent="Le module de réinitialisation n'est pas disponible.";return;}
+  const button=$("#resetPasswordSubmit");button.disabled=true;
+  $("#resetPasswordMessage").textContent="Mise à jour du mot de passe…";
+  try{
+    const result=await authClient.resetPassword({newPassword:password,token});
+    if(result?.error)throw new Error(result.error.message||"Impossible de modifier le mot de passe.");
+    const url=new URL(location.href);url.searchParams.delete("token");url.searchParams.delete("resetPassword");
+    history.replaceState(history.state,"",url.pathname+url.search+url.hash);
+    closeDialog("resetPasswordDialog");
+    $("#resetPasswordForm").reset();
+    toast("Mot de passe modifié. Tu peux te connecter.");
+    openAccount("signin");
+  }catch(error){
+    $("#resetPasswordMessage").textContent=error.message||"Le lien est invalide ou expiré. Demande-en un nouveau.";
+  }finally{button.disabled=false;}
+}
+function handlePasswordResetLink() {
+  const params=new URLSearchParams(location.search);
+  if(params.get("resetPassword")==="1"){
+    if(params.get("token"))$("#resetPasswordDialog").showModal();
+    else toast("Lien de récupération incomplet. Demande un nouveau lien.");
+  }
 }
 async function signOut() {
   try{await authClient?.signOut?.();}catch(error){console.warn(error);}
   signedInUser=null;updateAccountUI();toast("Déconnecté. Tes données locales restent disponibles.");render();
 }
 async function getToken() {
-  if(!authClient?.getJWTToken)return null;
-  try{return await authClient.getJWTToken();}catch(error){return null;}
+  if(!authClient?.getSession)return null;
+  try{
+    const result=await authClient.getSession();
+    const data=result?.data||result;
+    const session=data?.session||data?.data?.session||null;
+    return session?.token||session?.jwt||data?.token||null;
+  }catch(error){console.warn("Unable to read Neon Auth session token.",error);return null;}
 }
 async function syncNow() {
   if(!authClient||!signedInUser){openAccount();return;}
   const token=await getToken();
-  if(!token){toast("Session expirée. Reconnecte-toi pour synchroniser.");openAccount();return;}
+  if(!token){$("#saveStatus").textContent="Session à renouveler";toast("Impossible de récupérer le jeton de session. Déconnecte-toi puis reconnecte-toi.");return;}
   $("#saveStatus").textContent="Synchronisation…";
   try{
     const response=await fetch("/api/promptflow",{headers:{Authorization:"Bearer "+token}});
@@ -681,13 +794,14 @@ async function handleAction(action, promptId, element) {
   if(action==="collection-edit")return openCollectionEditor(promptId);
   if(action==="collection-delete")return deleteCollection(promptId);
   if(action==="open-collection"){selectedCollection=promptId;view="all";render();return;}
-  if(action==="account")return openAccount();
+  if(action==="account")return signedInUser?syncNow():openAccount();
   if(action==="view-shared"){
     const prompt=publicPrompts.find(p=>p.id===promptId);if(prompt)showSharedPrompt(prompt);return;
   }
   if(action==="clone-public"){
     const prompt=publicPrompts.find(p=>p.id===promptId);if(prompt)clonePublicPrompt(prompt);return;
   }
+  if(action==="refresh-public"){publicPromptsLoaded=false;return renderShared(true);}
   if(action==="collection-menu"){
     const collection=getCollection(promptId);if(!collection)return;
     if(confirm("Modifier la collection « "+collection.name+" » ?"))openCollectionEditor(promptId);return;
@@ -702,6 +816,7 @@ $("#contentBody").addEventListener("click",event=>{
   const button=event.target.closest("[data-action]");if(!button)return;
   handleAction(button.dataset.action,button.dataset.id,button);
 });
+$("#refreshPublicButton").addEventListener("click",()=>renderShared(true));
 $("#newPromptButton").addEventListener("click",()=>openEditor());
 $("#newCollectionSmall").addEventListener("click",()=>openCollectionEditor());
 $("#importButton").addEventListener("click",()=>$("#importFile").click());
@@ -716,7 +831,7 @@ $("#promptNotes").addEventListener("input",()=>{$("#notesCharCount").textContent
 $("#variableFields").addEventListener("input",updateGeneratedPrompt);
 $("#copyGenerated").addEventListener("click",async()=>{
   const ok=await copyText($("#generatedPrompt").value);
-  if(ok){const prompt=getPrompt(activePreviewPromptId);if(prompt){prompt.usageCount+=1;prompt.lastUsedAt=now();prompt.updatedAt=now();localSave();render();queueSync();}toast("Prompt copié dans le presse-papiers.");}
+  if(ok){await recordPromptUse(activePreviewPromptId);toast("Prompt copié dans le presse-papiers.");}
   else toast("Copie impossible dans ce navigateur.");
 });
 $("#versionsBody").addEventListener("click",event=>{const button=event.target.closest('[data-action="restore-version"]');if(button)handleAction("restore-version",activeVersionPromptId,button);});
@@ -724,6 +839,8 @@ $("#applyOptimization").addEventListener("click",applyOptimization);
 $("#accountButton").addEventListener("click",()=>openAccount());
 $("#syncButton").addEventListener("click",()=>signedInUser?syncNow():openAccount());
 $("#accountForm").addEventListener("submit",accountSubmit);
+$("#forgotPasswordButton").addEventListener("click",requestPasswordReset);
+$("#resetPasswordForm").addEventListener("submit",resetPasswordSubmit);
 $("#accountModeTabs").addEventListener("click",event=>{
   const button=event.target.closest("[data-auth-mode]");if(!button)return;
   authMode=button.dataset.authMode;renderAuthMode();$("#accountMessage").textContent="";
@@ -737,7 +854,12 @@ $("#saveSharedPrompt").addEventListener("click",()=>{
   clonePublicPrompt(sharedRemotePrompt);closeDialog("sharedPromptDialog");
 });
 $("#copySharedPrompt").addEventListener("click",async()=>toast(await copyText(sharedRemotePrompt?.content||"")?"Texte copié.":"Copie impossible."));
-$("#globalSearch").addEventListener("input",event=>{searchQuery=event.target.value; if(["all","favorites","recent"].includes(view))renderLibrary();});
+$("#globalSearch").addEventListener("input",event=>{
+  searchQuery=event.target.value;
+  if(["all","favorites","recent"].includes(view))renderLibrary();
+  else if(view==="collections")renderCollections();
+  else if(view==="shared")renderShared();
+});
 $("#sortSelect").addEventListener("change",renderLibrary);
 $("#categoryFilter").addEventListener("change",event=>{currentCategory=event.target.value;renderLibrary();});
 $("#modelFilter").addEventListener("change",event=>{currentModel=event.target.value;renderLibrary();});
@@ -758,5 +880,6 @@ async function boot() {
   await refreshSession();
   if(signedInUser)syncNow();
   loadSharedLink();
+  handlePasswordResetLink();
 }
 boot();
