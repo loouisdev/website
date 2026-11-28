@@ -593,6 +593,7 @@ function renderAuthMode() {
   $("#accountHeading").textContent=authMode==="signup"?"Crée ton espace PromptFlow.":"Retrouve ta bibliothèque partout.";
   $("#nameField").hidden=authMode!=="signup";
   $("#accountSubmit").textContent=authMode==="signup"?"Créer mon compte":"Se connecter";
+  $("#forgotPasswordButton").hidden=authMode!=="signin";
   $("#accountModeTabs").querySelectorAll("[data-auth-mode]").forEach(button=>button.classList.toggle("active",button.dataset.authMode===authMode));
   $("#accountPassword").autocomplete=authMode==="signup"?"new-password":"current-password";
 }
@@ -631,9 +632,62 @@ async function accountSubmit(event) {
     if(result?.error)throw new Error(result.error.message||"Connexion impossible.");
     await refreshSession();
     if(!signedInUser){$("#accountMessage").textContent="Vérifie ton adresse e-mail si une confirmation est demandée, puis connecte-toi.";return;}
+    const token=await getToken();
+    if(!token){$("#accountMessage").textContent="La connexion est valide, mais le jeton de synchronisation n'est pas disponible. Ferme cette fenêtre puis réessaie.";return;}
     closeDialog("accountDialog");toast("Connecté. Synchronisation de ta bibliothèque…");await syncNow();
   }catch(error){$("#accountMessage").textContent=error.message||"La connexion a échoué.";}
   finally{authBusy=false;$("#accountSubmit").disabled=false;}
+}
+async function requestPasswordReset() {
+  if(!authClient?.requestPasswordReset){$("#accountMessage").textContent="La récupération de mot de passe n'est pas disponible pour cette session.";return;}
+  const email=$("#accountEmail").value.trim();
+  if(!email||!$("#accountEmail").checkValidity()){
+    $("#accountMessage").textContent="Entre d'abord une adresse e-mail valide.";
+    $("#accountEmail").focus();
+    return;
+  }
+  const button=$("#forgotPasswordButton");
+  button.disabled=true;
+  $("#accountMessage").textContent="Envoi de l'e-mail de récupération…";
+  try{
+    const redirectTo=new URL("?resetPassword=1",location.origin+location.pathname).toString();
+    const result=await authClient.requestPasswordReset({email,redirectTo});
+    if(result?.error)throw new Error(result.error.message||"Impossible d'envoyer l'e-mail.");
+    $("#accountMessage").textContent="Si un compte correspond à cette adresse, un lien de récupération vient d'être envoyé.";
+  }catch(error){
+    $("#accountMessage").textContent=error.message||"L'envoi du lien de récupération a échoué.";
+  }finally{button.disabled=false;}
+}
+async function resetPasswordSubmit(event) {
+  event.preventDefault();
+  const password=$("#resetPasswordValue").value;
+  const confirmation=$("#resetPasswordConfirm").value;
+  const token=new URLSearchParams(location.search).get("token");
+  if(password.length<8){$("#resetPasswordMessage").textContent="Le mot de passe doit contenir au moins 8 caractères.";return;}
+  if(password!==confirmation){$("#resetPasswordMessage").textContent="Les deux mots de passe ne correspondent pas.";return;}
+  if(!token){$("#resetPasswordMessage").textContent="Le lien est incomplet ou a expiré. Demande un nouveau lien.";return;}
+  if(!authClient?.resetPassword){$("#resetPasswordMessage").textContent="Le module de réinitialisation n'est pas disponible.";return;}
+  const button=$("#resetPasswordSubmit");button.disabled=true;
+  $("#resetPasswordMessage").textContent="Mise à jour du mot de passe…";
+  try{
+    const result=await authClient.resetPassword({newPassword:password,token});
+    if(result?.error)throw new Error(result.error.message||"Impossible de modifier le mot de passe.");
+    const url=new URL(location.href);url.searchParams.delete("token");url.searchParams.delete("resetPassword");
+    history.replaceState(history.state,"",url.pathname+url.search+url.hash);
+    closeDialog("resetPasswordDialog");
+    $("#resetPasswordForm").reset();
+    toast("Mot de passe modifié. Tu peux te connecter.");
+    openAccount("signin");
+  }catch(error){
+    $("#resetPasswordMessage").textContent=error.message||"Le lien est invalide ou expiré. Demande-en un nouveau.";
+  }finally{button.disabled=false;}
+}
+function handlePasswordResetLink() {
+  const params=new URLSearchParams(location.search);
+  if(params.get("resetPassword")==="1"){
+    if(params.get("token"))$("#resetPasswordDialog").showModal();
+    else toast("Lien de récupération incomplet. Demande un nouveau lien.");
+  }
 }
 async function signOut() {
   try{await authClient?.signOut?.();}catch(error){console.warn(error);}
@@ -758,6 +812,8 @@ $("#applyOptimization").addEventListener("click",applyOptimization);
 $("#accountButton").addEventListener("click",()=>openAccount());
 $("#syncButton").addEventListener("click",()=>signedInUser?syncNow():openAccount());
 $("#accountForm").addEventListener("submit",accountSubmit);
+$("#forgotPasswordButton").addEventListener("click",requestPasswordReset);
+$("#resetPasswordForm").addEventListener("submit",resetPasswordSubmit);
 $("#accountModeTabs").addEventListener("click",event=>{
   const button=event.target.closest("[data-auth-mode]");if(!button)return;
   authMode=button.dataset.authMode;renderAuthMode();$("#accountMessage").textContent="";
@@ -797,5 +853,6 @@ async function boot() {
   await refreshSession();
   if(signedInUser)syncNow();
   loadSharedLink();
+  handlePasswordResetLink();
 }
 boot();
