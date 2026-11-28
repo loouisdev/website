@@ -49,6 +49,7 @@ function normalizePrompt(item) {
     createdAt: item.createdAt || now(), updatedAt: item.updatedAt || item.createdAt || now(),
     lastUsedAt: item.lastUsedAt || null, isPublic: Boolean(item.isPublic),
     shareCode: /^[A-Za-z0-9_-]{20,64}$/.test(String(item.shareCode || "")) ? item.shareCode : null
+    workspacePromptId: uuid(item.workspacePromptId) ? item.workspacePromptId : null
   };
 }
 function normalizeCollection(item) {
@@ -425,7 +426,7 @@ async function recordPromptUse(promptId) {
 function duplicatePrompt(promptId) {
   const prompt = getPrompt(promptId); if (!prompt) return;
   const copy = structuredClone(prompt);
-  copy.id=id();copy.variants=[];copy.title="Copie de "+prompt.title;copy.favorite=false;copy.isPublic=false;copy.shareCode=null;copy.usageCount=0;copy.lastUsedAt=null;copy.versions=[];copy.createdAt=now();copy.updatedAt=now();
+  copy.id=id();copy.variants=[];copy.title="Copie de "+prompt.title;copy.favorite=false;copy.isPublic=false;copy.shareCode=null;copy.workspacePromptId=null;copy.usageCount=0;copy.lastUsedAt=null;copy.versions=[];copy.createdAt=now();copy.updatedAt=now();
   state.prompts.unshift(copy);localSave();setView("all");toast("Prompt dupliqué.");queueSync();
 }
 function deletePrompt(promptId) {
@@ -624,7 +625,7 @@ async function importBackup(file) {
     const importedPrompts=parsed.prompts.map(raw=>{
       const prompt=normalizePrompt(raw);
       if(!prompt)return null;
-      return {...prompt,id:id(),collectionId:collectionMap.get(String(raw.collectionId||""))||null,isPublic:false,shareCode:null};
+      return {...prompt,id:id(),collectionId:collectionMap.get(String(raw.collectionId||""))||null,isPublic:false,shareCode:null,workspacePromptId:null};
     }).filter(Boolean);
     if(!importedPrompts.length&&!importedCollections.length)throw new Error("empty");
     state.collections=state.collections.concat(importedCollections);
@@ -904,7 +905,7 @@ window.addEventListener("promptflow:import-workspace",event=>{
   let added=0,updated=0;
   incoming.forEach(item=>{
     if(!item||!item.title||!item.content)return;
-    const existing=state.prompts.find(prompt=>prompt.id===item.id);
+    const existing=state.prompts.find(prompt=>prompt.id===item.id||prompt.workspacePromptId===item.id);
     if(existing){
       const remoteTime=new Date(item.updatedAt||0).getTime();
       const localTime=new Date(existing.updatedAt||0).getTime();
@@ -916,7 +917,7 @@ window.addEventListener("promptflow:import-workspace",event=>{
         updated++;
       }
     }else{
-      const prompt=normalizePrompt({...item,notes:"",collectionId:null,variants:[],versions:[],isPublic:false,shareCode:null,
+      const prompt=normalizePrompt({...item,id:id(),workspacePromptId:item.id,notes:"",collectionId:null,variants:[],versions:[],isPublic:false,shareCode:null,
         createdAt:item.createdAt||now(),updatedAt:item.updatedAt||now()});
       if(prompt){state.prompts.unshift(prompt);added++;}
     }
