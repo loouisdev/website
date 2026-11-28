@@ -691,6 +691,31 @@ async function accountSubmit(event) {
   }catch(error){$("#accountMessage").textContent=error.message||"La connexion a échoué.";}
   finally{authBusy=false;$("#accountSubmit").disabled=false;}
 }
+async function googleSignIn() {
+  if(!authClient?.signIn?.social){
+    $("#accountMessage").textContent="La connexion Google n'est pas disponible pour le moment.";
+    return;
+  }
+  if(authBusy)return;
+  const button=$("#googleSignInButton");
+  authBusy=true;
+  if(button)button.disabled=true;
+  $("#accountMessage").textContent="Redirection vers Google…";
+  try{
+    const result=await authClient.signIn.social({
+      provider:"google",
+      callbackURL:location.href
+    });
+    if(result?.error)throw new Error(result.error.message||"Connexion Google impossible.");
+    const redirectUrl=result?.data?.url||result?.url;
+    if(redirectUrl)location.assign(redirectUrl);
+  }catch(error){
+    $("#accountMessage").textContent=error.message||"La connexion Google a échoué.";
+  }finally{
+    authBusy=false;
+    if(button)button.disabled=false;
+  }
+}
 async function requestPasswordReset() {
   if(!authClient?.requestPasswordReset){$("#accountMessage").textContent="La récupération de mot de passe n'est pas disponible pour cette session.";return;}
   const email=$("#accountEmail").value.trim();
@@ -739,6 +764,7 @@ function handlePasswordResetLink() {
   const params=new URLSearchParams(location.search);
   if(params.get("resetPassword")==="1"){
     if(params.get("token"))$("#resetPasswordDialog").showModal();
+    else if(params.get("error"))toast("Le lien de récupération est invalide ou expiré. Demande-en un nouveau.");
     else toast("Lien de récupération incomplet. Demande un nouveau lien.");
   }
 }
@@ -870,6 +896,7 @@ $("#applyOptimization").addEventListener("click",applyOptimization);
 $("#accountButton").addEventListener("click",()=>openAccount());
 $("#syncButton").addEventListener("click",()=>signedInUser?syncNow():openAccount());
 $("#accountForm").addEventListener("submit",accountSubmit);
+$("#googleSignInButton").addEventListener("click",googleSignIn);
 $("#forgotPasswordButton").addEventListener("click",requestPasswordReset);
 $("#resetPasswordForm").addEventListener("submit",resetPasswordSubmit);
 $("#accountModeTabs").addEventListener("click",event=>{
