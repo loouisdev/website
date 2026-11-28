@@ -150,7 +150,7 @@ async function syncLibrary(q, userId, body) {
     })).filter(variant => variant.title && variant.content) : [];
     await q.query(
       'INSERT INTO public.promptflow_prompts (id,user_id,collection_id,title,content,notes,category,model,tags,versions,variants,favorite,usage_count,created_at,updated_at,last_used_at,is_public,public_share_code,workspace_prompt_id) ' +
-      'VALUES ($1::uuid,$2::uuid,$3::uuid,$4,$5,$6,$7,$8,$9::text[],$10::jsonb,$11::jsonb,$12,$13,COALESCE($14::timestamptz,now()),COALESCE($15::timestamptz,now()),$16::timestamptz,$17,$18) ' +
+      'VALUES ($1::uuid,$2::uuid,$3::uuid,$4,$5,$6,$7,$8,$9::text[],$10::jsonb,$11::jsonb,$12,$13,COALESCE($14::timestamptz,now()),COALESCE($15::timestamptz,now()),$16::timestamptz,$17,$18,$19::uuid) ' +
       'ON CONFLICT (id) DO UPDATE SET collection_id=EXCLUDED.collection_id,title=EXCLUDED.title,content=EXCLUDED.content,notes=EXCLUDED.notes,category=EXCLUDED.category,model=EXCLUDED.model,tags=EXCLUDED.tags,versions=EXCLUDED.versions,variants=EXCLUDED.variants,favorite=EXCLUDED.favorite,usage_count=GREATEST(promptflow_prompts.usage_count,EXCLUDED.usage_count),created_at=LEAST(promptflow_prompts.created_at,EXCLUDED.created_at),updated_at=EXCLUDED.updated_at,last_used_at=GREATEST(promptflow_prompts.last_used_at,EXCLUDED.last_used_at),is_public=EXCLUDED.is_public,public_share_code=EXCLUDED.public_share_code,workspace_prompt_id=EXCLUDED.workspace_prompt_id ' +
       'WHERE promptflow_prompts.user_id=$2::uuid AND promptflow_prompts.updated_at <= EXCLUDED.updated_at',
       [item.id, userId, collectionId, title, content, clean(item.notes, 5000), clean(item.category, 60) || 'Autre', clean(item.model, 40) || 'Tous les modèles',
