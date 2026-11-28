@@ -367,7 +367,7 @@ function openPreview(promptId) {
   $("#variableFields").innerHTML = variables.length ? variables.map(variableFieldHTML).join("") : '<div class="no-variables">Ce prompt ne contient pas de variables. Tu peux le copier directement.</div>';
   updateGeneratedPrompt();
   $("#previewDialog").showModal();
-  const first = $("#variableFields input");
+  const first = $("#variableFields [data-var]");
   if (first) first.focus();
 }
 function updateGeneratedPrompt() {
