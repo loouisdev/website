@@ -25,7 +25,7 @@ async function getUser(req){
     return {id:payload.sub};
   }catch(_){const e=new Error('Session invalide ou expirée. Reconnecte-toi.');e.status=401;throw e;}
 }
-function serialize(row){return {id:row.id,name:row.name,ownerId:row.owner_id,role:row.role,revision:Number(row.revision||1),payload:row.payload||{prompts:[]},memberCount:Number(row.member_count||1),createdAt:row.created_at,updatedAt:row.updated_at};}
+function serialize(row){const source=row.payload&&typeof row.payload==='object'?row.payload:{};return {id:row.id,name:row.name,role:row.role,revision:Number(row.revision||1),payload:{prompts:sanitizePrompts(source.prompts),publishedAt:clean(source.publishedAt,40)||null},memberCount:Number(row.member_count||1),createdAt:row.created_at,updatedAt:row.updated_at};}
 function sanitizePrompts(input){
   if(!Array.isArray(input))return [];
   return input.slice(0,1000).map(item=>{
@@ -68,9 +68,17 @@ async function handler(req,res){
     if(action==='join'){
       const token=clean(body.inviteCode,128);if(!/^[A-Za-z0-9_-]{30,100}$/.test(token))return reply(res,400,{error:'Lien d’invitation invalide.'});
       const hash=createHash('sha256').update(token).digest('hex');
-      const invites=await q.query("UPDATE public.promptflow_workspace_invites SET uses_remaining=uses_remaining-1 WHERE token_hash=$1 AND expires_at>now() AND uses_remaining>0 RETURNING workspace_id",[hash]);
-      if(!invites.length)return reply(res,404,{error:'Ce lien est expiré ou a atteint sa limite d’utilisations.'});
-      await q.query("INSERT INTO public.promptflow_workspace_members(workspace_id,user_id,role) VALUES($1::uuid,$2::uuid,'editor') ON CONFLICT(workspace_id,user_id) DO NOTHING",[invites[0].workspace_id,user.id]);
+      const joined=await q.query(
+        "WITH invite AS (SELECT id,workspace_id FROM public.promptflow_workspace_invites WHERE token_hash=$1 AND expires_at>now() AND uses_remaining>0 FOR UPDATE), " +
+        "member AS (INSERT INTO public.promptflow_workspace_members(workspace_id,user_id,role) SELECT workspace_id,$2::uuid,'editor' FROM invite ON CONFLICT(workspace_id,user_id) DO NOTHING RETURNING workspace_id), " +
+        "consumed AS (UPDATE public.promptflow_workspace_invites SET uses_remaining=uses_remaining-1 WHERE id IN (SELECT id FROM invite) AND EXISTS(SELECT 1 FROM member) RETURNING workspace_id) " +
+        "SELECT workspace_id FROM consumed",
+        [hash,user.id]
+      );
+      if(!joined.length){
+        const existing=await q.query("SELECT m.workspace_id FROM public.promptflow_workspace_invites i JOIN public.promptflow_workspace_members m ON m.workspace_id=i.workspace_id WHERE i.token_hash=$1 AND i.expires_at>now() AND m.user_id=$2::uuid LIMIT 1",[hash,user.id]);
+        if(!existing.length)return reply(res,404,{error:'Ce lien est expiré ou a atteint sa limite d’utilisations.'});
+      }
       return reply(res,200,{ok:true,workspaces:await listWorkspaces(q,user.id)});
     }
     if(action==='save'){
@@ -79,7 +87,7 @@ async function handler(req,res){
       const members=await q.query('SELECT role FROM public.promptflow_workspace_members WHERE workspace_id=$1::uuid AND user_id=$2::uuid LIMIT 1',[workspaceId,user.id]);
       if(!members.length||!['owner','admin','editor'].includes(members[0].role))return reply(res,403,{error:'Tu n’as pas le droit de publier dans cet espace.'});
       const prompts=sanitizePrompts(body.prompts);
-      const payload=JSON.stringify({prompts,publishedBy:user.id,publishedAt:new Date().toISOString()});
+      const payload=JSON.stringify({prompts,publishedAt:new Date().toISOString()});
       const rows=await q.query('UPDATE public.promptflow_workspaces SET payload=$3::jsonb,revision=revision+1,updated_at=now() WHERE id=$1::uuid AND revision=$2 RETURNING id,name,owner_id,revision,payload,created_at,updated_at', [workspaceId,revision,payload]);
       if(!rows.length){const current=await q.query('SELECT revision FROM public.promptflow_workspaces WHERE id=$1::uuid',[workspaceId]);return reply(res,409,{error:'Conflit de synchronisation.',revision:Number(current[0]?.revision||revision)});}
       return reply(res,200,{ok:true,revision:Number(rows[0].revision)});
