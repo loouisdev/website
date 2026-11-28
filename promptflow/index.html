@@ -219,6 +219,7 @@ dialog::backdrop{background:rgba(22,28,43,.42);backdrop-filter:blur(4px)}
           <p class="page-description">Rassemble les instructions que tu aimes, affine-les au fil du temps et retrouve-les en quelques secondes.</p>
         </div>
         <div class="head-buttons">
+          <button class="btn btn-secondary" id="exportButton" type="button"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5"/><path d="M4 17v3h16v-3"/></svg>Exporter</button>
           <button class="btn btn-secondary" id="importButton" type="button"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5"/><path d="M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>Importer</button>
           <button class="btn btn-primary" id="newPromptButton" type="button"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Nouveau prompt</button>
           <input class="hidden-file" type="file" id="importFile" accept="application/json,.json">
@@ -288,17 +289,17 @@ dialog::backdrop{background:rgba(22,28,43,.42);backdrop-filter:blur(4px)}
   const STORAGE_KEY = "promptflow.library.v2";
   const LEGACY_KEY = "promptflow.prompts.v1";
   const defaultPrompts = [
-    {title:"Revue de code sans complaisance",category:"Développement",tags:["qualité","code review","architecture"],content:"Agis comme un ingénieur logiciel senior chargé d'une revue de code exigeante. Analyse le code que je vais te fournir selon quatre axes : justesse, lisibilité, sécurité et maintenabilité.\\n\\nPour chaque problème, indique sa gravité, le risque concret et une correction proposée. Distingue les bugs certains des simples préférences de style. Ne réécris pas tout le projet : concentre-toi sur les changements qui apportent une vraie valeur. Termine par une courte liste des priorités.",favorite:true},
-    {title:"Déboguer avant de réécrire",category:"Développement",tags:["debug","méthode"],content:"Aide-moi à diagnostiquer ce problème sans partir directement sur une réécriture.\\n\\nContexte : [décris le contexte]\\nComportement attendu : [résultat attendu]\\nComportement observé : [ce qui se passe]\\nMessage d'erreur : [copie exacte]\\n\\nCommence par formuler les causes les plus probables, classées par vraisemblance. Propose ensuite une vérification simple pour chacune. Attends mes résultats avant de passer à la correction. Explique chaque changement et signale les effets de bord possibles."},
-    {title:"Un texte qui sonne juste",category:"Rédaction",tags:["édition","ton","clarté"],content:"Réécris le texte ci-dessous pour le rendre fluide, précis et naturel. Garde les idées, les faits et l'intention d'origine.\\n\\nÉvite les formules creuses, les répétitions, les transitions artificielles et le ton publicitaire. Préfère les verbes concrets et des phrases de longueur variée. N'ajoute aucune information qui n'est pas présente dans le texte.\\n\\nPublic visé : [public]\\nTon souhaité : [ton]\\nTexte : [colle le texte ici]\\n\\nDonne uniquement la version réécrite, puis liste séparément les éventuelles ambiguïtés qui empêchent une reformulation fidèle."},
-    {title:"Du brief au plan de lancement",category:"Produit",tags:["stratégie","roadmap"],content:"Agis comme un responsable produit pragmatique. Transforme ce brief en plan de lancement exploitable.\\n\\nBrief : [décris le projet]\\nÉchéance : [date]\\nÉquipe et contraintes : [ressources disponibles]\\n\\nFais ressortir le problème utilisateur, le résultat attendu et les hypothèses à vérifier. Découpe ensuite le travail en étapes avec, pour chacune, un livrable vérifiable, un responsable-type et les dépendances. Sépare clairement l'indispensable du souhaitable. Termine par les trois risques les plus sérieux et la manière de les réduire."},
-    {title:"Comprendre un sujet en profondeur",category:"Apprentissage",tags:["pédagogie","explication"],content:"Agis comme un professeur qui sait rendre les sujets complexes accessibles sans les simplifier à l'excès. Aide-moi à comprendre : [sujet].\\n\\nCommence par vérifier mon niveau avec une seule question. Explique ensuite une idée à la fois, en partant d'un exemple concret avant d'introduire le vocabulaire technique. Utilise des analogies seulement lorsqu'elles sont exactes. Après chaque partie, pose une petite question pour vérifier ma compréhension et adapte la suite à ma réponse. Ne révèle pas la solution d'un exercice avant que j'aie essayé."},
-    {title:"Analyser des données avec prudence",category:"Analyse",tags:["données","décision"],content:"Analyse les données que je vais partager comme un analyste rigoureux.\\n\\nObjectif : [question à résoudre]\\nPérimètre et source : [origine des données]\\n\\nCommence par vérifier les unités, les périodes, les valeurs manquantes et les biais possibles. Distingue les observations, les interprétations et les recommandations. Quantifie les écarts lorsque les données le permettent, sans inventer de précision. Signale explicitement ce qu'on ne peut pas conclure. Termine par trois enseignements actionnables et les vérifications nécessaires avant toute décision."}
+    {title:"Revue de code sans complaisance",category:"Développement",tags:["qualité","code review","architecture"],content:"Agis comme un ingénieur logiciel senior chargé d'une revue de code exigeante. Analyse le code que je vais te fournir selon quatre axes : justesse, lisibilité, sécurité et maintenabilité.\n\nPour chaque problème, indique sa gravité, le risque concret et une correction proposée. Distingue les bugs certains des simples préférences de style. Ne réécris pas tout le projet : concentre-toi sur les changements qui apportent une vraie valeur. Termine par une courte liste des priorités.",favorite:true},
+    {title:"Déboguer avant de réécrire",category:"Développement",tags:["debug","méthode"],content:"Aide-moi à diagnostiquer ce problème sans partir directement sur une réécriture.\n\nContexte : [décris le contexte]\nComportement attendu : [résultat attendu]\nComportement observé : [ce qui se passe]\nMessage d'erreur : [copie exacte]\n\nCommence par formuler les causes les plus probables, classées par vraisemblance. Propose ensuite une vérification simple pour chacune. Attends mes résultats avant de passer à la correction. Explique chaque changement et signale les effets de bord possibles."},
+    {title:"Un texte qui sonne juste",category:"Rédaction",tags:["édition","ton","clarté"],content:"Réécris le texte ci-dessous pour le rendre fluide, précis et naturel. Garde les idées, les faits et l'intention d'origine.\n\nÉvite les formules creuses, les répétitions, les transitions artificielles et le ton publicitaire. Préfère les verbes concrets et des phrases de longueur variée. N'ajoute aucune information qui n'est pas présente dans le texte.\n\nPublic visé : [public]\nTon souhaité : [ton]\nTexte : [colle le texte ici]\n\nDonne uniquement la version réécrite, puis liste séparément les éventuelles ambiguïtés qui empêchent une reformulation fidèle."},
+    {title:"Du brief au plan de lancement",category:"Produit",tags:["stratégie","roadmap"],content:"Agis comme un responsable produit pragmatique. Transforme ce brief en plan de lancement exploitable.\n\nBrief : [décris le projet]\nÉchéance : [date]\nÉquipe et contraintes : [ressources disponibles]\n\nFais ressortir le problème utilisateur, le résultat attendu et les hypothèses à vérifier. Découpe ensuite le travail en étapes avec, pour chacune, un livrable vérifiable, un responsable-type et les dépendances. Sépare clairement l'indispensable du souhaitable. Termine par les trois risques les plus sérieux et la manière de les réduire."},
+    {title:"Comprendre un sujet en profondeur",category:"Apprentissage",tags:["pédagogie","explication"],content:"Agis comme un professeur qui sait rendre les sujets complexes accessibles sans les simplifier à l'excès. Aide-moi à comprendre : [sujet].\n\nCommence par vérifier mon niveau avec une seule question. Explique ensuite une idée à la fois, en partant d'un exemple concret avant d'introduire le vocabulaire technique. Utilise des analogies seulement lorsqu'elles sont exactes. Après chaque partie, pose une petite question pour vérifier ma compréhension et adapte la suite à ma réponse. Ne révèle pas la solution d'un exercice avant que j'aie essayé."},
+    {title:"Analyser des données avec prudence",category:"Analyse",tags:["données","décision"],content:"Analyse les données que je vais partager comme un analyste rigoureux.\n\nObjectif : [question à résoudre]\nPérimètre et source : [origine des données]\n\nCommence par vérifier les unités, les périodes, les valeurs manquantes et les biais possibles. Distingue les observations, les interprétations et les recommandations. Quantifie les écarts lorsque les données le permettent, sans inventer de précision. Signale explicitement ce qu'on ne peut pas conclure. Termine par trois enseignements actionnables et les vérifications nécessaires avant toute décision."}
   ];
 
   const categoryPalette = ["#8292df","#d29a58","#64a38d","#9a83c9","#5b9cb9","#ca8490","#9c9eaa"];
   const $ = function(selector, root){return (root || document).querySelector(selector);};
-  const escapeHTML = function(value){return String(value == null ? "" : value).replace(/[&<>"']/g,function(char){return {"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;","'":"&#39;"}[char];});};
+  const escapeHTML = function(value){return String(value == null ? "" : value).replace(/[&<>"']/g,function(char){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char];});};
   const makeId = function(){return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : "p-" + Date.now().toString(36) + Math.random().toString(36).slice(2,10);};
   const nowISO = function(){return new Date().toISOString();};
   const clone = function(value){return JSON.parse(JSON.stringify(value));};
@@ -530,7 +531,7 @@ dialog::backdrop{background:rgba(22,28,43,.42);backdrop-filter:blur(4px)}
       }
     }catch(error){copied=false;}
     if(copied){
-      prompt.lastUsedAt = nowISO();prompt.updatedAt = prompt.updatedAt || nowISO();save();render();showToast("Prompt copié. À toi de jouer !");
+      prompt.lastUsedAt = nowISO();prompt.updatedAt = prompt.lastUsedAt;save();render();showToast("Prompt copié. À toi de jouer !");
     }else{
       showToast("Copie bloquée par le navigateur. Ouvre le prompt pour copier son texte.");
     }
@@ -621,12 +622,7 @@ dialog::backdrop{background:rgba(22,28,43,.42);backdrop-filter:blur(4px)}
     if(details) details.open = false;
     handleAction(actionButton.dataset.action,actionButton.dataset.id);
   });
-  $("#exportButton")?.addEventListener("click",exportBackup);
-  const exportButton = document.createElement("button");
-  exportButton.type = "button";exportButton.className = "btn btn-secondary";exportButton.id = "exportButton";
-  exportButton.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5"/><path d="M4 17v3h16v-3"/></svg>Exporter';
-  $("#importButton").parentNode.insertBefore(exportButton,$("#importButton"));
-  exportButton.addEventListener("click",exportBackup);
+  $("#exportButton").addEventListener("click",exportBackup);
   document.addEventListener("click",function(event){
     if(!event.target.closest(".more-wrap")) document.querySelectorAll(".more-wrap[open]").forEach(function(menu){menu.open=false;});
   });
@@ -640,6 +636,7 @@ dialog::backdrop{background:rgba(22,28,43,.42);backdrop-filter:blur(4px)}
     if(event.key === "Escape" && els.dialog.open) closeEditor();
   });
 
+  try{if(!localStorage.getItem(STORAGE_KEY)) save();}catch(error){}
   render();
 })();
 </script>
