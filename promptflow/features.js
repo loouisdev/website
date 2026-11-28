@@ -86,6 +86,7 @@ function setFeatureView(next) {
     ? "Des modèles concrets avec variables typées, prêts à ajouter à ta bibliothèque."
     : "Crée un espace, invite des collègues et synchronise une sélection de prompts sans partager tes notes privées.";
   $("#statsRow").hidden = true;
+  $("#filterBar")?.classList.remove("open");
   $("#filterToggle").hidden = true;
   $("#sortSelect").hidden = true;
   $("#newPromptButton").hidden = true;
@@ -300,9 +301,11 @@ $("#contentBody").addEventListener("click",event=>{
   if(action==="workspace-publish") publishToWorkspace(button.dataset.workspace);
   if(action==="workspace-import") importFromWorkspace(button.dataset.workspace);
 },true);
-$("#globalSearch")?.addEventListener("input",()=>{
-  if(featureView==="templates") renderTemplates();
-});
+$("#globalSearch")?.addEventListener("input",event=>{
+  if(!featureView)return;
+  event.stopImmediatePropagation();
+  if(featureView==="templates")renderTemplates();
+},true);
 $("#promptContent")?.addEventListener("input",updateEditorQuality);
 $("#promptContent")?.addEventListener("input",()=>{
   let hint=$(".pf-typing-hint");
