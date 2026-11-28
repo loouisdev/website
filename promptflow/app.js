@@ -48,7 +48,8 @@ function normalizePrompt(item) {
     favorite: Boolean(item.favorite), usageCount: Math.max(0, Number(item.usageCount) || 0),
     createdAt: item.createdAt || now(), updatedAt: item.updatedAt || item.createdAt || now(),
     lastUsedAt: item.lastUsedAt || null, isPublic: Boolean(item.isPublic),
-    shareCode: /^[A-Za-z0-9_-]{20,64}$/.test(String(item.shareCode || "")) ? item.shareCode : null
+    shareCode: /^[A-Za-z0-9_-]{20,64}$/.test(String(item.shareCode || "")) ? item.shareCode : null,
+    workspacePromptId: uuid(item.workspacePromptId) ? item.workspacePromptId : null
   };
 }
 function normalizeCollection(item) {
@@ -302,16 +303,41 @@ function openEditor(promptId = null) {
 }
 function updateEditorHints() {
   const text = $("#promptContent").value;
-  const variables = parseVariables(text);
+  const variables = parseVariableDefinitions(text);
   $("#promptCharCount").textContent = text.length.toLocaleString("fr-BE")+" / 20 000";
-  $("#variableHint").textContent = variables.length ? variables.length+" variable(s) détectée(s) : "+variables.map(x=>"{{"+x+"}}").join(", ") : "Astuce : utilise {{nom_variable}} pour créer des champs à remplir.";
+  const examples = variables.map(item => "{{"+item.name+(item.type!=="text"?":"+item.type:"")+(item.options.length?"|"+item.options.join("|"):"")+"}}");
+  $("#variableHint").textContent = variables.length ? variables.length+" variable(s) détectée(s) : "+examples.join(", ") : "Astuce : utilise {{nom_variable:type}} pour créer des champs typés.";
 }
 function parseVariables(content) {
-  const found = [];
-  const pattern = /\{\{\s*([a-zA-Z0-9_.-]{1,60})\s*\}\}/g;
+  return parseVariableDefinitions(content).map(item => item.name);
+}
+function parseVariableDefinitions(content) {
+  const found = new Map();
+  const pattern = /\{\{\s*([a-zA-Z0-9_.-]{1,60})(?::(text|textarea|number|url|date|email|select))?(?:\|([^{}]{1,160}))?\s*\}\}/g;
   let match;
-  while ((match = pattern.exec(content))) if (!found.includes(match[1])) found.push(match[1]);
-  return found;
+  while ((match = pattern.exec(content))) {
+    if (!found.has(match[1])) found.set(match[1], {
+      name: match[1], type: match[2] || "text",
+      options: (match[3] || "").split("|").map(value => value.trim()).filter(Boolean).slice(0, 12)
+    });
+  }
+  return Array.from(found.values());
+}
+function variableFieldHTML(definition) {
+  const name = escapeHTML(definition.name);
+  const label = escapeHTML(definition.name.replace(/[_.-]/g, " "));
+  const idValue = "var-" + name;
+  let control = "";
+  if (definition.type === "textarea") {
+    control = '<textarea id="' + idValue + '" data-var="' + name + '" rows="3" placeholder="Renseigne ' + label + '…"></textarea>';
+  } else if (definition.type === "select") {
+    const options = definition.options.length ? definition.options : ["Option 1", "Option 2"];
+    control = '<select id="' + idValue + '" data-var="' + name + '">' + options.map(option => '<option value="' + escapeHTML(option) + '">' + escapeHTML(option) + '</option>').join("") + '</select>';
+  } else {
+    const type = ["number","url","date","email"].includes(definition.type) ? definition.type : "text";
+    control = '<input id="' + idValue + '" type="' + type + '" data-var="' + name + '" placeholder="Renseigne ' + label + '…" autocomplete="off"' + (type === "number" ? ' step="any"' : "") + '>';
+  }
+  return '<div class="form-field"><label for="' + idValue + '">' + label + ' <small>' + escapeHTML(definition.type) + '</small></label>' + control + '</div>';
 }
 function closeDialog(dialogId) { const dialog = $("#"+dialogId); if (dialog?.open) dialog.close(); }
 function savePrompt(event) {
@@ -339,11 +365,11 @@ function openPreview(promptId) {
   activePreviewPromptId = promptId;
   $("#previewHeading").textContent = prompt.title;
   $("#previewModel").textContent = prompt.model;
-  const variables = parseVariables(prompt.content);
-  $("#variableFields").innerHTML = variables.length ? variables.map(name=>'<div class="form-field"><label for="var-'+escapeHTML(name)+'">'+escapeHTML(name.replace(/[_.-]/g," "))+'</label><input id="var-'+escapeHTML(name)+'" data-var="'+escapeHTML(name)+'" placeholder="Renseigne '+escapeHTML(name)+'…" autocomplete="off"></div>').join("") : '<div class="no-variables">Ce prompt ne contient pas de variables. Tu peux le copier directement.</div>';
+  const variables = parseVariableDefinitions(prompt.content);
+  $("#variableFields").innerHTML = variables.length ? variables.map(variableFieldHTML).join("") : '<div class="no-variables">Ce prompt ne contient pas de variables. Tu peux le copier directement.</div>';
   updateGeneratedPrompt();
   $("#previewDialog").showModal();
-  const first = $("#variableFields input");
+  const first = $("#variableFields [data-var]");
   if (first) first.focus();
 }
 function updateGeneratedPrompt() {
@@ -354,7 +380,7 @@ function updateGeneratedPrompt() {
     const name = input.dataset.var;
     const value = input.value || "{{"+name+"}}";
     const escapedName=name.split("").map(char=>".^$*+?()[]{}|\\".includes(char)?"\\"+char:char).join("");
-    output = output.replace(new RegExp("\\{\\{\\s*"+escapedName+"\\s*\\}\\}","g"),()=>value);
+    output = output.replace(new RegExp("\\{\\{\\s*"+escapedName+"(?::(?:text|textarea|number|url|date|email|select))?(?:\\|[^{}]{1,160})?\\s*\\}\\}","g"),()=>value);
   });
   $("#generatedPrompt").value = output;
 }
@@ -401,7 +427,7 @@ async function recordPromptUse(promptId) {
 function duplicatePrompt(promptId) {
   const prompt = getPrompt(promptId); if (!prompt) return;
   const copy = structuredClone(prompt);
-  copy.id=id();copy.variants=[];copy.title="Copie de "+prompt.title;copy.favorite=false;copy.isPublic=false;copy.shareCode=null;copy.usageCount=0;copy.lastUsedAt=null;copy.versions=[];copy.createdAt=now();copy.updatedAt=now();
+  copy.id=id();copy.variants=[];copy.title="Copie de "+prompt.title;copy.favorite=false;copy.isPublic=false;copy.shareCode=null;copy.workspacePromptId=null;copy.usageCount=0;copy.lastUsedAt=null;copy.versions=[];copy.createdAt=now();copy.updatedAt=now();
   state.prompts.unshift(copy);localSave();setView("all");toast("Prompt dupliqué.");queueSync();
 }
 function deletePrompt(promptId) {
@@ -600,7 +626,7 @@ async function importBackup(file) {
     const importedPrompts=parsed.prompts.map(raw=>{
       const prompt=normalizePrompt(raw);
       if(!prompt)return null;
-      return {...prompt,id:id(),collectionId:collectionMap.get(String(raw.collectionId||""))||null,isPublic:false,shareCode:null};
+      return {...prompt,id:id(),collectionId:collectionMap.get(String(raw.collectionId||""))||null,isPublic:false,shareCode:null,workspacePromptId:null};
     }).filter(Boolean);
     if(!importedPrompts.length&&!importedCollections.length)throw new Error("empty");
     state.collections=state.collections.concat(importedCollections);
@@ -874,6 +900,32 @@ document.addEventListener("click",event=>{
 document.addEventListener("keydown",event=>{
   if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k"){event.preventDefault();$("#globalSearch").focus();}
   if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="n"){event.preventDefault();openEditor();}
+});
+window.addEventListener("promptflow:import-workspace",event=>{
+  const incoming=Array.isArray(event.detail?.prompts)?event.detail.prompts:[];
+  let added=0,updated=0;
+  incoming.forEach(item=>{
+    if(!item||!item.title||!item.content)return;
+    const existing=state.prompts.find(prompt=>prompt.id===item.id||prompt.workspacePromptId===item.id);
+    if(existing){
+      const remoteTime=new Date(item.updatedAt||0).getTime();
+      const localTime=new Date(existing.updatedAt||0).getTime();
+      if(remoteTime>localTime){
+        if(existing.title!==item.title||existing.content!==item.content)rememberVersion(existing);
+        Object.assign(existing,{title:String(item.title).slice(0,120),content:String(item.content).slice(0,20000),
+          category:String(item.category||"Autre").slice(0,60),model:String(item.model||"Tous les modèles").slice(0,40),
+          tags:Array.isArray(item.tags)?item.tags.slice(0,12):[],favorite:Boolean(item.favorite),updatedAt:item.updatedAt||now()});
+        updated++;
+      }
+    }else{
+      const prompt=normalizePrompt({...item,id:id(),workspacePromptId:item.id,notes:"",collectionId:null,variants:[],versions:[],isPublic:false,shareCode:null,
+        createdAt:item.createdAt||now(),updatedAt:item.updatedAt||now()});
+      if(prompt){state.prompts.unshift(prompt);added++;}
+    }
+    state.deletedPromptIds=state.deletedPromptIds.filter(id=>id!==item.id);
+  });
+  if(added||updated){localSave();render();queueSync();toast(added+" prompt(s) importé(s), "+updated+" mis à jour depuis l’espace.");}
+  else toast("Les prompts de cet espace sont déjà à jour.");
 });
 async function boot() {
   localSave();render();
