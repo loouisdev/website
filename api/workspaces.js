@@ -37,10 +37,10 @@ async function handler(req,res){
       const name=clean(body.name,80);if(!name)return reply(res,400,{error:'Donne un nom à cet espace.'});
       const id=randomUUID();
       const rows=await q.query(
-        "WITH created AS (INSERT INTO public.promptflow_workspaces(id,owner_id,name,payload) VALUES($1::uuid,$2::uuid,$3,'{\\"prompts\\":[]}'::jsonb) RETURNING id,name,owner_id,revision,payload,created_at,updated_at), " +
+        "WITH created AS (INSERT INTO public.promptflow_workspaces(id,owner_id,name,payload) VALUES($1::uuid,$2::uuid,$3,$4::jsonb) RETURNING id,name,owner_id,revision,payload,created_at,updated_at), " +
         "member AS (INSERT INTO public.promptflow_workspace_members(workspace_id,user_id,role) SELECT id,$2::uuid,'owner' FROM created ON CONFLICT DO NOTHING RETURNING workspace_id) " +
         "SELECT created.id,created.name,created.owner_id,created.revision,created.payload,created.created_at,created.updated_at,'owner' AS role,1::int AS member_count FROM created JOIN member ON member.workspace_id=created.id",
-        [id,user.id,name]
+        [id,user.id,name,JSON.stringify({prompts:[]})]
       );
       if(!rows.length)throw new Error('Impossible de créer le propriétaire de cet espace.');
       return reply(res,201,{workspace:serialize(rows[0])});
