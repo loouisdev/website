@@ -97,6 +97,7 @@ let editingCollectionId = null;
 let activePreviewPromptId = null;
 let activeSharePromptId = null;
 let activeVersionPromptId = null;
+let activeVariantsPromptId = null;
 let activeOptimizerPromptId = null;
 let sharedRemotePrompt = null;
 let authMode = "signin";
@@ -264,7 +265,7 @@ function render() {
 function setView(next) { view = next; selectedCollection = ""; currentCategory=""; currentCollection=""; render(); }
 function rememberVersion(prompt) {
   prompt.versions = prompt.versions || [];
-  prompt.versions.unshift({title:prompt.title,content:prompt.content,category:prompt.category,model:prompt.model,tags:[...prompt.tags],savedAt:now()});
+  prompt.versions.unshift({title:prompt.title,content:prompt.content,notes:prompt.notes||"",category:prompt.category,model:prompt.model,tags:[...prompt.tags],savedAt:now()});
   prompt.versions = prompt.versions.slice(0,25);
 }
 function openEditor(promptId = null) {
@@ -422,7 +423,7 @@ function openVersionHistory(promptId) {
 function restoreVersion(index) {
   const prompt=getPrompt(activeVersionPromptId);const version=prompt?.versions?.[index];if(!prompt||!version)return;
   if(!confirm("Restaurer cette version ? La version actuelle sera conservée dans l'historique."))return;
-  rememberVersion(prompt);Object.assign(prompt,{title:version.title,content:version.content,category:version.category,model:version.model,tags:[...version.tags],updatedAt:now()});
+  rememberVersion(prompt);Object.assign(prompt,{title:version.title,content:version.content,notes:version.notes||"",category:version.category,model:version.model,tags:[...version.tags],updatedAt:now()});
   localSave();closeDialog("versionsDialog");render();queueSync();toast("Ancienne version restaurée.");
 }
 function openCollectionEditor(collectionId=null) {
