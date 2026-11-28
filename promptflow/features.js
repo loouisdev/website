@@ -199,7 +199,8 @@ async function loadWorkspaces() {
     if (pendingInvite) {
       const token = pendingInvite;
       try {
-        await workspaceRequest("join",{inviteCode:token});
+        const joined = await workspaceRequest("join",{inviteCode:token});
+        workspaceItems = joined.workspaces || workspaceItems;
         pendingInvite = "";
         const url = new URL(location.href); url.searchParams.delete("workspaceInvite");
         history.replaceState(history.state,"",url.pathname+url.search+url.hash);
@@ -248,9 +249,10 @@ function featureDialog({title, description, label = "", placeholder = "", submit
       ? '<button type="submit" class="button button-primary" value="confirm">' + safe(submit) + '</button>'
       : '<button type="submit" class="button button-primary" value="confirm">' + safe(submit) + '</button>';
     dialog.innerHTML = '<form method="dialog" class="dialog-card"><div class="dialog-header"><div><span class="dialog-kicker">' + safe(kicker) +
-      '</span><h2>' + safe(title) + '</h2></div><button type="submit" class="icon-close" value="cancel" aria-label="Fermer">×</button></div>' +
+      '</span><h2>' + safe(title) + '</h2></div><button type="button" class="icon-close" data-pf-close aria-label="Fermer">×</button></div>' +
       '<div class="dialog-content"><p class="dialog-intro">' + safe(description) + '</p>' + field + '</div>' +
-      '<div class="dialog-footer"><span class="muted-note">PromptFlow · espace privé à ton équipe</span><div><button type="submit" class="button button-quiet" value="cancel">Annuler</button>' + buttons + '</div></div></form>';
+      '<div class="dialog-footer"><span class="muted-note">PromptFlow · espace privé à ton équipe</span><div><button type="button" class="button button-quiet" data-pf-close>Annuler</button>' + buttons + '</div></div></form>';
+    $("[data-pf-close]", dialog).forEach(button => button.addEventListener("click", () => dialog.close("cancel")));
     dialog.addEventListener("close", () => {
       const accepted = dialog.returnValue === "confirm";
       const input = $("#pfFeatureValue", dialog);
