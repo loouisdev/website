@@ -502,7 +502,7 @@ function openShare(promptId) {
   else updateShare(true);
 }
 async function cloudRequest(path, options={}) {
-  const token=authClient?.getJWTToken?await authClient.getJWTToken():null;
+  const token=await getToken();
   const headers={"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{}),...(options.headers||{})};
   return fetch(path,{...options,headers});
 }
