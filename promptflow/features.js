@@ -243,6 +243,7 @@ function featureDialog({title, description, label = "", placeholder = "", submit
   return new Promise(resolve => {
     const dialog = document.createElement("dialog");
     dialog.className = "dialog pf-feature-dialog";
+    dialog.setAttribute("aria-labelledby", "pfFeatureDialogTitle");
     const field = label ? '<div class="form-field"><label for="pfFeatureValue">' + safe(label) + '</label><input id="pfFeatureValue" type="text" maxlength="240" ' +
       (readOnly ? "readonly" : 'required autocomplete="off"') + ' placeholder="' + safe(placeholder) + '" value="' + safe(value) + '"></div>' : "";
     const buttons = mode === "confirm"
