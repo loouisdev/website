@@ -292,6 +292,8 @@ $("#mainNav").addEventListener("click",event=>{
     setFeatureView(button.dataset.view);
   } else if(featureView) {
     featureView="";
+    $("#importButton").hidden = false;
+    $("#exportButton").hidden = button.dataset.view === "shared";
   }
 },true);
 $("#contentBody").addEventListener("click",event=>{
@@ -332,3 +334,19 @@ if(new URLSearchParams(location.search).get("workspaceInvite")) {
   loadWorkspaces();
 }
 updateEditorQuality();
+
+const captureText = new URLSearchParams(location.search).get("capture");
+if (captureText) {
+  const url = new URL(location.href); url.searchParams.delete("capture");
+  history.replaceState(history.state,"",url.pathname+url.search+url.hash);
+  window.setTimeout(() => {
+    $("#mainNav [data-view='all']")?.click();
+    $("#newPromptButton")?.click();
+    $("#promptTitle").value = "Extrait capturé";
+    $("#promptCategory").value = "À classer";
+    $("#promptTags").value = "capture, extension";
+    $("#promptContent").value = captureText.slice(0,20000);
+    $("#promptNotes").value = "Capturé depuis l’extension Chrome PromptFlow.";
+    $("#editorForm").requestSubmit();
+  }, 350);
+}
