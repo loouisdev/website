@@ -103,6 +103,7 @@
           <div class="form-field"><label for="promptCollection">Collection</label><select id="promptCollection"><option value="">Aucune collection</option></select></div>
           <div class="form-field"><label for="promptTags">Mots-clés <small>séparés par des virgules</small></label><input id="promptTags" maxlength="240" placeholder="react, audit, rédaction"></div>
         </div>
+        <div class="form-field"><label for="promptNotes">Notes privées <small>contexte, consignes personnelles, pièges à éviter</small></label><textarea id="promptNotes" rows="2" maxlength="5000" placeholder="Pourquoi ce prompt fonctionne ? Dans quel contexte l'utiliser ?"></textarea><div class="char-line"><span>Ces notes ne sont jamais incluses dans le prompt copié.</span><span id="notesCharCount">0 / 5 000</span></div></div>
         <div class="form-field"><div class="field-title"><label for="promptContent">Instruction</label><span class="field-hint">Variables : {{nom}}, {{contexte}}, {{objectif}}</span></div><textarea id="promptContent" rows="10" maxlength="20000" required placeholder="Écris ton prompt ici… Utilise {{nom_variable}} pour créer des champs à remplir à chaque utilisation."></textarea><div class="char-line"><span id="variableHint">Les variables seront détectées automatiquement.</span><span id="promptCharCount">0 / 20 000</span></div></div>
         <label class="check-row"><input type="checkbox" id="promptFavorite"><span>Ajouter aux favoris</span></label>
       </div>
@@ -139,6 +140,22 @@
       <div class="dialog-header"><div><span class="dialog-kicker">HISTORIQUE</span><h2 id="versionsHeading">Versions du prompt</h2></div><button type="button" class="icon-close" data-close="versionsDialog">×</button></div>
       <div id="versionsBody" class="dialog-content"></div>
       <div class="dialog-footer"><span class="muted-note">Les 25 dernières versions sont conservées.</span><div><button type="button" class="button button-quiet" data-close="versionsDialog">Fermer</button></div></div>
+    </div>
+  </dialog>
+
+  <dialog id="variantsDialog" class="dialog">
+    <div class="dialog-card">
+      <div class="dialog-header"><div><span class="dialog-kicker">PROMPT PLAYGROUND</span><h2 id="variantsHeading">Variantes du prompt</h2></div><button type="button" class="icon-close" data-close="variantsDialog">×</button></div>
+      <div class="dialog-content">
+        <p class="dialog-intro">Enregistre plusieurs formulations pour tester des approches différentes. Le prompt principal reste inchangé tant que tu n'appliques pas une variante.</p>
+        <div id="variantsList" class="version-list"></div>
+        <div class="variant-editor">
+          <div class="form-field"><label for="variantTitle">Nom de la variante</label><input id="variantTitle" maxlength="80" placeholder="Ex. : Version plus concise"></div>
+          <div class="form-field"><label for="variantContent">Contenu de la variante</label><textarea id="variantContent" rows="7" class="generated-prompt" placeholder="Écris ici une alternative à ton prompt principal…"></textarea></div>
+          <button id="saveVariantButton" type="button" class="button button-primary">＋ Enregistrer cette variante</button>
+        </div>
+      </div>
+      <div class="dialog-footer"><span class="muted-note">Jusqu'à 15 variantes par prompt.</span><div><button type="button" class="button button-quiet" data-close="variantsDialog">Fermer</button></div></div>
     </div>
   </dialog>
 
