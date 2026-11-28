@@ -742,24 +742,37 @@ function handlePasswordResetLink() {
   }
 }
 async function signOut() {
-  try{await authClient?.signOut?.();}catch(error){console.warn(error);}
-  signedInUser=null;updateAccountUI();toast("Déconnecté. Tes données locales restent disponibles.");render();
+  if(!authClient?.signOut){toast("Le service Neon Auth est indisponible. Réessaie dans un instant.");return;}
+  try{
+    await authClient.signOut();
+    clearTimeout(syncTimer);
+    signedInUser=null;
+    updateAccountUI();
+    toast("Déconnecté. Tes données locales restent disponibles.");
+    render();
+  }catch(error){
+    console.warn("Neon Auth sign-out failed.",error);
+    toast(error.message||"La déconnexion a échoué. Réessaie.");
+  }
 }
 async function getToken() {
-  if(!authClient?.getSession)return null;
-  try{
-    const result=await authClient.getSession();
-    const data=result?.data||result;
-    const session=data?.session||data?.data?.session||null;
-    return session?.token||session?.jwt||data?.token||null;
-  }catch(error){console.warn("Unable to read Neon Auth session token.",error);return null;}
+  if(!authClient?.token)throw new Error("Le SDK Neon Auth ne fournit pas l’endpoint JWT. Recharge la page puis réessaie.");
+  const result=await authClient.token();
+  if(result?.error){
+    if(Number(result.error.status)===401)return null;
+    throw new Error(result.error.message||"Neon Auth n’a pas pu émettre le jeton de session.");
+  }
+  const data=result?.data||result;
+  const token=typeof data?.token==="string"?data.token:null;
+  if(!token)return null;
+  return token;
 }
 async function syncNow() {
   if(!authClient||!signedInUser){openAccount();return;}
-  const token=await getToken();
-  if(!token){$("#saveStatus").textContent="Session à renouveler";toast("Impossible de récupérer le jeton de session. Déconnecte-toi puis reconnecte-toi.");return;}
   $("#saveStatus").textContent="Synchronisation…";
   try{
+    const token=await getToken();
+    if(!token){$("#saveStatus").textContent="Session à renouveler";toast("Ta session Neon Auth doit être renouvelée. Reconnecte-toi.");return;}
     const response=await fetch("/api/promptflow",{headers:{Authorization:"Bearer "+token}});
     const cloud=await response.json();
     if(!response.ok)throw new Error(cloud.message||cloud.error||"Synchronisation indisponible");
