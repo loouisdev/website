@@ -98,7 +98,7 @@ async function rateLimit(q, req, action, max) {
 function serializePrompt(row) {
   return {
     id: row.id, title: row.title, content: row.content, category: row.category, model: row.model,
-    tags: row.tags || [], versions: row.versions || [], favorite: row.favorite,
+    tags: row.tags || [], notes: row.notes || '', versions: row.versions || [], variants: row.variants || [], favorite: row.favorite,
     usageCount: row.usage_count, collectionId: row.collection_id,
     createdAt: row.created_at, updatedAt: row.updated_at, lastUsedAt: row.last_used_at,
     isPublic: row.is_public, shareCode: row.public_share_code
@@ -107,7 +107,7 @@ function serializePrompt(row) {
 function serializeCollection(row) {
   return { id: row.id, name: row.name, color: row.color, createdAt: row.created_at, updatedAt: row.updated_at };
 }
-const PROMPT_SELECT = 'id,title,content,category,model,tags,versions,favorite,usage_count,collection_id,created_at,updated_at,last_used_at,is_public,public_share_code';
+const PROMPT_SELECT = 'id,title,content,notes,category,model,tags,versions,variants,favorite,usage_count,collection_id,created_at,updated_at,last_used_at,is_public,public_share_code';
 async function getLibrary(q, userId) {
   const [prompts, collections, tombstones] = await Promise.all([
     q.query('SELECT ' + PROMPT_SELECT + ' FROM public.promptflow_prompts WHERE user_id=$1::uuid ORDER BY updated_at DESC', [userId]),
@@ -144,13 +144,17 @@ async function syncLibrary(q, userId, body) {
       category: clean(version.category, 60), model: clean(version.model, 40),
       tags: safeTags(version.tags), savedAt: version.savedAt || null
     })) : [];
+    const variants = Array.isArray(item.variants) ? item.variants.slice(0, 15).map(variant => ({
+      id: clean(variant.id, 64), title: clean(variant.title, 80), content: clean(variant.content, 20000),
+      createdAt: variant.createdAt || null
+    })).filter(variant => variant.title && variant.content) : [];
     await q.query(
-      'INSERT INTO public.promptflow_prompts (id,user_id,collection_id,title,content,category,model,tags,versions,favorite,usage_count,created_at,updated_at,last_used_at,is_public,public_share_code) ' +
-      'VALUES ($1::uuid,$2::uuid,$3::uuid,$4,$5,$6,$7,$8::text[],$9::jsonb,$10,$11,COALESCE($12::timestamptz,now()),COALESCE($13::timestamptz,now()),$14::timestamptz,$15,$16) ' +
-      'ON CONFLICT (id) DO UPDATE SET collection_id=EXCLUDED.collection_id,title=EXCLUDED.title,content=EXCLUDED.content,category=EXCLUDED.category,model=EXCLUDED.model,tags=EXCLUDED.tags,versions=EXCLUDED.versions,favorite=EXCLUDED.favorite,usage_count=GREATEST(promptflow_prompts.usage_count,EXCLUDED.usage_count),created_at=LEAST(promptflow_prompts.created_at,EXCLUDED.created_at),updated_at=EXCLUDED.updated_at,last_used_at=GREATEST(promptflow_prompts.last_used_at,EXCLUDED.last_used_at),is_public=EXCLUDED.is_public,public_share_code=EXCLUDED.public_share_code ' +
+      'INSERT INTO public.promptflow_prompts (id,user_id,collection_id,title,content,notes,category,model,tags,versions,variants,favorite,usage_count,created_at,updated_at,last_used_at,is_public,public_share_code) ' +
+      'VALUES ($1::uuid,$2::uuid,$3::uuid,$4,$5,$6,$7,$8,$9::text[],$10::jsonb,$11::jsonb,$12,$13,COALESCE($14::timestamptz,now()),COALESCE($15::timestamptz,now()),$16::timestamptz,$17,$18) ' +
+      'ON CONFLICT (id) DO UPDATE SET collection_id=EXCLUDED.collection_id,title=EXCLUDED.title,content=EXCLUDED.content,notes=EXCLUDED.notes,category=EXCLUDED.category,model=EXCLUDED.model,tags=EXCLUDED.tags,versions=EXCLUDED.versions,variants=EXCLUDED.variants,favorite=EXCLUDED.favorite,usage_count=GREATEST(promptflow_prompts.usage_count,EXCLUDED.usage_count),created_at=LEAST(promptflow_prompts.created_at,EXCLUDED.created_at),updated_at=EXCLUDED.updated_at,last_used_at=GREATEST(promptflow_prompts.last_used_at,EXCLUDED.last_used_at),is_public=EXCLUDED.is_public,public_share_code=EXCLUDED.public_share_code ' +
       'WHERE promptflow_prompts.user_id=$2::uuid AND promptflow_prompts.updated_at <= EXCLUDED.updated_at',
-      [item.id, userId, collectionId, title, content, clean(item.category, 60) || 'Autre', clean(item.model, 40) || 'Tous les modèles',
-        safeTags(item.tags), JSON.stringify(versions), Boolean(item.favorite), Math.max(0, Math.min(1000000, Number(item.usageCount) || 0)),
+      [item.id, userId, collectionId, title, content, clean(item.notes, 5000), clean(item.category, 60) || 'Autre', clean(item.model, 40) || 'Tous les modèles',
+        safeTags(item.tags), JSON.stringify(versions), JSON.stringify(variants), Boolean(item.favorite), Math.max(0, Math.min(1000000, Number(item.usageCount) || 0)),
         item.createdAt || null, item.updatedAt || null, item.lastUsedAt || null, Boolean(item.isPublic),
         /^[A-Za-z0-9_-]{20,64}$/.test(String(item.shareCode || '')) ? item.shareCode : null]
     );
