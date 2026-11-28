@@ -204,6 +204,7 @@ function setHeader() {
   $("#filterToggle").hidden = view!=="all" && view!=="favorites" && view!=="recent";
   $("#sortSelect").hidden = view==="stats" || view==="collections";
   $("#exportButton").hidden = view==="shared";
+  $("#refreshPublicButton").hidden = view!=="shared";
   $("#newPromptButton").hidden = view==="shared" || view==="stats";
 }
 function renderLibrary() {
@@ -513,6 +514,7 @@ async function updateShare(enabled) {
     const data=await response.json();
     if(!response.ok)throw new Error(data.message||data.error||"Partage indisponible");
     prompt.isPublic=data.enabled;prompt.shareCode=data.shareCode;prompt.updatedAt=now();
+    publicPromptsLoaded=false;
     localSave();queueSync();
     $("#shareUrl").value=data.shareCode?new URL("?share="+encodeURIComponent(data.shareCode),location.href).toString():"";
     $("#disableShare").hidden=!data.enabled;
@@ -792,7 +794,7 @@ async function handleAction(action, promptId, element) {
   if(action==="collection-edit")return openCollectionEditor(promptId);
   if(action==="collection-delete")return deleteCollection(promptId);
   if(action==="open-collection"){selectedCollection=promptId;view="all";render();return;}
-  if(action==="account")return openAccount();
+  if(action==="account")return signedInUser?syncNow():openAccount();
   if(action==="view-shared"){
     const prompt=publicPrompts.find(p=>p.id===promptId);if(prompt)showSharedPrompt(prompt);return;
   }
@@ -814,6 +816,7 @@ $("#contentBody").addEventListener("click",event=>{
   const button=event.target.closest("[data-action]");if(!button)return;
   handleAction(button.dataset.action,button.dataset.id,button);
 });
+$("#refreshPublicButton").addEventListener("click",()=>renderShared(true));
 $("#newPromptButton").addEventListener("click",()=>openEditor());
 $("#newCollectionSmall").addEventListener("click",()=>openCollectionEditor());
 $("#importButton").addEventListener("click",()=>$("#importFile").click());
