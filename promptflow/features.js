@@ -178,8 +178,12 @@ function localPromptSnapshot() {
   })).filter(item => item.title && item.content);
 }
 function workspaceCardsHTML() {
-  if (!workspaceItems.length) return '<div class="empty-state"><div class="empty-illustration">▣</div><h3>Aucun espace d’équipe</h3><p>Crée un espace pour partager des prompts avec ton équipe, ou rejoins un espace avec un lien d’invitation.</p></div>';
-  return '<div class="pf-workspace-grid">' + workspaceItems.map(space => {
+  const query = ($("#globalSearch")?.value || "").trim().toLocaleLowerCase("fr");
+  const visible = workspaceItems.filter(space => !query || [
+    space.name, space.role, ...(Array.isArray(space.payload?.prompts) ? space.payload.prompts.flatMap(item => [item.title,item.content,item.category,...(item.tags || [])]) : [])
+  ].join(" ").toLocaleLowerCase("fr").includes(query));
+  if (!visible.length) return '<div class="empty-state"><div class="empty-illustration">▣</div><h3>' + (query ? "Aucun espace trouvé" : "Aucun espace d’équipe") + '</h3><p>' + (query ? "Essaie un autre terme de recherche." : "Crée un espace pour partager des prompts avec ton équipe, ou rejoins un espace avec un lien d’invitation.") + '</p></div>';
+  return '<div class="pf-workspace-grid">' + visible.map(space => {
     const count = Array.isArray(space.payload?.prompts) ? space.payload.prompts.length : 0;
     const canEdit = ["owner","admin","editor"].includes(space.role);
     return '<article class="pf-workspace-card"><div class="pf-workspace-symbol">▣</div><div class="pf-workspace-heading"><div><h3>' + safe(space.name) + '</h3><span>' + safe(space.role) + '</span></div><span class="pf-workspace-revision">v' + Number(space.revision || 1) + '</span></div>' +
@@ -388,6 +392,7 @@ $("#globalSearch")?.addEventListener("input",event=>{
   if(!featureView)return;
   event.stopImmediatePropagation();
   if(featureView==="templates")renderTemplates();
+  else if(featureView==="workspaces")renderWorkspaceView(false);
 },true);
 $("#promptContent")?.addEventListener("input",updateEditorQuality);
 $("#promptContent")?.addEventListener("input",()=>{
