@@ -1,7 +1,7 @@
 'use strict';
 const { neon } = require('@neondatabase/serverless');
 const { createHmac, randomBytes } = require('node:crypto');
-const { getUser } = require('../lib/neon-auth');
+const { getUser, UUID } = require('../lib/neon-auth');
 
 let sql;
 
