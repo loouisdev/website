@@ -1,3 +1,4 @@
+import { getNeonAccessToken } from "./neon-auth-client.mjs";
 let authClient = null;
 try {
   const neonAuth = await import("https://esm.sh/@neondatabase/auth");
@@ -756,16 +757,7 @@ async function signOut() {
   }
 }
 async function getToken() {
-  if(!authClient?.token)throw new Error("Le SDK Neon Auth ne fournit pas l’endpoint JWT. Recharge la page puis réessaie.");
-  const result=await authClient.token();
-  if(result?.error){
-    if(Number(result.error.status)===401)return null;
-    throw new Error(result.error.message||"Neon Auth n’a pas pu émettre le jeton de session.");
-  }
-  const data=result?.data||result;
-  const token=typeof data?.token==="string"?data.token:null;
-  if(!token)return null;
-  return token;
+  return getNeonAccessToken(authClient);
 }
 async function syncNow() {
   if(!authClient||!signedInUser){openAccount();return;}
