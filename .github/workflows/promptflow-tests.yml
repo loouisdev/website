@@ -1,0 +1,49 @@
+name: PromptFlow checks
+
+on:
+  pull_request:
+    paths:
+      - "promptflow/**"
+      - "api/promptflow.js"
+      - "api/workspaces.js"
+      - "lib/neon-auth.js"
+      - "tests/**"
+      - "package.json"
+      - ".github/workflows/promptflow-tests.yml"
+  push:
+    branches: [main]
+    paths:
+      - "promptflow/**"
+      - "api/promptflow.js"
+      - "api/workspaces.js"
+      - "lib/neon-auth.js"
+      - "tests/**"
+      - "package.json"
+      - ".github/workflows/promptflow-tests.yml"
+
+jobs:
+  test:
+    name: Unit tests and syntax checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run regression tests
+        run: npm test
+      - name: Check browser modules
+        run: |
+          node --input-type=module --check < promptflow/app.js
+          node --input-type=module --check < promptflow/features.js
+          node --input-type=module --check < promptflow/neon-auth-client.mjs
+      - name: Check server modules
+        run: |
+          node --check api/promptflow.js
+          node --check api/workspaces.js
+          node --check lib/neon-auth.js
+      - name: Check JSON configuration
+        run: |
+          node -e "JSON.parse(require('fs').readFileSync('vercel.json','utf8'))"
+          node -e "JSON.parse(require('fs').readFileSync('promptflow/extension/manifest.json','utf8'))"
+          node -e "JSON.parse(require('fs').readFileSync('package.json','utf8'))"

@@ -1,3 +1,4 @@
+import { getNeonAccessToken } from "./neon-auth-client.mjs";
 let authClient = null;
 try {
   const neonAuth = await import("https://esm.sh/@neondatabase/auth");
@@ -690,6 +691,31 @@ async function accountSubmit(event) {
   }catch(error){$("#accountMessage").textContent=error.message||"La connexion a échoué.";}
   finally{authBusy=false;$("#accountSubmit").disabled=false;}
 }
+async function googleSignIn() {
+  if(!authClient?.signIn?.social){
+    $("#accountMessage").textContent="La connexion Google n'est pas disponible pour le moment.";
+    return;
+  }
+  if(authBusy)return;
+  const button=$("#googleSignInButton");
+  authBusy=true;
+  if(button)button.disabled=true;
+  $("#accountMessage").textContent="Redirection vers Google…";
+  try{
+    const result=await authClient.signIn.social({
+      provider:"google",
+      callbackURL:location.href
+    });
+    if(result?.error)throw new Error(result.error.message||"Connexion Google impossible.");
+    const redirectUrl=result?.data?.url||result?.url;
+    if(redirectUrl)location.assign(redirectUrl);
+  }catch(error){
+    $("#accountMessage").textContent=error.message||"La connexion Google a échoué.";
+  }finally{
+    authBusy=false;
+    if(button)button.disabled=false;
+  }
+}
 async function requestPasswordReset() {
   if(!authClient?.requestPasswordReset){$("#accountMessage").textContent="La récupération de mot de passe n'est pas disponible pour cette session.";return;}
   const email=$("#accountEmail").value.trim();
@@ -738,6 +764,7 @@ function handlePasswordResetLink() {
   const params=new URLSearchParams(location.search);
   if(params.get("resetPassword")==="1"){
     if(params.get("token"))$("#resetPasswordDialog").showModal();
+    else if(params.get("error"))toast("Le lien de récupération est invalide ou expiré. Demande-en un nouveau.");
     else toast("Lien de récupération incomplet. Demande un nouveau lien.");
   }
 }
@@ -756,16 +783,7 @@ async function signOut() {
   }
 }
 async function getToken() {
-  if(!authClient?.token)throw new Error("Le SDK Neon Auth ne fournit pas l’endpoint JWT. Recharge la page puis réessaie.");
-  const result=await authClient.token();
-  if(result?.error){
-    if(Number(result.error.status)===401)return null;
-    throw new Error(result.error.message||"Neon Auth n’a pas pu émettre le jeton de session.");
-  }
-  const data=result?.data||result;
-  const token=typeof data?.token==="string"?data.token:null;
-  if(!token)return null;
-  return token;
+  return getNeonAccessToken(authClient);
 }
 async function syncNow() {
   if(!authClient||!signedInUser){openAccount();return;}
@@ -878,6 +896,7 @@ $("#applyOptimization").addEventListener("click",applyOptimization);
 $("#accountButton").addEventListener("click",()=>openAccount());
 $("#syncButton").addEventListener("click",()=>signedInUser?syncNow():openAccount());
 $("#accountForm").addEventListener("submit",accountSubmit);
+$("#googleSignInButton").addEventListener("click",googleSignIn);
 $("#forgotPasswordButton").addEventListener("click",requestPasswordReset);
 $("#resetPasswordForm").addEventListener("submit",resetPasswordSubmit);
 $("#accountModeTabs").addEventListener("click",event=>{
