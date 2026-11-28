@@ -36,9 +36,14 @@ async function handler(req,res){
     if(action==='create'){
       const name=clean(body.name,80);if(!name)return reply(res,400,{error:'Donne un nom à cet espace.'});
       const id=randomUUID();
-      const rows=await q.query("INSERT INTO public.promptflow_workspaces(id,owner_id,name,payload) VALUES($1::uuid,$2::uuid,$3,'{\"prompts\":[]}'::jsonb) RETURNING id,name,owner_id,revision,payload,created_at,updated_at",[id,user.id,name]);
-      await q.query("INSERT INTO public.promptflow_workspace_members(workspace_id,user_id,role) VALUES($1::uuid,$2::uuid,'owner') ON CONFLICT DO NOTHING",[id,user.id]);
-      return reply(res,201,{workspace:(await listWorkspaces(q,user.id)).find(item=>item.id===id)||serialize({...rows[0],role:'owner',member_count:1})});
+      const rows=await q.query(
+        "WITH created AS (INSERT INTO public.promptflow_workspaces(id,owner_id,name,payload) VALUES($1::uuid,$2::uuid,$3,'{\\"prompts\\":[]}'::jsonb) RETURNING id,name,owner_id,revision,payload,created_at,updated_at), " +
+        "member AS (INSERT INTO public.promptflow_workspace_members(workspace_id,user_id,role) SELECT id,$2::uuid,'owner' FROM created ON CONFLICT DO NOTHING RETURNING workspace_id) " +
+        "SELECT created.id,created.name,created.owner_id,created.revision,created.payload,created.created_at,created.updated_at,'owner' AS role,1::int AS member_count FROM created JOIN member ON member.workspace_id=created.id",
+        [id,user.id,name]
+      );
+      if(!rows.length)throw new Error('Impossible de créer le propriétaire de cet espace.');
+      return reply(res,201,{workspace:serialize(rows[0])});
     }
     if(action==='invite'){
       const workspaceId=clean(body.workspaceId,36);if(!UUID.test(workspaceId))return reply(res,400,{error:'Espace invalide.'});
