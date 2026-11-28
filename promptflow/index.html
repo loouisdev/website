@@ -4,9 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="PromptFlow — construis, organise et partage tes prompts IA.">
+  <meta name="description" content="PromptFlow — ta bibliothèque personnelle de prompts, enregistrée sur cet appareil.">
   <link rel="canonical" href="https://www.loouis.xyz/promptflow/">
-  <link rel="icon" href="/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -19,40 +18,34 @@
   <div class="app-shell">
     <aside class="sidebar">
       <a class="brand" href="/" aria-label="Retour à Loouis">
-        <span class="brand-mark">✳</span>
+        
         <span><strong>PromptFlow</strong><small>YOUR PROMPT WORKSPACE</small></span>
       </a>
-      <div class="side-label">ESPACE PERSONNEL</div>
+      <div class="side-label">BIBLIOTHÈQUE PERSONNELLE</div>
       <nav class="nav" id="mainNav">
-        <button class="nav-link active" data-view="all"><span>▦</span>Ma bibliothèque <b id="navAllCount">0</b></button>
-        <button class="nav-link" data-view="favorites"><span>☆</span>Favoris <b id="navFavCount">0</b></button>
-        <button class="nav-link" data-view="recent"><span>◷</span>Récemment utilisés</button>
-        <button class="nav-link" data-view="templates"><span>✧</span>Galerie de modèles</button>
-        <button class="nav-link" data-view="workspaces"><span>▣</span>Espaces d’équipe</button>
-        <button class="nav-link" data-view="collections"><span>▧</span>Collections</button>
-        <button class="nav-link" data-view="stats"><span>▥</span>Statistiques</button>
+        <button class="nav-link active" data-view="all"><span></span>Ma bibliothèque <b id="navAllCount">0</b></button>
+        <button class="nav-link" data-view="favorites"><span></span>Favoris <b id="navFavCount">0</b></button>
+        <button class="nav-link" data-view="recent"><span></span>Récemment utilisés</button>
+        <button class="nav-link" data-view="templates"><span></span>Galerie de modèles</button>
+                <button class="nav-link" data-view="collections"><span></span>Collections</button>
+        <button class="nav-link" data-view="stats"><span></span>Statistiques</button>
       </nav>
       <div class="side-divider"></div>
-      <div class="side-heading"><span class="side-label">COLLECTIONS</span><button id="newCollectionSmall" class="plus-icon" title="Nouvelle collection">+</button></div>
+      <div class="side-heading"><span class="side-label">COLLECTIONS</span><button id="newCollectionSmall" class="text-button">Nouvelle collection</button></div>
       <div id="collectionNav" class="collection-nav"></div>
-      <div class="side-divider"></div>
-      <div class="side-label">EXPLORER</div>
-      <nav class="nav"><button class="nav-link" data-view="shared"><span>◇</span>Bibliothèque publique</button></nav>
-      <div class="sidebar-spacer"></div>
+            <div class="sidebar-spacer"></div>
       <div class="storage-card">
-        <div class="storage-top"><span class="status-dot"></span><strong id="storageTitle">Stockage local</strong></div>
-        <p id="storageDescription">Tes prompts sont sauvegardés dans ce navigateur.</p>
-        <button id="syncButton" class="text-button">Connecter mon compte ↗</button>
+        <div class="storage-top"><strong>Enregistré sur cet appareil</strong></div>
+        <p>Tes prompts restent privés dans le stockage local de ce navigateur.</p>
       </div>
-      <div class="sidebar-bottom"><span>PromptFlow 3.0</span><a href="/">Loouis ↗</a></div>
+      <div class="sidebar-bottom"><span>PromptFlow 3.0</span><a href="/">Loouis </a></div>
     </aside>
 
     <section class="workspace">
       <header class="topbar">
         <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><strong id="breadcrumbTitle">Ma bibliothèque</strong></div>
         <div class="topbar-right">
-          <label class="search-box"><span>⌕</span><input type="search" id="globalSearch" placeholder="Rechercher un prompt…" autocomplete="off"><kbd>⌘ K</kbd></label>
-          <button id="accountButton" class="account-button"><span class="account-avatar" id="accountAvatar">PF</span><span id="accountLabel">Mon compte</span><span class="chevron">⌄</span></button>
+          <label class="search-box"><input type="search" id="globalSearch" placeholder="Rechercher un prompt…" autocomplete="off"></label>
         </div>
       </header>
 
@@ -64,23 +57,22 @@
             <p id="heroDescription">Écris, organise et améliore les instructions que tu réutilises avec tes IA.</p>
           </div>
           <div class="hero-actions" id="heroActions">
-            <button class="button button-quiet" id="refreshPublicButton" hidden>↻ Actualiser</button>
-            <button class="button button-quiet" id="importButton">↑ Importer</button>
-            <button class="button button-quiet" id="exportButton">↓ Exporter</button>
-            <button class="button button-primary" id="newPromptButton">＋ Nouveau prompt</button>
+            <button class="button button-quiet" id="importButton"> Importer</button>
+            <button class="button button-quiet" id="exportButton"> Exporter</button>
+            <button class="button button-primary" id="newPromptButton"> Nouveau prompt</button>
           </div>
         </section>
 
         <section class="stats-row" id="statsRow">
-          <article class="stat-card"><span class="stat-icon violet">▤</span><div><small>Prompts enregistrés</small><strong id="statPrompts">0</strong></div><span class="stat-note">dans ta bibliothèque</span></article>
-          <article class="stat-card"><span class="stat-icon mint">☆</span><div><small>Favoris</small><strong id="statFavorites">0</strong></div><span class="stat-note">à garder sous la main</span></article>
-          <article class="stat-card"><span class="stat-icon slate">↗</span><div><small>Utilisations</small><strong id="statUses">0</strong></div><span class="stat-note">prompts copiés</span></article>
+          <article class="stat-card"><div><small>Prompts enregistrés</small><strong id="statPrompts">0</strong></div><span class="stat-note">dans ta bibliothèque</span></article>
+          <article class="stat-card"><div><small>Favoris</small><strong id="statFavorites">0</strong></div><span class="stat-note">à garder sous la main</span></article>
+          <article class="stat-card"><div><small>Utilisations</small><strong id="statUses">0</strong></div><span class="stat-note">prompts copiés</span></article>
         </section>
 
         <section id="contentPanel" class="content-panel">
           <div class="panel-header">
             <div><div class="panel-title-row"><h2 id="panelTitle">Tous les prompts</h2><span id="panelCount" class="count-pill">0</span></div><p id="panelSubtitle">Tout ce que tu as préparé, réuni au même endroit.</p></div>
-            <div class="panel-tools"><select id="sortSelect" aria-label="Trier les prompts"><option value="updated">Les plus récents</option><option value="created">Les plus anciens</option><option value="title">A → Z</option><option value="used">Plus utilisés</option><option value="favorites">Favoris d'abord</option></select><button id="filterToggle" class="button button-quiet filter-toggle">Filtres <span>⌄</span></button></div>
+            <div class="panel-tools"><select id="sortSelect" aria-label="Trier les prompts"><option value="updated">Les plus récents</option><option value="created">Les plus anciens</option><option value="title">A → Z</option><option value="used">Plus utilisés</option><option value="favorites">Favoris d'abord</option></select><button id="filterToggle" class="button button-quiet filter-toggle">Filtres <span></span></button></div>
           </div>
           <div id="filterBar" class="filter-bar">
             <div class="filter-group"><span>CATÉGORIE</span><select id="categoryFilter"><option value="">Toutes</option></select></div>
@@ -90,7 +82,7 @@
           <div id="contentBody"></div>
           <div class="panel-footer"><span id="visibleCount">0 résultat</span><span id="saveStatus">Sauvegarde locale automatique</span></div>
         </section>
-        <footer class="page-footer"><span>PromptFlow · Tous tes meilleurs prompts, au même endroit.</span><span><a href="/">Retour à Loouis ↗</a></span></footer>
+        <footer class="page-footer"><span>PromptFlow · Tous tes meilleurs prompts, au même endroit.</span><span><a href="/">Retour à Loouis </a></span></footer>
       </main>
     </section>
   </div>
@@ -100,7 +92,7 @@
 
   <dialog id="editorDialog" class="dialog">
     <form id="editorForm" class="dialog-card">
-      <div class="dialog-header"><div><span class="dialog-kicker">TA BIBLIOTHÈQUE</span><h2 id="editorHeading">Créer un prompt</h2></div><button type="button" class="icon-close" data-close="editorDialog">×</button></div>
+      <div class="dialog-header"><div><span class="dialog-kicker">TA BIBLIOTHÈQUE</span><h2 id="editorHeading">Créer un prompt</h2></div><button type="button" class="icon-close" data-close="editorDialog">Fermer</button></div>
       <div class="dialog-content">
         <div class="form-field"><label for="promptTitle">Nom du prompt</label><input id="promptTitle" maxlength="120" required placeholder="Ex. : Revue de code approfondie"></div>
         <div class="form-grid">
@@ -121,20 +113,20 @@
 
   <dialog id="previewDialog" class="dialog">
     <div class="dialog-card">
-      <div class="dialog-header"><div><span class="dialog-kicker">PROMPT BUILDER</span><h2 id="previewHeading">Préparer ton prompt</h2></div><button type="button" class="icon-close" data-close="previewDialog">×</button></div>
+      <div class="dialog-header"><div><span class="dialog-kicker">PROMPT BUILDER</span><h2 id="previewHeading">Préparer ton prompt</h2></div><button type="button" class="icon-close" data-close="previewDialog">Fermer</button></div>
       <div class="dialog-content">
         <p class="dialog-intro">Renseigne les champs ci-dessous. Ton prompt final sera généré sans modifier le modèle original.</p>
         <div id="variableFields" class="variable-fields"></div>
         <div class="preview-output-head"><strong>Résultat généré</strong><span id="previewModel" class="model-pill">Tous les modèles</span></div>
         <textarea id="generatedPrompt" class="generated-prompt" rows="9" readonly></textarea>
       </div>
-      <div class="dialog-footer"><span class="muted-note">Les valeurs ne modifient pas ton modèle.</span><div><button id="copyGenerated" class="button button-primary">Copier le prompt ↗</button></div></div>
+      <div class="dialog-footer"><span class="muted-note">Les valeurs ne modifient pas ton modèle.</span><div><button id="copyGenerated" class="button button-primary">Copier le prompt </button></div></div>
     </div>
   </dialog>
 
   <dialog id="collectionDialog" class="dialog">
     <form id="collectionForm" class="dialog-card">
-      <div class="dialog-header"><div><span class="dialog-kicker">ORGANISATION</span><h2 id="collectionHeading">Nouvelle collection</h2></div><button type="button" class="icon-close" data-close="collectionDialog">×</button></div>
+      <div class="dialog-header"><div><span class="dialog-kicker">ORGANISATION</span><h2 id="collectionHeading">Nouvelle collection</h2></div><button type="button" class="icon-close" data-close="collectionDialog">Fermer</button></div>
       <div class="dialog-content">
         <div class="form-field"><label for="collectionName">Nom de la collection</label><input id="collectionName" maxlength="80" required placeholder="Ex. : Projets clients"></div>
         <div class="form-field"><label for="collectionColor">Couleur</label><input id="collectionColor" type="color" value="#8292df" class="color-input"></div>
@@ -145,7 +137,7 @@
 
   <dialog id="versionsDialog" class="dialog">
     <div class="dialog-card">
-      <div class="dialog-header"><div><span class="dialog-kicker">HISTORIQUE</span><h2 id="versionsHeading">Versions du prompt</h2></div><button type="button" class="icon-close" data-close="versionsDialog">×</button></div>
+      <div class="dialog-header"><div><span class="dialog-kicker">HISTORIQUE</span><h2 id="versionsHeading">Versions du prompt</h2></div><button type="button" class="icon-close" data-close="versionsDialog">Fermer</button></div>
       <div id="versionsBody" class="dialog-content"></div>
       <div class="dialog-footer"><span class="muted-note">Les 25 dernières versions sont conservées.</span><div><button type="button" class="button button-quiet" data-close="versionsDialog">Fermer</button></div></div>
     </div>
@@ -153,14 +145,14 @@
 
   <dialog id="variantsDialog" class="dialog">
     <div class="dialog-card">
-      <div class="dialog-header"><div><span class="dialog-kicker">PROMPT PLAYGROUND</span><h2 id="variantsHeading">Variantes du prompt</h2></div><button type="button" class="icon-close" data-close="variantsDialog">×</button></div>
+      <div class="dialog-header"><div><span class="dialog-kicker">PROMPT PLAYGROUND</span><h2 id="variantsHeading">Variantes du prompt</h2></div><button type="button" class="icon-close" data-close="variantsDialog">Fermer</button></div>
       <div class="dialog-content">
         <p class="dialog-intro">Enregistre plusieurs formulations pour tester des approches différentes. Le prompt principal reste inchangé tant que tu n'appliques pas une variante.</p>
         <div id="variantsList" class="version-list"></div>
         <div class="variant-editor">
           <div class="form-field"><label for="variantTitle">Nom de la variante</label><input id="variantTitle" maxlength="80" placeholder="Ex. : Version plus concise"></div>
           <div class="form-field"><label for="variantContent">Contenu de la variante</label><textarea id="variantContent" rows="7" class="generated-prompt" placeholder="Écris ici une alternative à ton prompt principal…"></textarea></div>
-          <button id="saveVariantButton" type="button" class="button button-primary">＋ Enregistrer cette variante</button>
+          <button id="saveVariantButton" type="button" class="button button-primary"> Enregistrer cette variante</button>
         </div>
       </div>
       <div class="dialog-footer"><span class="muted-note">Jusqu'à 15 variantes par prompt.</span><div><button type="button" class="button button-quiet" data-close="variantsDialog">Fermer</button></div></div>
@@ -169,7 +161,7 @@
 
   <dialog id="optimizerDialog" class="dialog">
     <div class="dialog-card">
-      <div class="dialog-header"><div><span class="dialog-kicker">PROMPT LAB</span><h2>Améliorer ton prompt</h2></div><button type="button" class="icon-close" data-close="optimizerDialog">×</button></div>
+      <div class="dialog-header"><div><span class="dialog-kicker">PROMPT LAB</span><h2>Améliorer ton prompt</h2></div><button type="button" class="icon-close" data-close="optimizerDialog">Fermer</button></div>
       <div class="dialog-content">
         <p class="dialog-intro">L'optimiseur structure ta consigne pour la rendre plus précise. Le mode IA distant est activé si une clé API est configurée sur le serveur.</p>
         <div id="optimizerStatus" class="optimizer-status">Analyse de la structure…</div>
@@ -180,52 +172,13 @@
     </div>
   </dialog>
 
-  <dialog id="accountDialog" class="dialog">
-    <form id="accountForm" class="dialog-card">
-      <div class="dialog-header"><div><span class="dialog-kicker">SYNCHRONISATION CLOUD</span><h2 id="accountHeading">Retrouve ta bibliothèque partout.</h2></div><button type="button" class="icon-close" data-close="accountDialog">×</button></div>
-      <div class="dialog-content">
-        <p class="dialog-intro">Connecte-toi pour synchroniser tes prompts et collections entre tes appareils. Tes données locales restent disponibles.</p>
-        <div id="accountModeTabs" class="mode-tabs"><button type="button" class="active" data-auth-mode="signin">Connexion</button><button type="button" data-auth-mode="signup">Créer un compte</button></div>
-        <button type="button" id="googleSignInButton" class="button button-quiet" style="width:100%;margin:12px 0 16px">Continuer avec Google ↗</button>
-        <div class="oauth-divider" aria-hidden="true"><span>OU AVEC E-MAIL</span></div>
-        <div class="form-field" id="nameField" hidden><label for="accountName">Ton nom</label><input id="accountName" autocomplete="name" maxlength="80" placeholder="Comment t'appelles-tu ?"></div>
-        <div class="form-field"><label for="accountEmail">Adresse e-mail</label><input id="accountEmail" type="email" autocomplete="email" required placeholder="toi@exemple.com"></div>
-        <div class="form-field"><label for="accountPassword">Mot de passe</label><input id="accountPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="8 caractères minimum"></div>
-        <div class="account-links"><button type="button" id="forgotPasswordButton" class="text-button">Mot de passe oublié ?</button></div>
-        <div id="accountMessage" class="account-message" role="status"></div>
-      </div>
-      <div class="dialog-footer"><span class="muted-note">Connexion sécurisée via Neon Auth.</span><div><button type="button" class="button button-quiet" data-close="accountDialog">Plus tard</button><button type="submit" class="button button-primary" id="accountSubmit">Se connecter</button></div></div>
-    </form>
-  </dialog>
+  
 
-  <dialog id="resetPasswordDialog" class="dialog">
-    <form id="resetPasswordForm" class="dialog-card">
-      <div class="dialog-header"><div><span class="dialog-kicker">SÉCURITÉ DU COMPTE</span><h2>Nouveau mot de passe</h2></div><button type="button" class="icon-close" data-close="resetPasswordDialog">×</button></div>
-      <div class="dialog-content">
-        <p class="dialog-intro">Choisis un nouveau mot de passe pour retrouver l'accès à ta bibliothèque PromptFlow.</p>
-        <div class="form-field"><label for="resetPasswordValue">Nouveau mot de passe</label><input id="resetPasswordValue" type="password" autocomplete="new-password" minlength="8" required placeholder="8 caractères minimum"></div>
-        <div class="form-field"><label for="resetPasswordConfirm">Confirmer le mot de passe</label><input id="resetPasswordConfirm" type="password" autocomplete="new-password" minlength="8" required placeholder="Répète ton mot de passe"></div>
-        <div id="resetPasswordMessage" class="account-message" role="status"></div>
-      </div>
-      <div class="dialog-footer"><span class="muted-note">Utilise un mot de passe unique.</span><div><button type="submit" class="button button-primary" id="resetPasswordSubmit">Enregistrer le mot de passe</button></div></div>
-    </form>
-  </dialog>
+  
 
-  <dialog id="shareDialog" class="dialog">
-    <div class="dialog-card">
-      <div class="dialog-header"><div><span class="dialog-kicker">PARTAGE</span><h2>Partager ce prompt</h2></div><button type="button" class="icon-close" data-close="shareDialog">×</button></div>
-      <div class="dialog-content"><p class="dialog-intro">Toute personne disposant de ce lien pourra consulter le prompt et en créer une copie. Ton adresse e-mail et tes autres données ne sont pas publiées.</p><div class="share-link-box"><input id="shareUrl" readonly><button id="copyShareLink" class="button button-primary">Copier</button></div><button id="disableShare" class="text-button danger-link">Désactiver ce lien public</button></div>
-      <div class="dialog-footer"><span class="muted-note">Tu peux révoquer le lien à tout moment.</span><div><button type="button" class="button button-quiet" data-close="shareDialog">Fermer</button></div></div>
-    </div>
-  </dialog>
+  
 
-  <dialog id="sharedPromptDialog" class="dialog">
-    <div class="dialog-card">
-      <div class="dialog-header"><div><span class="dialog-kicker">PROMPT PARTAGÉ</span><h2 id="sharedPromptTitle">Un prompt à découvrir</h2></div><button type="button" class="icon-close" data-close="sharedPromptDialog">×</button></div>
-      <div class="dialog-content"><p id="sharedPromptMeta" class="dialog-intro"></p><pre id="sharedPromptContent" class="shared-prompt-content"></pre></div>
-      <div class="dialog-footer"><span class="muted-note">Copie-le dans ta propre bibliothèque pour le modifier.</span><div><button id="copySharedPrompt" class="button button-quiet">Copier le texte</button><button id="saveSharedPrompt" class="button button-primary">Ajouter à ma bibliothèque</button></div></div>
-    </div>
-  </dialog>
+  
 
   <script type="module" src="./app.js"></script>
   <script type="module" src="./features.js"></script>
