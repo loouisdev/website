@@ -660,6 +660,7 @@ $("#contentBody").addEventListener("click",event=>{
 });
 $("#newPromptButton").addEventListener("click",()=>openEditor());
 $("#newCollectionSmall").addEventListener("click",()=>openCollectionEditor());
+$("#importButton").addEventListener("click",()=>$("#importFile").click());
 $("#exportButton").addEventListener("click",exportBackup);
 $("#importFile").addEventListener("change",event=>importBackup(event.target.files?.[0]));
 $("#editorForm").addEventListener("submit",savePrompt);
