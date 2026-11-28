@@ -41,7 +41,7 @@ function normalizePrompt(item) {
     collectionId: uuid(item.collectionId) ? item.collectionId : null,
     variants: Array.isArray(item.variants) ? item.variants.slice(0, 15).map(v => ({ id: String(v.id || id()), title: String(v.title || "Variante").slice(0, 80), content: String(v.content || "").slice(0, 20000), createdAt: v.createdAt || now() })).filter(v => v.content) : [],
     versions: Array.isArray(item.versions) ? item.versions.slice(-25).map(v => ({
-      title: String(v.title || title).slice(0, 120), content: String(v.content || "").slice(0, 20000),
+      title: String(v.title || title).slice(0, 120), content: String(v.content || "").slice(0, 20000), notes: String(v.notes || "").slice(0, 5000),
       category: String(v.category || "Autre").slice(0, 60), model: String(v.model || "Tous les modèles").slice(0, 40),
       tags: Array.isArray(v.tags) ? v.tags.slice(0, 12) : [], savedAt: v.savedAt || now()
     })) : [],
