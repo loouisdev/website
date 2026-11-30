@@ -38,6 +38,7 @@
   // Contextual navigation for the standalone applications.
   // These links are rendered as real anchors so visitors and crawlers can follow them.
   const appDirectory = {
+    les1: { name: 'LES1 — Loouis Elovi Snake 1', related: ['tictactoe', 'reactiontest', 'keytrainer'] },
     pacecalc: { name: 'PaceCalc', related: ['splitcheck', 'raceplan', 'tracktimer'] },
     splitcheck: { name: 'SplitCheck', related: ['pacecalc', 'raceplan', 'warmup'] },
     raceplan: { name: 'RacePlan', related: ['pacecalc', 'splitcheck', 'tracktimer'] },
