@@ -232,24 +232,36 @@ function move() {
 
 function draw() {
   ctx.clearRect(0,0,CANVAS_SIZE,CANVAS_SIZE);
-  ctx.fillStyle = '#f7faf8';
+
+  // Fond gris clair et quadrillage gris, comme sur le jeu d'entraînement.
+  ctx.fillStyle = '#f8fafc';
   ctx.fillRect(0,0,CANVAS_SIZE,CANVAS_SIZE);
-
-  // Pomme rouge simple, sans visage ni détails.
-  if (food) {
-    ctx.fillStyle = '#e53935';
+  ctx.strokeStyle = '#dbe3ec';
+  ctx.lineWidth = 1;
+  for (let i = 0; i <= SIZE; i++) {
+    const p = i * CELL;
     ctx.beginPath();
-    ctx.arc((food.x + 0.5) * CELL, (food.y + 0.5) * CELL, CELL * 0.34, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.moveTo(p,0);
+    ctx.lineTo(p,CANVAS_SIZE);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(0,p);
+    ctx.lineTo(CANVAS_SIZE,p);
+    ctx.stroke();
   }
 
-  // Serpent entièrement vert, tête comprise, sans yeux ni décoration.
-  ctx.fillStyle = '#16834b';
-  for (const part of snake) {
-    ctx.fillRect(part.x * CELL + 1, part.y * CELL + 1, CELL - 2, CELL - 2);
+  // Pomme rouge carrée, occupant exactement une case.
+  if (food) {
+    ctx.fillStyle = '#ef4760';
+    ctx.fillRect(food.x * CELL, food.y * CELL, CELL, CELL);
   }
+
+  // Serpent vert, composé de cases carrées, sans yeux ni décorations.
+  snake.forEach((part,index) => {
+    ctx.fillStyle = index === 0 ? '#15803d' : '#4ade80';
+    ctx.fillRect(part.x * CELL, part.y * CELL, CELL, CELL);
+  });
 }
-
 function start() {
   if (running) return;
   if ($('liveState').textContent === 'Partie terminée') reset();
