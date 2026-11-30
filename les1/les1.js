@@ -2,7 +2,7 @@
 'use strict';
 const model=window.LES1_MODEL,$=id=>document.getElementById(id),canvas=$('board'),ctx=canvas.getContext('2d'),net=$('network'),nctx=net.getContext('2d');
 const SIZE=model.environment.grid,CELL=canvas.width/SIZE,DIRS=[{x:0,y:-1},{x:1,y:0},{x:0,y:1},{x:-1,y:0}],actions=['Tout droit','À droite','À gauche'];
-let snake,food,direction,running=false,timer=null,steps=0,score=0,best=model.training.bestScore,games=[],lastQ=[0,0,0],lastLayers=[];
+let snake,food,direction,running=false,timer=null,loopTimer=null,loopMode=false,steps=0,score=0,best=model.training.bestScore,games=[],lastQ=[0,0,0],lastLayers=[];
 const same=(a,b)=>a.x===b.x&&a.y===b.y,dir=(d,r=0)=>DIRS[(d+r+4)%4],ahead=(d,r=0)=>{const v=dir(d,r);return{x:snake[0].x+v.x,y:snake[0].y+v.y}};
 function initStats(){
  const t=model.training,avg=t.recentScores.reduce((a,b)=>a+b,0)/t.recentScores.length;
@@ -41,9 +41,10 @@ function finish(msg='Collision : fin de partie.'){
  stop();best=Math.max(best,score);games.unshift({score,steps,at:new Date().toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'})});games=games.slice(0,8);
  $('best').textContent=best;$('liveState').textContent='Partie terminée';$('status').textContent=msg+' Score : '+score+'.';$('toggleBtn').textContent='↻ Relancer LES1';
  $('history').innerHTML=games.map((g,i)=>'<li><span>Partie '+(games.length-i)+' · '+g.score+' pomme(s)</span><small>'+g.steps+' pas · '+g.at+'</small></li>').join('');
+ if(loopMode){$('status').textContent=msg+' Score : '+score+'. Nouvelle partie automatique…';loopTimer=setTimeout(()=>{loopTimer=null;if(loopMode){reset();start()}},900)}
 }
 function start(){if(running)return;if($('liveState').textContent==='Partie terminée')reset();running=true;$('liveState').textContent='En action';$('toggleBtn').textContent='Ⅱ Pause';$('status').textContent='LES1 calcule ses actions avec les poids exportés.';schedule()}
-function stop(){running=false;if(timer){clearInterval(timer);timer=null}if($('toggleBtn'))$('toggleBtn').textContent='▶ Lancer LES1'}
+function stop(){running=false;if(timer){clearInterval(timer);timer=null}if(loopTimer){clearTimeout(loopTimer);loopTimer=null}if($('toggleBtn'))$('toggleBtn').textContent='▶ Lancer LES1'}
 function schedule(){if(timer)clearInterval(timer);timer=setInterval(()=>{if(running)move()},1000/Number($('speed').value))}
 function drawQ(){const m=Math.max(...lastQ.map(Math.abs),.001);$('qBars').innerHTML=lastQ.map((q,i)=>'<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;font-size:.73rem;gap:8px"><span>'+actions[i]+'</span><strong>'+q.toFixed(3)+'</strong></div><div class="les-progress"><span style="display:block;width:'+Math.max(1,Math.abs(q)/m*100)+'%"></span></div></div>').join('')}
 function draw(){
@@ -80,7 +81,7 @@ function drawNetwork(){
 }
 $('toggleBtn').addEventListener('click',()=>running?(stop(),$('liveState').textContent='En pause',$('status').textContent='Partie en pause.'):start());
 $('stepBtn').addEventListener('click',()=>{if(!running&&$('liveState').textContent!=='Partie terminée'){$('liveState').textContent='Pas unique';move()}});
-$('resetBtn').addEventListener('click',reset);$('speed').addEventListener('input',()=>{$('speedLabel').textContent=$('speed').value+' pas/s';if(running)schedule()});
+$('resetBtn').addEventListener('click',reset);$('loopBtn').addEventListener('click',()=>{loopMode=!loopMode;$('loopBtn').textContent='Boucle : '+(loopMode?'activée':'désactivée');$('loopBtn').setAttribute('aria-pressed',String(loopMode));if(loopMode&&$('liveState').textContent==='Partie terminée'){reset();start()}else if(loopMode&&!running&&$('liveState').textContent==='Prêt'){start()}if(!loopMode&&loopTimer){clearTimeout(loopTimer);loopTimer=null}});$('speed').addEventListener('input',()=>{$('speedLabel').textContent=$('speed').value+' pas/s';if(running)schedule()});
 if(!model||model.format!=='SnakeAI-DQN'||model.environment.stateInputs!==11||model.architecture.join(',')!=='11,64,64,3'){$('status').textContent='Erreur : export du modèle incompatible.';$('toggleBtn').disabled=true;return}
 initStats();$('best').textContent=best;$('speedLabel').textContent=$('speed').value+' pas/s';reset();
 })();
