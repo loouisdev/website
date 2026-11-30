@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const apps = [
+{ name:'LES1 — Loouis Elovi Snake 1', category:'IA', description:'Observe le modèle DQN Loouis Elovi Snake 1 jouer à Snake en temps réel.', href:'/les1/' },
 { name:'LinaDevCSS', category:'Web Dev', description:'Découvre LinaDevCSS : une collection de créations et d’expérimentations autour du CSS.', href:'/linadevcss/' },
 { name:'TripCheck', category:'Voyage', description:'Vérifie ton voyage avant de partir : infos pays, météo, checklist, score de préparation et raccourcis vers les autres outils.', href:'/tripcheck/' },
 { name:'PackCheck', category:'Voyage', description:'Crée une checklist de valise adaptée à la durée et au type de voyage.', href:'/packcheck/' },
