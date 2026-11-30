@@ -24,14 +24,14 @@
 </div>
 <section class="les-panel" style="margin-top:16px"><div class="les-board-head"><h2>Entraînement du modèle (export)</h2><span class="les-pill">Données historiques · lecture seule</span></div>
 <div class="les-meta" id="trainingStats"></div>
-<h3 style="margin:22px 0 8px;font-size:.95rem">Scores des 100 derniers épisodes exportés</h3><div id="scoreChart" role="img" aria-label="Histogramme des scores des 100 derniers épisodes" style="display:flex;align-items:end;gap:3px;height:120px;padding:8px 0;border-bottom:1px solid var(--line)"></div><p class="les-note" id="scoreSummary"></p>
+
 </section>
 <section class="les-panel" style="margin-top:16px"><div class="les-board-head"><h2>Visualisation du réseau neuronal</h2><span class="les-pill">Inférence en direct · aucun apprentissage</span></div>
-<p class="les-note">Chaque cercle représente un neurone. Les connexions montrent les poids du réseau chargé. L'intensité des neurones varie selon leur activation à la dernière décision.</p>
+<p class="les-note">Vue simplifiée des quatre couches. Les neurones s’illuminent selon les activations du modèle.</p>
 <div class="les-canvas-wrap"><canvas id="network" width="1000" height="480" style="display:block;width:100%;height:auto;max-width:100%" role="img" aria-label="Visualisation des couches et connexions du réseau neuronal LES1"></canvas></div>
 <p class="les-note" id="networkSummary">En attente d'une décision du réseau.</p>
 </section>
-<section class="les-panel" style="margin-top:16px"><h2>Fiche technique LES1</h2><div class="les-meta"><div><small>Architecture</small><strong>11 → 64 → 64 → 3</strong></div><div><small>Paramètres (poids + biais)</small><strong id="paramCount">5 123</strong></div><div><small>Format exporté</small><strong id="modelFormat">SnakeAI-DQN v2</strong></div><div><small>Date d'export</small><strong id="exportedAt"></strong></div></div>
+<section class="les-panel" style="margin-top:16px"><h2>Fiche technique LES1</h2><div class="les-meta"><div><small>Architecture</small><strong>11 → 64 → 64 → 3</strong></div><div><small>Paramètres (poids + biais)</small><strong id="paramCount">5 123</strong></div></div>
 <p class="les-note" style="margin-top:14px">Cette page utilise les poids en ligne <code>online</code> fournis dans ton JSON. Elle ne contient aucun code d'entraînement, ne modifie aucun poids et ne sauvegarde aucun nouvel apprentissage. Les valeurs d'entraînement sont celles de l'export, pas une activité réalisée sur ce site.</p>
 <p class="les-note"><strong>À confirmer avec le code d'entraînement :</strong> le JSON indique 11 entrées et 3 actions, mais ne nomme pas les 11 caractéristiques ni l'ordre des actions. La page utilise la convention Snake DQN habituelle (danger devant/droite/gauche, direction, nourriture relative ; tout droit/droite/gauche). Pour certifier une correspondance exacte, il faut comparer avec le code qui a produit cet export.</p>
 </section>
