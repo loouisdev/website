@@ -1,39 +1,114 @@
 <!doctype html>
-<html lang="fr-BE"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#D3FCF4"><meta name="description" content="Observe LES1, le modèle Loouis Elovi Snake 1, jouer à Snake grâce à son réseau neuronal Deep Q-Network.">
-<meta name="robots" content="index,follow"><link rel="canonical" href="https://www.loouis.xyz/les1/">
-<title>LES1 — Loouis Elovi Snake 1 | Loouis Launcher</title><link rel="icon" href="/logo.png"><link rel="stylesheet" href="/styles.css">
+<html lang="fr-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7faf8">
+<meta name="description" content="Observe LES1 jouer à Snake avec son modèle préentraîné.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.loouis.xyz/les1/">
+<title>LES1 — Loouis Elovi Snake 1 | Loouis Launcher</title>
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/styles.css">
 <style>
-:root{--ink:#0d3b30;--muted:#55756b;--line:#cdeee2;--green:#068266;--mint:#d3fcf4}
-*{box-sizing:border-box}body{margin:0;background:#f5fffb;color:var(--ink);font-family:Inter,"Segoe UI",system-ui,sans-serif}
-.les-wrap{width:min(1120px,calc(100% - 32px));margin:auto;padding:24px 0 56px}.les-top{display:flex;justify-content:space-between;align-items:center;padding:14px max(16px,calc((100vw - 1120px)/2));background:#fff;border-bottom:1px solid var(--line)}.les-brand,.les-back{font-weight:800;color:var(--green);text-decoration:none}.les-back{font-size:.86rem}
-.les-hero{padding:clamp(22px,4vw,40px);background:var(--mint);border:1px solid #a6f2d1;border-radius:22px}.les-eyebrow{font-size:.68rem;letter-spacing:.15em;font-weight:900;color:var(--green);margin:0 0 10px}.les-hero h1{font-size:clamp(2rem,5vw,3.8rem);letter-spacing:-.05em;line-height:1.04;margin:0;color:var(--ink)}.les-hero p:last-child{max-width:70ch;line-height:1.7;color:#335f54;margin-bottom:0}.les-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.les-pill{padding:6px 10px;background:#fff;border:1px solid #a6f2d1;border-radius:99px;color:var(--green);font-size:.75rem;font-weight:800}
-.les-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.8fr);gap:16px;margin-top:18px}.les-panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0}.les-panel h2{margin:0 0 12px;font-size:1.05rem}.les-board-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.les-live{display:inline-flex;align-items:center;gap:7px;color:var(--green);font-size:.78rem;font-weight:800}.les-live:before{content:"";width:8px;height:8px;border-radius:50%;background:#01b897}.les-canvas-wrap{display:grid;place-items:center;padding:10px;border:1px solid var(--line);border-radius:12px;background:#f7fffb}.les-canvas{display:block;width:min(100%,520px);height:auto;aspect-ratio:1;border:1px solid #cdeee2;background:#f3fff9;image-rendering:pixelated}
-.les-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}.les-btn{border:1px solid var(--green);background:var(--green);color:white;border-radius:8px;padding:10px 15px;font-weight:800;cursor:pointer}.les-btn.secondary{background:#fff;color:var(--green)}.les-btn:disabled{opacity:.5;cursor:not-allowed}.les-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.les-stat{padding:11px;background:#f5fffb;border:1px solid var(--line);border-radius:10px}.les-stat span{display:block;font-size:.7rem;color:var(--muted)}.les-stat strong{font-size:1.2rem;font-variant-numeric:tabular-nums}.les-progress{height:6px;background:#e6f4ee;border-radius:99px;overflow:hidden;margin-top:8px}.les-progress span{display:block;height:100%;background:var(--green)}.les-log{max-height:230px;overflow:auto;list-style:none;padding:0;margin:0}.les-log li{padding:8px 0;border-bottom:1px solid #edf5f1;font-size:.78rem;display:flex;justify-content:space-between;gap:10px}.les-log small{color:var(--muted);white-space:nowrap}.les-note{font-size:.82rem;line-height:1.6;color:var(--muted)}.les-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.les-meta div{padding:10px;background:#f5fffb;border:1px solid var(--line);border-radius:9px}.les-meta small{display:block;color:var(--muted)}.les-meta strong{font-size:.85rem}.les-status{min-height:22px;font-size:.82rem;font-weight:700;color:var(--green)}.les-speed{font-size:.78rem;color:var(--muted)}.les-speed input{display:block;width:130px;accent-color:var(--green)}
-@media(max-width:780px){.les-layout{grid-template-columns:1fr}.les-top{padding:13px 16px}.les-wrap{width:calc(100% - 22px);padding-top:14px}.les-panel{padding:14px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+:root{--ink:#17372b;--muted:#648074;--line:#dce9e1;--green:#16834b;--red:#e53935;--soft:#f7faf8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--soft);color:var(--ink);font-family:Inter,"Segoe UI",system-ui,sans-serif}
+.les-wrap{width:min(1050px,calc(100% - 28px));margin:auto;padding:20px 0 48px}
+.les-top{display:flex;justify-content:space-between;align-items:center;padding:14px max(16px,calc((100vw - 1050px)/2));background:#fff;border-bottom:1px solid var(--line)}
+.les-brand,.les-back{font-weight:800;color:var(--green);text-decoration:none}
+.les-back{font-size:.86rem}
+.les-hero{padding:clamp(20px,4vw,34px);background:#edf6ef;border:1px solid #d5e9d9;border-radius:18px}
+.les-eyebrow{font-size:.68rem;letter-spacing:.13em;font-weight:900;color:var(--green);margin:0 0 9px}
+.les-hero h1{font-size:clamp(2rem,5vw,3.3rem);letter-spacing:-.05em;line-height:1.04;margin:0;color:var(--ink)}
+.les-hero p:last-child{max-width:65ch;line-height:1.65;color:#49675a;margin-bottom:0}
+.les-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(245px,.8fr);gap:14px;margin-top:16px}
+.les-panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
+.les-panel h2{margin:0 0 12px;font-size:1rem}
+.les-board-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:11px}
+.les-live{display:inline-flex;align-items:center;gap:7px;color:var(--green);font-size:.78rem;font-weight:800}
+.les-live:before{content:"";width:8px;height:8px;border-radius:50%;background:#20a464}
+.les-canvas-wrap{display:grid;place-items:center;padding:8px;border:1px solid var(--line);border-radius:10px;background:#f7faf8}
+.les-canvas{display:block;width:min(100%,520px);height:auto;aspect-ratio:1;background:#f7faf8;image-rendering:pixelated}
+.les-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:11px}
+.les-btn{border:1px solid var(--green);background:var(--green);color:white;border-radius:8px;padding:10px 14px;font-weight:800;cursor:pointer}
+.les-btn.secondary{background:#fff;color:var(--green)}
+.les-btn:disabled{opacity:.5;cursor:not-allowed}
+.les-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 18px}
+.les-stat{padding:11px;background:#f7faf8;border:1px solid var(--line);border-radius:9px}
+.les-stat span{display:block;font-size:.7rem;color:var(--muted)}
+.les-stat strong{font-size:1.2rem;font-variant-numeric:tabular-nums}
+.les-log{max-height:230px;overflow:auto;list-style:none;padding:0;margin:0}
+.les-log li{padding:8px 0;border-bottom:1px solid #edf3ef;font-size:.78rem;display:flex;justify-content:space-between;gap:10px}
+.les-log small{color:var(--muted);white-space:nowrap}
+.les-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.les-meta-item{padding:10px;background:#f7faf8;border:1px solid var(--line);border-radius:9px;min-width:0}
+.les-meta-item small{display:block;color:var(--muted);font-size:.72rem}
+.les-meta-item strong{display:block;font-size:.86rem;overflow-wrap:anywhere}
+.les-note{font-size:.8rem;line-height:1.55;color:var(--muted)}
+.les-status{min-height:22px;font-size:.82rem;font-weight:700;color:var(--green)}
+.les-speed{font-size:.78rem;color:var(--muted)}
+.les-speed input{display:block;width:130px;accent-color:var(--green)}
+@media(max-width:760px){.les-layout{grid-template-columns:1fr}.les-top{padding:13px 15px}.les-wrap{width:calc(100% - 20px);padding-top:13px}.les-panel{padding:13px}}
 </style>
-<script src="/les1/model.js" defer></script><script src="/les1/les1.js" defer></script><script src="/app-common.js" defer></script>
-</head><body>
-<header class="les-top"><a class="les-brand" href="/">LOOUIS LAUNCHER</a><a class="les-back" href="/">← Toutes les applications</a></header>
+<script src="/les1/model.js" defer></script>
+<script src="/les1/les1.js" defer></script>
+<script src="/app-common.js" defer></script>
+</head>
+<body>
+<header class="les-top">
+  <a class="les-brand" href="/">LOOUIS LAUNCHER</a>
+  <a class="les-back" href="/">← Toutes les applications</a>
+</header>
 <main class="les-wrap">
-<section class="les-hero"><p class="les-eyebrow">LABORATOIRE IA · MODÈLE EN ACTION</p><h1>Loouis Elovi Snake 1 <span style="color:#068266">(LES1)</span></h1><p>Observe le modèle LES1 chargé depuis ton export JSON. Le navigateur exécute ses poids en mode inférence uniquement : aucun nouvel entraînement, aucune mise à jour des poids.</p><div class="les-pills"><span class="les-pill">DQN · réseau neuronal</span><span class="les-pill">11 entrées</span><span class="les-pill">64–64 neurones</span><span class="les-pill">3 actions</span><span class="les-pill">20 × 20 cases</span><span class="les-pill">Poids gelés · inference only</span></div></section>
-<div class="les-layout">
-<section class="les-panel" aria-labelledby="gameTitle"><div class="les-board-head"><h2 id="gameTitle">Démonstration en direct</h2><span class="les-live" id="liveState">Prêt</span></div><div class="les-canvas-wrap"><canvas id="board" class="les-canvas" width="600" height="600" role="img" aria-label="Plateau de Snake avec le serpent piloté par le modèle LES1"></canvas></div><div class="les-actions"><button class="les-btn" id="toggleBtn" type="button">▶ Lancer LES1</button><button class="les-btn secondary" id="stepBtn" type="button">Un pas</button><button class="les-btn secondary" id="resetBtn" type="button">Nouvelle partie</button><button class="les-btn secondary" id="loopBtn" type="button" aria-pressed="false">Boucle : désactivée</button><label class="les-speed" for="speed">Vitesse <strong id="speedLabel">8 pas/s</strong><input id="speed" type="range" min="1" max="24" value="8"></label></div><p class="les-status" id="status" role="status" aria-live="polite">Le modèle est chargé. Lance une partie pour observer ses décisions.</p></section>
-<aside class="les-panel"><h2>Ce que fait le modèle</h2><p class="les-note">LES1 reçoit 11 valeurs décrivant la situation : danger dans trois directions, direction actuelle et position relative de la nourriture. Son réseau calcule trois scores Q et l'action au score le plus élevé est exécutée.</p><div class="les-stats"><div class="les-stat"><span>Score actuel</span><strong id="score">0</strong></div><div class="les-stat"><span>Meilleur score</span><strong id="best">0</strong></div><div class="les-stat"><span>Pas joués</span><strong id="steps">0</strong></div></div><h2 style="margin-top:20px">Décision du réseau</h2><p class="les-note" id="decision">En attente de la première décision.</p><div id="qBars"></div><h2 style="margin-top:20px">Dernières parties</h2><ul class="les-log" id="history"><li><span>Aucune partie terminée.</span></li></ul></aside>
-</div>
-<section class="les-panel" style="margin-top:16px"><div class="les-board-head"><h2>Entraînement du modèle (export)</h2><span class="les-pill">Données historiques · lecture seule</span></div>
-<div class="les-meta" id="trainingStats"></div>
+  <section class="les-hero">
+    <p class="les-eyebrow">MODÈLE PRÉENTRAÎNÉ · EN ACTION</p>
+    <h1>Loouis Elovi Snake 1 <span style="color:#16834b">(LES1)</span></h1>
+    <p>Regarde LES1 jouer avec le modèle exporté. Cette page ne lance aucun entraînement et ne modifie pas les poids du modèle.</p>
+  </section>
 
-</section>
-<section class="les-panel" style="margin-top:16px"><div class="les-board-head"><h2>Visualisation du réseau neuronal</h2><span class="les-pill">Inférence en direct · aucun apprentissage</span></div>
-<p class="les-note">Vue simplifiée des quatre couches. Les neurones s’illuminent selon les activations du modèle.</p>
-<div class="les-canvas-wrap"><canvas id="network" width="1000" height="480" style="display:block;width:100%;height:auto;max-width:100%" role="img" aria-label="Visualisation des couches et connexions du réseau neuronal LES1"></canvas></div>
-<p class="les-note" id="networkSummary">En attente d'une décision du réseau.</p>
-</section>
-<section class="les-panel" style="margin-top:16px"><h2>Fiche technique LES1</h2><div class="les-meta"><div><small>Architecture</small><strong>11 → 64 → 64 → 3</strong></div><div><small>Paramètres (poids + biais)</small><strong id="paramCount">5 123</strong></div></div>
-<p class="les-note" style="margin-top:14px">Cette page utilise les poids en ligne <code>online</code> fournis dans ton JSON. Elle ne contient aucun code d'entraînement, ne modifie aucun poids et ne sauvegarde aucun nouvel apprentissage. Les valeurs d'entraînement sont celles de l'export, pas une activité réalisée sur ce site.</p>
-<p class="les-note"><strong>À confirmer avec le code d'entraînement :</strong> le JSON indique 11 entrées et 3 actions, mais ne nomme pas les 11 caractéristiques ni l'ordre des actions. La page utilise la convention Snake DQN habituelle (danger devant/droite/gauche, direction, nourriture relative ; tout droit/droite/gauche). Pour certifier une correspondance exacte, il faut comparer avec le code qui a produit cet export.</p>
-</section>
-<footer class="les-note" style="padding:22px 4px;text-align:center">LES1 · Loouis Elovi Snake 1 — <a href="/">Loouis Launcher</a></footer>
-</main></body></html>
+  <div class="les-layout">
+    <section class="les-panel" aria-labelledby="gameTitle">
+      <div class="les-board-head">
+        <h2 id="gameTitle">Partie en direct</h2>
+        <span class="les-live" id="liveState">Prêt</span>
+      </div>
+      <div class="les-canvas-wrap">
+        <canvas id="board" class="les-canvas" width="600" height="600" role="img" aria-label="Serpent vert et pomme rouge sur le plateau de jeu"></canvas>
+      </div>
+      <div class="les-actions">
+        <button class="les-btn" id="toggleBtn" type="button">▶ Lancer LES1</button>
+        <button class="les-btn secondary" id="stepBtn" type="button">Un pas</button>
+        <button class="les-btn secondary" id="resetBtn" type="button">Nouvelle partie</button>
+        <button class="les-btn secondary" id="loopBtn" type="button" aria-pressed="false">Boucle : désactivée</button>
+        <label class="les-speed" for="speed">Vitesse <strong id="speedLabel">8 pas/s</strong><input id="speed" type="range" min="1" max="24" value="8"></label>
+      </div>
+      <p class="les-status" id="status" role="status" aria-live="polite">Le modèle est chargé. Lance une partie pour observer ses décisions.</p>
+    </section>
+
+    <aside class="les-panel">
+      <h2>Résultat de la partie</h2>
+      <div class="les-stats">
+        <div class="les-stat"><span>Score actuel</span><strong id="score">0</strong></div>
+        <div class="les-stat"><span>Meilleur score</span><strong id="best">0</strong></div>
+        <div class="les-stat"><span>Pas joués</span><strong id="steps">0</strong></div>
+      </div>
+      <h2>Dernières parties</h2>
+      <ul class="les-log" id="history"><li><span>Aucune partie terminée.</span></li></ul>
+    </aside>
+  </div>
+
+  <section class="les-panel" style="margin-top:14px">
+    <div class="les-board-head">
+      <h2>Historique de l’entraînement initial</h2>
+      <span class="les-note">Données de l’export · lecture seule</span>
+    </div>
+    <div class="les-meta" id="trainingStats"></div>
+  </section>
+
+  <footer class="les-note" style="padding:20px 4px;text-align:center">
+    LES1 · Loouis Elovi Snake 1 — <a href="/">Loouis Launcher</a>
+  </footer>
+</main>
+</body>
+</html>
