@@ -693,21 +693,3 @@ h1 {
   }
   .app-card:hover { transform: none; }
 }
-
-/* IA mises en avant sur l'accueil */
-.ai-featured{margin:0 0 28px;padding:22px;border:1px solid rgba(8,130,102,.18);border-radius:24px;background:linear-gradient(135deg,#effff9 0%,#f8fffc 58%,#e8fbf4 100%);box-shadow:0 12px 32px rgba(19,104,82,.06)}
-.ai-featured-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:16px}
-.ai-featured-heading h2{margin:3px 0 6px;font-size:clamp(1.35rem,3vw,1.8rem);letter-spacing:-.04em}
-.ai-featured-heading p:not(.eyebrow){margin:0;color:#55756b;font-size:.95rem}
-.ai-featured-tag{flex-shrink:0;padding:8px 11px;border:1px solid #c9eade;border-radius:999px;color:#08765d;font-size:.68rem;font-weight:800;letter-spacing:.07em}
-.ai-featured-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.ai-feature-card{display:flex;min-height:190px;flex-direction:column;align-items:flex-start;padding:20px;border:1px solid rgba(7,115,89,.14);border-radius:18px;background:rgba(255,255,255,.86);color:#163c32;text-decoration:none;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
-.ai-feature-card:hover{transform:translateY(-3px);border-color:#8dd9bf;box-shadow:0 12px 24px rgba(13,111,85,.11)}
-.ai-feature-kicker{color:#16866a;font-size:.7rem;font-weight:800;letter-spacing:.09em}
-.ai-feature-card strong{margin:6px 0 0;font-size:2rem;line-height:1;letter-spacing:-.06em}
-.ai-feature-name{margin-top:7px;font-size:.92rem;font-weight:750}
-.ai-feature-desc{margin-top:8px;color:#627c73;font-size:.85rem;line-height:1.55}
-.ai-feature-cta{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:auto;padding-top:16px;color:#087e61;font-size:.88rem;font-weight:800}
-.ai-feature-les{background:linear-gradient(145deg,#fff 0%,#f5fbff 100%)}
-@media(max-width:640px){.ai-featured{padding:16px;border-radius:20px}.ai-featured-heading{display:block}.ai-featured-tag{display:inline-flex;margin-top:12px}.ai-featured-grid{grid-template-columns:1fr}.ai-feature-card{min-height:165px}}
-@media(prefers-reduced-motion:reduce){.ai-feature-card{transition:none}.ai-feature-card:hover{transform:none}}
