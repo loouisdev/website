@@ -1,8 +1,34 @@
 (() => {
 'use strict';
-const $=id=>document.getElementById(id),input=$('expression'),results=$('results');let model=null,scanText='';
+const $=id=>document.getElementById(id),input=$('expression'),results=$('results');let model=null,scanText='',neuralModel=null,neuralModelInfo=null;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const supers={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9'};
+function neuralFactorPrediction(expression){
+ if(!neuralModel)return null;
+ try{
+  const ast=parse(expression),p=poly(ast),variables=[...vars(ast)];
+  if(variables.length!==1)return null;
+  const v=variables[0],terms=[...p.values()];
+  const coefficient=degree=>terms.find(t=>degree===0?Object.keys(t.m).length===0:Object.keys(t.m).length===1&&t.m[v]===degree)?.c;
+  const a=coefficient(2),b=coefficient(1),c=coefficient(0);
+  if(!a||!b||!c||a.n!==a.d||b.d!==1n||c.d!==1n)return null;
+  const bv=Number(b.n),cv=Number(c.n);
+  if(!Number.isFinite(bv)||!Number.isFinite(cv)||Math.abs(bv)>20||Math.abs(cv)>100)return null;
+  let activation=[bv/20,cv/100];
+  for(let l=0;l<neuralModel.weights.length;l++){
+   const layer=neuralModel.weights[l],out=[];
+   for(let j=0;j<layer.length;j++){
+    let sum=neuralModel.biases[l][j];
+    for(let k=0;k<layer[j].length;k++)sum+=layer[j][k]*activation[k];
+    out.push(l===neuralModel.weights.length-1?sum:Math.tanh(sum));
+   }
+   activation=out;
+  }
+  const roots=activation.map(x=>Math.round(x*10)).sort((x,y)=>x-y);
+  const factor=r=>v+(r<0?' − '+Math.abs(r):' + '+r);
+  return 'Réseau Reduction 1.1 : estimation ('+factor(roots[0])+')('+factor(roots[1])+')';
+ }catch{return null;}
+}
 function normalize(s){return String(s).trim().replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,m=>'^'+[...m].map(c=>supers[c]).join('')).replace(/[−–—]/g,'-').replace(/[×·]/g,'*').replace(/÷/g,'/').replace(/\s+/g,' ');}
 function lines(s){return String(s).replace(/\r/g,'').split('\n').flatMap(x=>x.split(/\s*;\s*/)).map(x=>x.trim()).filter(Boolean);}
 function lex(s){s=normalize(s);let o=[],i=0;while(i<s.length){let r=s.slice(i),m;if(/^\s/.test(r)){i++;continue;}if((m=r.match(/^(?:\d+(?:\.\d*)?|\.\d+)/))){o.push(['n',m[0]]);i+=m[0].length;continue;}if((m=r.match(/^[a-zA-Z][a-zA-Z0-9_]*/))){o.push(['v',m[0]]);i+=m[0].length;continue;}if('+-*/^()'.includes(s[i])){o.push([s[i],s[i]]);i++;continue;}throw Error('Caractère non reconnu : '+s[i]);}o.push(['e','']);return o;}
@@ -38,8 +64,15 @@ $('learnSave').addEventListener('click',()=>{if(!addLearned({input:$('learnInput
 $('learnImport').addEventListener('click',async()=>{let f=$('learnFile').files?.[0];if(!f){$('learnStatus').textContent='Choisis un fichier à importer.';return;}try{let text=await f.text(),rows;if(f.name.toLowerCase().endsWith('.jsonl'))rows=text.split(/\r?\n/).filter(Boolean).map(JSON.parse);else if(f.name.toLowerCase().endsWith('.csv')){let lines=text.split(/\r?\n/).filter(Boolean),headers=lines.shift().split(/[;,\t]/).map(x=>x.trim().toLowerCase());rows=lines.map(line=>{let v=line.split(/[;,\t]/);return Object.fromEntries(headers.map((k,i)=>[k,(v[i]||'').trim().replace(/^"|"$/g,'')]))});}else{let v=JSON.parse(text);rows=Array.isArray(v)?v:(v.examples||v.data||v.records||[]);}if(!Array.isArray(rows)||!rows.length)throw Error('Aucun tableau d’exemples détecté.');let n=0;rows.forEach(x=>{if(addLearned(x))n++;});if(!n)throw Error('Champs attendus : input/expression et output/correction/answer.');persistLearned();$('learnStatus').textContent=n+' correction(s) importée(s) et mémorisée(s).';}catch(e){$('learnStatus').textContent='Import impossible : '+e.message;}});
 $('learnExport').addEventListener('click',()=>{let b=new Blob([JSON.stringify({format:'LENR1-Verified-Corrections',version:1,examples:learned},null,2)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='lenr1-corrections-apprises.json';a.click();URL.revokeObjectURL(u);$('learnStatus').textContent='Fichier de corrections exporté.';});
 $('learnClear').addEventListener('click',()=>{if(!confirm('Effacer les corrections apprises sur cet appareil ?'))return;learned=[];persistLearned();$('learnStatus').textContent='Mémoire effacée.';});
-\nfunction solve(){let items=lines(input.value);if(!items.length){$('solveStatus').textContent='Entre au moins un calcul.';return;}let out=items.map((s,i)=>{try{let hit=knownCorrection(s);return {s,i,r:hit?{kind:'algebra',norm:normalize(s),expanded:'Réponse issue des exemples corrigés importés',answer:hit.output,method:'Correction mémorisée — expression identique',steps:['LENR1 a retrouvé un exemple corrigé dans sa mémoire locale.','Réponse validée : '+hit.output]}:runOne(s)}}catch(e){return {s,i,error:e.message}}});results.innerHTML=out.map(x=>x.error?`<article class="len-answer"><span class="len-tag">Exercice ${x.i+1} · à corriger</span><div class="math">${esc(x.s)}</div><p class="len-mini">${esc(x.error)}</p></article>`:`<article class="len-answer"><span class="len-tag">Exercice ${x.i+1} · ${x.r.kind==='number'?'calcul':'algèbre'}</span><h3>Énoncé</h3><div class="math">${esc(x.s)}</div><h3 style="margin-top:10px">Forme développée</h3><div class="math">${esc(x.r.expanded||x.r.norm)}</div><h3 style="margin-top:10px">Résultat</h3><div class="math">${esc(x.r.answer)}</div>${x.r.method?`<p class="len-mini">${esc(x.r.method)}</p>`:''}<ol class="len-steps">${x.r.steps.map(z=>`<li>${esc(z)}</li>`).join('')}</ol></article>`).join('');$('solveStatus').textContent=out.filter(x=>!x.error).length+' / '+out.length+' calcul(s) analysé(s). Les expressions non factorisées restent signalées clairement.';}
+\nfunction solve(){let items=lines(input.value);if(!items.length){$('solveStatus').textContent='Entre au moins un calcul.';return;}let out=items.map((s,i)=>{try{let hit=knownCorrection(s),r=hit?{kind:'algebra',norm:normalize(s),expanded:'Réponse issue des exemples corrigés importés',answer:hit.output,method:'Correction mémorisée — expression identique',steps:['LENR1 a retrouvé un exemple corrigé dans sa mémoire locale.','Réponse validée : '+hit.output]}:runOne(s);return {s,i,r,nn:neuralFactorPrediction(s)}}catch(e){return {s,i,error:e.message}}});results.innerHTML=out.map(x=>x.error?`<article class="len-answer"><span class="len-tag">Exercice ${x.i+1} · à corriger</span><div class="math">${esc(x.s)}</div><p class="len-mini">${esc(x.error)}</p></article>`:`<article class="len-answer"><span class="len-tag">Exercice ${x.i+1} · ${x.r.kind==='number'?'calcul':'algèbre'}</span><h3>Énoncé</h3><div class="math">${esc(x.s)}</div><h3 style="margin-top:10px">Forme développée</h3><div class="math">${esc(x.r.expanded||x.r.norm)}</div><h3 style="margin-top:10px">Résultat</h3><div class="math">${esc(x.r.answer)}</div>${x.r.method?`<p class="len-mini">${esc(x.r.method)}</p>`:''}<ol class="len-steps">${x.r.steps.map(z=>`<li>${esc(z)}</li>`).join('')}</ol>${x.nn?`<p class="len-mini">${esc(x.nn)}</p>`:''}</article>`).join('');$('solveStatus').textContent=out.filter(x=>!x.error).length+' / '+out.length+' calcul(s) analysé(s). Les expressions non factorisées restent signalées clairement.';}
 $('solveBtn').addEventListener('click',solve);$('clearBtn').addEventListener('click',()=>{input.value='';results.innerHTML='';$('solveStatus').textContent='';});$('exampleBtn').addEventListener('click',()=>{input.value='3x² + 6x\nx² - 25\nx² + 5x + 6\n(2 + 3) × 4\n2³ + 4 × 5\n2x + 4y';solve();});
 
 const file=$('sheetFile'),preview=$('scanPreview');file.addEventListener('change',()=>{let f=file.files?.[0];scanText='';$('scanBtn').disabled=!f;$('useScanBtn').disabled=true;preview.innerHTML='';if(!f)return;let u=URL.createObjectURL(f);preview.innerHTML=`<img src="${u}" alt="Aperçu de la feuille"><p class="len-mini">${esc(f.name)}</p>`;$('scanStatus').textContent='Image prête. Vérifie que le texte est net et bien cadré.';});$('scanBtn').addEventListener('click',async()=>{let f=file.files?.[0];if(!f)return;$('scanBtn').disabled=true;$('scanStatus').textContent='Chargement du moteur OCR…';$('scanProgress').style.width='2%';try{if(!window.Tesseract)await new Promise((ok,no)=>{let s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';s.onload=ok;s.onerror=()=>no(Error('OCR indisponible'));document.head.appendChild(s);});let w=await Tesseract.createWorker('fra+eng',1,{logger:m=>{if(m.status==='recognizing text'){$('scanProgress').style.width=Math.round(m.progress*100)+'%';$('scanStatus').textContent='Lecture : '+Math.round(m.progress*100)+' %';}}});let r=await w.recognize(f);await w.terminate();scanText=(r.data.text||'').split(/\r?\n/).map(x=>x.trim()).filter(x=>/[0-9a-zA-Z²³⁴⁵⁶⁷⁸⁹=+\-*/×÷()]/.test(x)).join('\n');preview.insertAdjacentHTML('beforeend',`<label class="len-label" for="scanText">Texte extrait — corrige-le si nécessaire</label><textarea class="len-input" id="scanText" style="min-height:120px">${esc(scanText)}</textarea>`);$('useScanBtn').disabled=!scanText;$('scanStatus').textContent='Scan terminé. Vérifie les signes, chiffres et exposants.';$('scanProgress').style.width='100%';}catch(err){$('scanStatus').textContent='Erreur OCR : '+err.message;}finally{$('scanBtn').disabled=false;}});$('useScanBtn').addEventListener('click',()=>{input.value=$('scanText')?.value||scanText;input.focus();$('solveStatus').textContent='Texte du scan importé. Vérifie-le avant le calcul.';});
+
+fetch('./model.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Modèle non disponible');return r.json();}).then(data=>{
+ if(data.format!=='LoouisElovi-Numeracy-Factorization'||!Array.isArray(data.network?.weights)||!Array.isArray(data.network?.biases))throw Error('Format du modèle incompatible');
+ neuralModel=data.network;neuralModelInfo=data.training||{};
+ const s=$('networkStatus');if(s)s.textContent='Modèle neuronal Reduction 1.1 chargé · '+Number(neuralModelInfo.episodes||0).toLocaleString('fr-BE')+' épisodes.';
+}).catch(err=>{const s=$('networkStatus');if(s)s.textContent='Réseau neuronal indisponible : '+err.message+'. Le moteur algébrique reste actif.';});
+
 })();
