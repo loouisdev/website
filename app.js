@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const apps = [
-{ name:'LEN1 — Loouis Elovi Numeracy 1', category:'IA', description:'Résous des calculs avec les étapes détaillées, la reconnaissance des puissances, les exercices ligne par ligne et le scan de feuille.', href:'/len1/' },
+{ name:'LENR1 — Loouis Elovi Numeracy Reduction 1', category:'IA', description:'Résous des calculs avec les étapes détaillées, la reconnaissance des puissances, les exercices ligne par ligne et le scan de feuille.', href:'/lenr1/' },
     { name:'LES1 — Loouis Elovi Snake 1', category:'IA', description:'Observe le modèle DQN Loouis Elovi Snake 1 jouer à Snake en temps réel.', href:'/les1/' },
 { name:'LinaDevCSS', category:'Web Dev', description:'Découvre LinaDevCSS : une collection de créations et d’expérimentations autour du CSS.', href:'/linadevcss/' },
 { name:'TripCheck', category:'Voyage', description:'Vérifie ton voyage avant de partir : infos pays, météo, checklist, score de préparation et raccourcis vers les autres outils.', href:'/tripcheck/' },
