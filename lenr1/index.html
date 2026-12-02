@@ -4,6 +4,47 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#D3FCF4"><meta name="description" content="LENR1 — résous tes calculs avec le développement étape par étape et le scan de feuille."><meta name="robots" content="index,follow"><link rel="canonical" href="https://www.loouis.xyz/lenr1/"><link rel="icon" href="/logo.png"><title>LENR1 — Loouis Elovi Numeracy 1 | Loouis Launcher</title><link rel="stylesheet" href="/styles.css">
 <style>
 :root{--ink:#0D3B30;--muted:#4D7167;--line:#CDEEE2;--green:#068266;--green2:#01B897;--soft:#F5FFFB}*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:Inter,"Segoe UI",system-ui,sans-serif;background:radial-gradient(48rem 26rem at 90% -6%,rgba(166,242,209,.42),transparent 70%),var(--soft)}.len-top{display:flex;justify-content:space-between;align-items:center;padding:14px max(16px,calc((100vw - 1120px)/2));background:#fff;border-bottom:1px solid var(--line);gap:12px}.len-brand,.len-back{font-weight:800;color:var(--green);text-decoration:none}.len-back{font-size:.86rem}.len-wrap{width:min(1120px,calc(100% - 28px));margin:auto;padding:20px 0 52px}.len-hero{padding:clamp(20px,4vw,34px);background:#edf8f2;border:1px solid #d5e9d9;border-radius:18px}.len-eyebrow{font-size:.68rem;letter-spacing:.13em;font-weight:900;color:var(--green);margin:0 0 9px}.len-hero h1{font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-.05em;line-height:1.04;margin:0;color:var(--ink)}.len-hero p:last-child{max-width:70ch;line-height:1.65;color:#49675a;margin-bottom:0}.len-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(270px,.8fr);gap:14px;margin-top:16px;align-items:start}.len-panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px;min-width:0;box-shadow:0 4px 16px rgba(6,90,70,.035)}.len-panel h2{margin:0 0 12px;font-size:1.02rem}.len-label{display:block;font-size:.82rem;font-weight:800;margin:0 0 7px}.len-input{width:100%;min-height:145px;border:1px solid #b9ddcf;border-radius:11px;padding:13px 14px;font:500 1rem/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--ink);resize:vertical;background:#fcfffd}.len-input:focus{outline:3px solid rgba(1,184,151,.17);border-color:var(--green)}.len-hint{font-size:.78rem;color:var(--muted);line-height:1.5;margin:8px 0 12px}.len-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.len-btn{border:1px solid var(--green);background:var(--green);color:white;border-radius:9px;padding:10px 14px;font-weight:800;cursor:pointer}.len-btn.secondary{background:#fff;color:var(--green)}.len-btn:disabled{opacity:.5;cursor:not-allowed}.len-status{min-height:22px;font-size:.8rem;font-weight:700;color:var(--green);margin:10px 0 0}.len-result{margin-top:14px;display:grid;gap:10px}.len-answer{padding:13px;border:1px solid var(--line);border-radius:11px;background:#fbfffd}.len-answer h3{margin:0 0 6px;font-size:.85rem;color:var(--muted);font-weight:700}.len-answer .math{font:600 1.14rem/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere;white-space:pre-wrap}.len-steps{margin:8px 0 0;padding-left:22px;color:#365b4e;font-size:.88rem;line-height:1.7}.len-steps li{padding:2px 0}.len-tag{display:inline-block;font-size:.68rem;font-weight:900;color:var(--green);background:#e8f8ef;border:1px solid #ccebd9;border-radius:99px;padding:3px 8px;margin-bottom:8px}.len-mini{font-size:.77rem;color:var(--muted);line-height:1.55}.len-divider{height:1px;background:#e8f2ec;margin:15px 0}.len-file{display:block;width:100%;margin:10px 0;padding:12px;border:1px dashed #9bcdb9;border-radius:10px;background:#fbfffd}.len-preview{display:grid;gap:8px}.len-preview img{max-width:100%;max-height:300px;object-fit:contain;border:1px solid var(--line);border-radius:9px}.len-progress{width:100%;height:6px;border-radius:99px;background:#e6f4ec;overflow:hidden}.len-progress span{display:block;height:100%;width:0;background:var(--green2);transition:width .2s}.len-model-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.len-stat{padding:10px;background:#f7faf8;border:1px solid var(--line);border-radius:9px;min-width:0}.len-stat small{display:block;color:var(--muted);font-size:.69rem}.len-stat strong{display:block;font-size:.86rem;overflow-wrap:anywhere}.len-footer{text-align:center;padding:24px 4px;color:var(--muted);font-size:.78rem}@media(max-width:780px){.len-layout{grid-template-columns:1fr}.len-top{padding:13px 15px}.len-wrap{width:calc(100% - 20px);padding-top:13px}.len-panel{padding:13px}}
+
+/* LENR1 readability + responsive accessibility refinement */
+.len-hero h1{max-width:22ch;line-height:1.13;letter-spacing:-.025em}
+.len-hero p:last-child{font-size:1.02rem;line-height:1.78;color:#345d50;max-width:68ch}
+.len-wrap{width:min(1120px,calc(100% - 36px));padding-top:clamp(18px,3vw,32px)}
+.len-layout{gap:20px;margin-top:22px}
+.len-panel{padding:clamp(17px,2.4vw,25px);border-color:#b9dfd0;box-shadow:0 8px 26px rgba(6,90,70,.055)}
+.len-panel h2{font-size:1.12rem;line-height:1.4;margin-bottom:16px}
+.len-label{font-size:.9rem;line-height:1.5;margin-bottom:9px}
+.len-input{font-size:1.02rem;line-height:1.8;border-color:#a8d4c2;background:#fff;min-height:155px}
+.len-hint,.len-mini{font-size:.86rem;line-height:1.72;color:#3f6658}
+.len-actions{gap:10px}
+.len-btn{min-height:44px;padding:11px 16px;font-size:.9rem;transition:background .15s ease,border-color .15s ease,transform .15s ease}
+.len-btn:hover:not(:disabled){transform:translateY(-1px)}
+.len-status{font-size:.88rem;line-height:1.6;color:#086b53}
+.len-result{gap:14px}
+.len-answer{padding:clamp(14px,2vw,20px);background:#fcfffd;border-color:#c3e5d7}
+.len-answer h3{font-size:.9rem;line-height:1.5;color:#456b5c}
+.len-answer .math{font-size:clamp(1rem,1.8vw,1.2rem);line-height:1.85;color:#123e31}
+.len-steps{font-size:.92rem;line-height:1.85;color:#294f42;padding-left:25px}
+.len-steps li{padding:4px 0}
+.len-tag{font-size:.73rem;padding:5px 10px}
+.len-file{font:inherit;line-height:1.5;color:#214d3d}
+.len-model-meta{gap:10px}
+.len-stat{padding:13px;border-color:#c4e4d7}
+.len-stat small{font-size:.76rem;line-height:1.5}
+.len-stat strong{font-size:.94rem;line-height:1.5}
+:where(.len-top a,.len-btn,.len-input,.len-file):focus-visible{outline:3px solid #087c62;outline-offset:3px}
+@media(max-width:780px){
+ .len-wrap{width:calc(100% - 22px);padding-top:14px}
+ .len-hero{padding:22px}
+ .len-hero h1{font-size:clamp(1.9rem,8vw,2.7rem);line-height:1.15}
+ .len-layout{gap:13px;margin-top:14px}
+ .len-panel{padding:16px}
+ .len-input{min-height:135px;font-size:1rem}
+ .len-actions .len-btn{flex:1 1 auto}
+}
+@media(prefers-reduced-motion:reduce){
+ .len-btn{transition:none}
+}
+
 </style><script src="/lenr1/len1.js" defer></script><script src="/app-common.js" defer></script></head>
 <body><header class="len-top"><a class="len-brand" href="/">LOOUIS LAUNCHER</a><a class="len-back" href="/">← Toutes les applications</a></header><main class="len-wrap"><section class="len-hero"><p class="len-eyebrow">ASSISTANT DE MATHÉMATIQUES · LENR1</p><h1>Loouis Elovi Numeracy Reduction 1 <span style="color:#068266">(LENR1)</span></h1><p>Entre un ou plusieurs calculs. LENR1 normalise l’écriture mathématique, distingue chaque ligne, calcule et explique les étapes. Tu peux aussi importer une photo de ta feuille ou ton modèle local.</p></section>
 <div class="len-layout"><section class="len-panel"><h2>Résoudre un ou plusieurs calculs</h2><label class="len-label" for="expression">Tes calculs</label><textarea class="len-input" id="expression" spellcheck="false" placeholder="Exemple :&#10;3x² + 6x&#10;(x + 2)(x + 5)&#10;2^3 + 4 × 5"></textarea><p class="len-hint">Une ligne = un exercice indépendant. Les puissances ², ³ ou ⁴ sont converties en notation ^2, ^3 ou ^4. La multiplication peut s’écrire ×, * ou par juxtaposition.</p><div class="len-actions"><button class="len-btn" id="solveBtn" type="button">Résoudre les calculs</button><button class="len-btn secondary" id="exampleBtn" type="button">Insérer des exemples</button><button class="len-btn secondary" id="clearBtn" type="button">Effacer</button></div><p class="len-status" id="solveStatus" role="status" aria-live="polite"></p><div class="len-result" id="results" aria-live="polite"></div></section>
