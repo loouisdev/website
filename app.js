@@ -2,7 +2,7 @@
   'use strict';
   const apps = [
 { name:'LENR1 — Loouis Elovi Numeracy Reduction 1', category:'IA', description:'Résous des calculs avec les étapes détaillées, la reconnaissance des puissances, les exercices ligne par ligne et le scan de feuille.', href:'/lenr1/' },
-    { name:'LES1 — Loouis Elovi Snake 1', category:'IA', description:'Observe le modèle DQN Loouis Elovi Snake 1 jouer à Snake en temps réel.', href:'/les1/' },\n{ name:'LENR1 Trainer — Atelier de corrections', category:'IA', description:'Corrige les erreurs de factorisation et exporte des exemples validés pour constituer un dataset d’entraînement.', href:'/lenr1-trainer/' },
+    { name:'LES1 — Loouis Elovi Snake 1', category:'IA', description:'Observe le modèle DQN Loouis Elovi Snake 1 jouer à Snake en temps réel.', href:'/les1/' },\n
 { name:'LinaDevCSS', category:'Web Dev', description:'Découvre LinaDevCSS : une collection de créations et d’expérimentations autour du CSS.', href:'/linadevcss/' },
 { name:'TripCheck', category:'Voyage', description:'Vérifie ton voyage avant de partir : infos pays, météo, checklist, score de préparation et raccourcis vers les autres outils.', href:'/tripcheck/' },
 { name:'PackCheck', category:'Voyage', description:'Crée une checklist de valise adaptée à la durée et au type de voyage.', href:'/packcheck/' },
