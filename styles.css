@@ -737,3 +737,20 @@ h1 { max-width: 20ch; line-height: 1.12; letter-spacing: -.025em; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+
+/* AI-only homepage cards */
+.ai-card{display:flex;flex-direction:column;min-height:100%;padding:22px;border:1px solid var(--line,#d8e9e3);border-radius:20px;background:var(--surface,#fff);box-shadow:0 8px 26px rgba(13,59,48,.06);gap:14px}
+.ai-card .card-main{display:flex;align-items:center;gap:14px}
+.ai-card .app-copy{min-width:0}
+.ai-card-title{margin:5px 0 0;font-size:clamp(1.2rem,2vw,1.55rem);line-height:1.2;overflow-wrap:anywhere}
+.ai-card .app-description{font-size:1rem;line-height:1.7;color:var(--muted,#506d64);margin:0;flex:1}
+.ai-card .app-category{font-size:.72rem;letter-spacing:.08em;font-weight:800}
+.ai-open-button{display:flex;justify-content:center;align-items:center;gap:10px;width:100%;padding:13px 18px;border-radius:12px;background:var(--accent,#087e64);color:#fff;text-decoration:none;font-weight:800;transition:transform .18s ease,filter .18s ease}
+.ai-open-button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.ai-open-button:focus-visible{outline:3px solid #45c6a4;outline-offset:3px}
+.app-directory{padding:18px 22px;margin-top:22px;border-radius:16px;background:var(--surface,#fff);border:1px solid var(--line,#d8e9e3)}
+.app-directory h2{margin:0 0 8px;font-size:1.1rem}
+.app-directory p{margin:0;line-height:1.65;color:var(--muted,#506d64)}
+@media(max-width:600px){.ai-card{padding:17px}.ai-card .card-main{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){.ai-open-button{transition:none}.ai-open-button:hover{transform:none}}
