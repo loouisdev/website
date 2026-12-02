@@ -1,85 +1,8 @@
 (() => {
   'use strict';
   const apps = [
-{ name:'LENR1 — Loouis Elovi Numeracy Reduction 1', category:'IA', description:'Résous des calculs avec les étapes détaillées, la reconnaissance des puissances, les exercices ligne par ligne et le scan de feuille.', href:'/lenr1/' },
-    { name:'LES1 — Loouis Elovi Snake 1', category:'IA', description:'Observe le modèle DQN Loouis Elovi Snake 1 jouer à Snake en temps réel.', href:'/les1/' },\n
-{ name:'LinaDevCSS', category:'Web Dev', description:'Découvre LinaDevCSS : une collection de créations et d’expérimentations autour du CSS.', href:'/linadevcss/' },
-{ name:'TripCheck', category:'Voyage', description:'Vérifie ton voyage avant de partir : infos pays, météo, checklist, score de préparation et raccourcis vers les autres outils.', href:'/tripcheck/' },
-{ name:'PackCheck', category:'Voyage', description:'Crée une checklist de valise adaptée à la durée et au type de voyage.', href:'/packcheck/' },
-{ name:'FocusTimer', category:'Productivité', description:'Pomodoro simple avec sessions 25/50 minutes, pauses et historique local.', href:'/focustimer/' },
-{ name:'TaskFlow', category:'Productivité', description:'Todo list avec priorité, deadline et statut À faire / En cours / Fait.', href:'/taskflow/' },
-{ name:'DayPlan', category:'Productivité', description:'Ajoute tes tâches et leur durée, puis génère automatiquement le planning de ta journée.', href:'/dayplan/' },
-{ name:'HabitCheck', category:'Productivité', description:'Habitudes quotidiennes à cocher avec séries de jours et sauvegarde locale.', href:'/habitcheck/' },
-{ name:'WeekPlan', category:'Productivité', description:'Organise ta semaine avec des objectifs par jour et suis ce qui est terminé.', href:'/weekplan/' },
-{ name:'PaceCalc', category:'Sport', description:'Calcule allure/km, vitesse, chrono final et passages sur piste pour les distances d’athlétisme.', href:'/pacecalc/' },
-{ name:'SplitCheck', category:'Sport', description:'Calcule automatiquement les temps de passage tous les 100, 200, 400 m ou 1 km.', href:'/splitcheck/' },
-{ name:'RacePlan', category:'Sport', description:'Prépare une stratégie de course avec chrono cible, allure, départ et final.', href:'/raceplan/' },
-{ name:'TrackTimer', category:'Sport', description:'Chronomètre piste avec tours, splits, temps cumulés et meilleur tour.', href:'/tracktimer/' },
-{ name:'TrainingCheck', category:'Sport', description:'Checklist avant entraînement selon le type de séance : piste, footing, haies, sauts ou renforcement.', href:'/trainingcheck/' },
-{ name:'MeetCheck', category:'Sport', description:'Checklist compétition avec dossard, licence, pointes, chambre d’appel et timeline avant le départ.', href:'/meetcheck/' },
-{ name:'WarmUp', category:'Sport', description:'Construit un échauffement selon la discipline et le temps disponible.', href:'/warmup/' },
-{ name:'RecoveryCheck', category:'Sport', description:'Checklist de récupération après entraînement ou compétition : hydratation, repas, mobilité et sommeil.', href:'/recoverycheck/' },
-{ name:'GroceryCheck', category:'Maison', description:'Liste de courses avec catégories, quantités et suivi des articles déjà achetés.', href:'/grocerycheck/' },
-{ name:'FridgeCheck', category:'Maison', description:'Inventaire du frigo et des placards avec dates saisies et priorités d’utilisation.', href:'/fridgecheck/' },
-{ name:'CleanPlan', category:'Maison', description:'Génère un plan de ménage selon les pièces, le niveau et le temps disponible.', href:'/cleanplan/' },
-{ name:'Boîte à idées', category:'Communauté', description:'Propose des améliorations pour Loouis Launcher et vote pour les idées de la communauté, sans inscription.', href:'/ideas/' },
-{ name:'ScamRadar', category:'Communauté', description:'Consulte et partage des signalements communautaires de sites et messages suspects.', href:'/scamradar/' },
-{ name:'StatusBoard', category:'Communauté', description:'Découvre les états de fonctionnement rapportés par la communauté pour les services en ligne.', href:'/statusboard/' },
-{ name:'FreeAlternatives', category:'Communauté', description:'Trouve des alternatives gratuites, freemium et open source aux logiciels payants.', href:'/freealternatives/' },
-  { name:'QRStudio', category:'Outils', description:'Crée des QR codes à partir d’un lien ou d’un texte.', href:'/qrstudio/' },
-  { name:'JSONCheck', category:'Développement', description:'Formate et valide du JSON directement dans ton navigateur.', href:'/jsoncheck/' },
-  { name:'ConvertCheck', category:'Outils', description:'Convertis rapidement les distances, poids, températures et volumes.', href:'/convertcheck/' },
-  { name:'PasswordForge', category:'Outils', description:'Génère un mot de passe robuste sans jamais l’enregistrer.', href:'/passwordforge/' },
-  { name:'TextCheck', category:'Outils', description:'Compte les mots et caractères, nettoie et transforme tes textes.', href:'/textcheck/' },
-  { name:'ColorStudio', category:'Web Dev', description:'Compose des palettes et récupère les codes HEX, RGB et HSL.', href:'/colorstudio/' },
-  { name:'ImageLab', category:'Création', description:'Compresse, redimensionne et convertis tes images localement.', href:'/imagelab/' },
-  { name:'MarkdownView', category:'Développement', description:'Écris du Markdown et prévisualise le rendu instantanément.', href:'/markdownview/' },
-  { name:'GradientMaker', category:'Web Dev', description:'Crée un dégradé et copie le CSS prêt à utiliser.', href:'/gradientmaker/' },
-  { name:'ResponsiveCheck', category:'Développement', description:'Teste l’affichage d’une page à différentes tailles d’écran.', href:'/responsivecheck/' },
-  { name:'QuickTimer', category:'Productivité', description:'Lance un minuteur ou un chronomètre sans historique.', href:'/quicktimer/' },
-  { name:'PriceCalc', category:'Outils', description:'Calcule la TVA, les réductions, les marges et les prix TTC.', href:'/pricecalc/' },
-  { name:'ContrastCheck', category:'Web Dev', description:'Vérifie le contraste entre deux couleurs selon les critères WCAG.', href:'/contrastcheck/' },
-  { name:'MultiTimer', category:'Productivité', description:'Lance plusieurs minuteurs indépendants en même temps.', href:'/multitimer/' },
-  { name:'DateDiff', category:'Outils', description:'Calcule l’écart entre deux dates en jours, semaines, mois et années.', href:'/datediff/' },
-  { name:'RandomPick', category:'Outils', description:'Tire au sort un élément dans ta liste, sans répétition ou avec répétition.', href:'/randompick/' },
-  { name:'PercentCheck', category:'Outils', description:'Calcule un pourcentage, une évolution, une remise ou une proportion.', href:'/percentcheck/' },
-  { name:'TimeZone', category:'Outils', description:'Compare l’heure actuelle dans plusieurs villes du monde.', href:'/timezone/' },
-  { name:'FaviconMaker', category:'Création', description:'Crée un favicon à partir d’un texte ou d’un emoji et exporte-le en PNG.', href:'/faviconmaker/' },
-  { name:'ShadowMaker', category:'Web Dev', description:'Compose une ombre CSS avec aperçu en direct et code à copier.', href:'/shadowmaker/' },
-  { name:'FontPair', category:'Web Dev', description:'Teste des associations de polices système sur un aperçu de page.', href:'/fontpair/' },
-  { name:'PaceCompare', category:'Sport', description:'Compare deux performances de course avec allure et vitesse moyenne.', href:'/pacecompare/' },
-  { name:'ReactionTest', category:'Jeu', description:'Mesure ton temps de réaction avec un test simple et immédiat.', href:'/reactiontest/' },
-  { name:'YesOrNo', category:'Loisir', description:'Obtiens une réponse aléatoire pour trancher une petite décision.', href:'/yesorno/' },
-  { name:'TypingTest', category:'Jeu', description:'Teste ta vitesse de frappe en mots par minute et ta précision.', href:'/typingtest/' },
-  { name:'NoiseMixer', category:'Bien-être', description:'Mélange des sons de bruit blanc, rose et brun générés dans le navigateur.', href:'/noisemixer/' },
-  { name:'VATCheck', category:'Outils', description:'Calcule la TVA, le montant hors taxe et le prix toutes taxes comprises.', href:'/vatcheck/' },
-  { name:'QRScanner', category:'Outils', description:'Décode un QR code depuis une image directement dans ton navigateur.', href:'/qrscanner/' },
-  { name:'FileSize', category:'Outils', description:'Convertis une taille de fichier entre octets, Ko, Mo, Go et To.', href:'/filesize/' },
-  { name:'PasswordCheck', category:'Sécurité', description:'Évalue la robustesse d’un mot de passe localement, sans l’envoyer ni le sauvegarder.', href:'/passwordcheck/' },
-  { name:'RadiusMaker', category:'Web Dev', description:'Crée un border-radius CSS personnalisé avec aperçu et code à copier.', href:'/radiusmaker/' },
-  { name:'TicTacToe', category:'Jeu', description:'Joue au morpion contre un adversaire contrôlé par l’ordinateur.', href:'/tictactoe/' },
-  { name:'FlashCards', category:'Productivité', description:'Crée des cartes de révision temporaires et révise-les dans cette page.', href:'/flashcards/' },
-  { name:'KeyTrainer', category:'Jeu', description:'Entraîne-toi à taper un texte et mesure ta vitesse ainsi que ta précision.', href:'/keytrainer/' },
-  { name:'WorkoutRandom', category:'Sport', description:'Génère une séance aléatoire selon le temps disponible et le type d’entraînement.', href:'/workoutrandom/' },
-  { name:'FlexboxStudio', category:'Web Dev', description:'Configure Flexbox et visualise l’alignement des éléments.', href:'/flexboxstudio/' },
-  { name:'GridMaker', category:'Web Dev', description:'Construis une grille CSS et récupère les propriétés prêtes à copier.', href:'/gridmaker/' },
-  { name:'AnimationStudio', category:'Web Dev', description:'Crée une animation CSS avec durée, répétition et aperçu.', href:'/animationstudio/' },
-  { name:'GlassMaker', category:'Web Dev', description:'Génère un effet glassmorphism personnalisable.', href:'/glassmaker/' },
-  { name:'NeoMaker', category:'Web Dev', description:'Compose un effet neumorphism clair ou sombre.', href:'/neomaker/' },
-  { name:'ButtonStudio', category:'Web Dev', description:'Personnalise un bouton et copie son CSS.', href:'/buttonstudio/' },
-  { name:'TextEffect', category:'Web Dev', description:'Crée des effets de texte avec ombre, espacement et transformation.', href:'/texteffect/' },
-  { name:'BlobMaker', category:'Web Dev', description:'Crée une forme organique avec border-radius et exporte le CSS.', href:'/blobmaker/' },
-  { name:'ClipPathStudio', category:'Web Dev', description:'Génère des formes CSS avec clip-path.', href:'/clippathstudio/' },
-  { name:'TransformLab', category:'Web Dev', description:'Teste rotate, scale, skew et translate en direct.', href:'/transformlab/' },
-  { name:'LoaderMaker', category:'Web Dev', description:'Crée un loader CSS animé et copie son code.', href:'/loadermaker/' },
-  { name:'TooltipMaker', category:'Web Dev', description:'Personnalise une infobulle CSS avec sa position.', href:'/tooltipmaker/' },
-  { name:'ClampCalc', category:'Web Dev', description:'Calcule une valeur fluide avec CSS clamp().', href:'/clampcalc/' },
-  { name:'PatternMaker', category:'Web Dev', description:'Compose des motifs CSS avec repeating gradients.', href:'/patternmaker/' },
-  { name:'CursorStudio', category:'Web Dev', description:'Teste les curseurs CSS et copie la propriété cursor.', href:'/cursorstudio/' },
-  { name:'ComponentCSS', category:'Web Dev', description:'Génère le style CSS d’une carte composant réutilisable.', href:'/componentcss/' },
-  { name:'FilterStudio', category:'Web Dev', description:'Combine les filtres CSS et observe le rendu.', href:'/filterstudio/' },
-  { name:'3DCardMaker', category:'Web Dev', description:'Crée une carte 3D avec perspective et rotations.', href:'/3dcardmaker/' },
-  { name:'ScrollbarMaker', category:'Web Dev', description:'Personnalise une scrollbar avec les pseudo-éléments CSS.', href:'/scrollbarmaker/' }
+    { name:'LENR1', category:'IA', description:'Assistant de calcul algébrique : développe et factorise les expressions, affiche les étapes et peut lire une feuille par OCR.', href:'/lenr1/' },
+    { name:'LES1', category:'IA', description:'Modèle neuronal DQN qui apprend à jouer à Snake et visualise ses décisions en direct.', href:'/les1/' }
   ];
 
   const grid = document.querySelector('#appGrid');
@@ -167,7 +90,7 @@
       const action = app.href
         ? `<a class="open-app" href="${escapeHtml(app.href)}" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir ${escapeHtml(app.name)}">${escapeHtml(app.name)}</a>`
         : '<span class="project-coming-soon">Bientôt disponible</span>';
-      return `<article class="app-card${isProject ? ' app-card-project' : ''}${app.devExternal ? ' app-card-external' : ''}"><div class="card-main">${iconMarkup(app)}<div class="app-copy"><p class="app-category">${escapeHtml(app.category)}</p>${projectBadges}</div>${action}</div><p class="app-description">${escapeHtml(app.description)}</p></article>`;
+      return `<article class="app-card ai-card"><div class="card-main">${iconMarkup(app)}<div class="app-copy"><p class="app-category">INTELLIGENCE ARTIFICIELLE</p><h2 class="ai-card-title">${escapeHtml(app.name)}</h2></div></div><p class="app-description">${escapeHtml(app.description)}</p><a class="open-app ai-open-button" href="${escapeHtml(app.href)}" aria-label="Accéder à ${escapeHtml(app.name)}">Accéder à l’IA <span aria-hidden="true">→</span></a></article>`;
     }).join('');
     empty.hidden = visible.length !== 0;
     appCount.textContent = `${visible.length} ${visible.length > 1 ? 'applications' : 'application'}`;
