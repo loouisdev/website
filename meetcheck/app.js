@@ -8,12 +8,14 @@
     const number=(id,fallback,min,max)=>{const raw=$(id)?.value;const value=raw===''||raw==null?fallback:Number(raw);return Number.isFinite(value)?Math.min(max,Math.max(min,Math.round(value))):fallback};
     const travel=number('#travelDuration',30,0,600);
     const buffer=number('#travelBuffer',15,0,180);
-    const arrivalLead=number('#arrivalLead',120,15,360);
+    const arrivalLead=number('#arrivalLead',120,45,360);
     const format=value=>{const day=Math.floor(value/1440),minute=((value%1440)+1440)%1440;const clock=String(Math.floor(minute/60)).padStart(2,'0')+':'+String(minute%60).padStart(2,'0');return clock+(day<0?' · veille':day>0?' · lendemain':'')};
+    const warmupDuration=Math.min(40,Math.max(10,arrivalLead-35));
+    const warmupStart=startMinutes-35-warmupDuration;
     const steps=[
       [startMinutes-arrivalLead-travel-buffer,'Départ de la maison'],
       [startMinutes-arrivalLead,'Arrivée au stade'],
-      [startMinutes-75,'Début de l’échauffement'],
+      [warmupStart,'Début de l’échauffement'],
       [startMinutes-35,'Derniers préparatifs / pointes'],
       [startMinutes-20,'Chambre d’appel'],
       [startMinutes,'Début de l’épreuve']
