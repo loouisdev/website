@@ -67,7 +67,7 @@
     ];
     const formatTime=value=>{const day=Math.floor(value/1440),mins=((value%1440)+1440)%1440;const clock=String(Math.floor(mins/60)).padStart(2,'0')+':'+String(mins%60).padStart(2,'0');return clock+(day<0?' · veille':day>0?' · lendemain':'')};
     const midAds=Math.floor((tasks.length-1)/5);
-    const height=1250+tasks.length*72+midAds*112+schedule.length*62+(noteText?105:0);
+    const height=1340+tasks.length*66+midAds*106+(noteText?100:0);
     const canvas=document.createElement('canvas');
     canvas.width=1440;
     canvas.height=height;
