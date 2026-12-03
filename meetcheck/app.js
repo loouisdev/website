@@ -26,18 +26,51 @@
   }
   function render(){let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch{}const root=$('#list');root.replaceChildren();items.forEach(text=>{const label=document.createElement('label');label.className=`sport-check${saved[text]?' done':''}`;const input=document.createElement('input');input.type='checkbox';input.dataset.name=text;input.checked=!!saved[text];const span=document.createElement('span'),strong=document.createElement('strong');strong.textContent=text;span.append(strong);label.append(input,span);root.append(label)});const boxes=[...root.querySelectorAll('input')],done=boxes.filter(x=>x.checked).length;$('#count').textContent=`${done}/${boxes.length}`;$('#bar').style.width=`${boxes.length?done/boxes.length*100:0}%`;timeline()}
 
+  const coachKey='meetcheck:coach-items:v1';
+  let coachItems=[];
+  function saveCoachItems(){
+    try{localStorage.setItem(coachKey,JSON.stringify(coachItems))}catch(error){console.warn('Sauvegarde de la checklist coach impossible.',error)}
+  }
+  function renderCoachItems(){
+    const root=$('#coachChecklistEditor');
+    if(!root)return;
+    root.replaceChildren();
+    const included=coachItems.filter(item=>item.included).length;
+    $('#coachItemCount').textContent=included+' / '+coachItems.length+' éléments';
+    coachItems.forEach((item,index)=>{
+      const row=document.createElement('div');row.className='coach-editor-row';
+      const enabled=document.createElement('input');enabled.type='checkbox';enabled.checked=!!item.included;enabled.setAttribute('aria-label','Inclure cet élément dans le PNG');
+      enabled.addEventListener('change',()=>{item.included=enabled.checked;saveCoachItems();$('#coachItemCount').textContent=coachItems.filter(entry=>entry.included).length+' / '+coachItems.length+' éléments'});
+      const label=document.createElement('input');label.type='text';label.maxLength=100;label.value=item.label;label.setAttribute('aria-label','Modifier le texte de la consigne');
+      label.addEventListener('input',()=>{item.label=label.value;saveCoachItems()});
+      const remove=document.createElement('button');remove.type='button';remove.className='coach-remove-item';remove.textContent='×';remove.title='Supprimer cette consigne';remove.setAttribute('aria-label','Supprimer '+item.label);
+      remove.addEventListener('click',()=>{coachItems.splice(index,1);saveCoachItems();renderCoachItems()});
+      row.append(enabled,label,remove);root.append(row);
+    });
+  }
+  function resetCoachItems(){
+    coachItems=items.map(label=>({label,included:true}));
+    saveCoachItems();renderCoachItems();
+  }
   function buildChecklist(){
     items=[...common,...(extra[$('#discipline').value]||[]),...(extras[$('#discipline').value]||[])];
-    render();
+    render();resetCoachItems();
+  }
+  function addCoachItem(){
+    const field=$('#coachNewItem'),label=field.value.trim();
+    if(!label){$('#exportStatus').textContent='Écris une consigne avant de l’ajouter.';field.focus();return}
+    if(coachItems.length>=80){$('#exportStatus').textContent='La checklist peut contenir au maximum 80 éléments.';return}
+    coachItems.push({label,included:true});field.value='';saveCoachItems();renderCoachItems();$('#exportStatus').textContent='Consigne ajoutée à la checklist du coach.';
   }
   function readChecklistState(){
     try{return JSON.parse(localStorage.getItem(key)||'{}')}catch{return {}}
   }
   function exportChecklistPng(){
-    if(!items.length){$('#exportStatus').textContent='Prépare d’abord une compétition.';return}
+    const tasks=coachItems.filter(item=>item.included&&item.label.trim()).map(item=>({label:item.label.trim()}));
+    if(!tasks.length){$('#exportStatus').textContent='Sélectionne au moins un élément dans la checklist du coach.';return}
     const saved=readChecklistState();
     const keepChecked=$('#includeChecked').checked;
-    const tasks=items.map(label=>({label,checked:keepChecked&&!!saved[label]}));
+    tasks.forEach(task=>{task.checked=keepChecked&&!!saved[task.label]});
     const done=tasks.filter(task=>task.checked).length;
     const disciplineLabels={sprint:'Sprint',middle:'Demi-fond',distance:'Fond',hurdles:'Haies',jumps:'Sauts'};
     const discipline=disciplineLabels[$('#discipline').value]||'Athlétisme';
@@ -66,11 +99,9 @@
       [startMinutes,'Début de l’épreuve']
     ];
     const formatTime=value=>{const day=Math.floor(value/1440),mins=((value%1440)+1440)%1440;const clock=String(Math.floor(mins/60)).padStart(2,'0')+':'+String(mins%60).padStart(2,'0');return clock+(day<0?' · veille':day>0?' · lendemain':'')};
-    const midAds=Math.floor((tasks.length-1)/5);
-    const height=1340+tasks.length*66+midAds*106+(noteText?100:0);
+    const height=1200+tasks.length*66+(noteText?100:0);
     const canvas=document.createElement('canvas');
-    canvas.width=1440;
-    canvas.height=height;
+    canvas.width=1440;canvas.height=height;
     const ctx=canvas.getContext('2d');
     if(!ctx)throw new Error('Le navigateur ne permet pas de créer une image.');
     const round=(x,y,w,h,r,fill,stroke)=>{
@@ -79,45 +110,32 @@
       if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke()}
     };
     const drawText=(value,x,y,size,color,weight='400',align='left')=>{
-      ctx.font=weight+' '+size+'px Arial, sans-serif';ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='alphabetic';ctx.fillText(String(value),x,y);
+      ctx.font=weight+' '+size+'px Inter, "Segoe UI", Roboto, Arial, sans-serif';ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='alphabetic';ctx.fillText(String(value),x,y);
     };
     const fit=(value,max,size,weight='400')=>{
-      ctx.font=weight+' '+size+'px Arial, sans-serif';let text=String(value||'—');
+      ctx.font=weight+' '+size+'px Inter, "Segoe UI", Roboto, Arial, sans-serif';let text=String(value||'—');
       while(text.length>1&&ctx.measureText(text).width>max)text=text.slice(0,-2)+'…';
       return text;
     };
     const wrap=(value,x,y,max,size,color,weight='400',lineHeight=size*1.35,maxLines=3)=>{
-      ctx.font=weight+' '+size+'px Arial, sans-serif';ctx.fillStyle=color;ctx.textAlign='left';ctx.textBaseline='alphabetic';
+      ctx.font=weight+' '+size+'px Inter, "Segoe UI", Roboto, Arial, sans-serif';ctx.fillStyle=color;ctx.textAlign='left';ctx.textBaseline='alphabetic';
       const words=String(value||'').split(/\s+/);let line='',lines=0;
       for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>max&&line){ctx.fillText(line,x,y+lines*lineHeight);lines++;line=word;if(lines>=maxLines-1)break}else line=test}
       const shown=lines>=maxLines-1&&words.length>0?fit(line+'…',max,size,weight):line;
       if(shown)ctx.fillText(shown,x,y+lines*lineHeight);
       return y+(lines+1)*lineHeight;
     };
-    const drawAd=(y,index)=>{
-      const variants=[
-        ['Des outils gratuits pour préparer tes entraînements et tes compétitions.','PACECalc · RacePlan · TrackTimer'],
-        ['Gagne du temps avec les applications gratuites Loouis Launcher.','Organisation · Sport · Productivité'],
-        ['Retrouve des outils pratiques pour le sport et le quotidien.','Découvre les applications sur loouis.xyz']
-      ];
-      const variant=variants[index%variants.length];
-      round(88,y,1264,88,16,'#eaf3ff','#c8dcf8');
-      round(108,y+17,112,25,7,'#0b63f6');
-      drawText('PUBLICITÉ',164,y+35,15,'#ffffff','700','center');
-      drawText('LOOUIS LAUNCHER',244,y+33,17,'#10213b','700');
-      drawText(variant[0],244,y+59,18,'#40536d','400');
-      drawText(variant[1],1318,y+50,16,'#0b63f6','700','right');
-      drawText('loouis.xyz',1318,y+72,14,'#68778c','700','right');
-    };
-    ctx.fillStyle='#edf3f9';ctx.fillRect(0,0,canvas.width,canvas.height);
-    round(36,36,1368,height-72,28,'#ffffff','#dbe6f5');
-    drawText('LOOUIS LAUNCHER  /  MEETCHECK',88,105,19,'#0b63f6','700');
-    drawText('Plan de compétition',88,172,54,'#10213b','700');
-    drawText('Checklist personnalisée · Athlétisme',90,210,22,'#68778c','400');
-    drawAd(244,0);
-    let y=370;
-    round(88,y,1264,214,18,'#f8fbff','#dbe6f5');
-    drawText('INFORMATIONS DE LA COMPÉTITION',116,y+39,15,'#0b63f6','700');
+    const colors={bg:'#f6f9fe',white:'#ffffff',ink:'#10213b',muted:'#68778c',blue:'#0b63f6',line:'#dbe6f5',pale:'#edf4ff',soft:'#f8fbff'};
+    ctx.fillStyle=colors.bg;ctx.fillRect(0,0,canvas.width,canvas.height);
+    round(36,36,1368,height-72,24,colors.white,colors.line);
+    drawText('Meet',88,105,34,colors.ink,'700');
+    drawText('Check',170,105,34,colors.blue,'700');
+    drawText('ATHLÉTISME  ·  COMPÉTITION',88,146,14,colors.blue,'700');
+    drawText('Plan de compétition',88,204,52,colors.ink,'700');
+    drawText('Checklist personnalisée pour le jour J',90,241,21,colors.muted,'400');
+    let y=274;
+    round(88,y,1264,214,18,colors.soft,colors.line);
+    drawText('INFORMATIONS DE LA COMPÉTITION',116,y+39,15,colors.blue,'700');
     const fields=[
       ['ATHLÈTE',athlete],['COACH',coach||'—'],
       ['CLUB / ÉQUIPE',team||'—'],['COMPÉTITION',competition],
@@ -126,37 +144,35 @@
     ];
     fields.forEach((field,index)=>{
       const col=index%2,row=Math.floor(index/2),x=116+col*610,fy=y+83+row*36;
-      drawText(field[0],x,fy,12,'#68778c','700');
-      drawText(fit(field[1],510,18,'700'),x+174,fy,18,'#10213b','700');
+      drawText(field[0],x,fy,12,colors.muted,'700');
+      drawText(fit(field[1],510,18,'700'),x+174,fy,18,colors.ink,'700');
     });
     y+=250;
-    drawText('CHECKLIST À PRÉPARER',88,y,18,'#0b63f6','700');
-    drawText(done+'/'+tasks.length+' éléments cochés',1350,y,16,'#68778c','700','right');
+    drawText('CHECKLIST À PRÉPARER',88,y,18,colors.blue,'700');
+    drawText(done+'/'+tasks.length+' éléments cochés',1350,y,16,colors.muted,'700','right');
     y+=27;
     round(88,y,1264,9,5,'#e8eef8');
-    if(done){round(88,y,1264*done/tasks.length,9,5,'#0b63f6')}
+    if(done)round(88,y,1264*done/tasks.length,9,5,colors.blue);
     y+=28;
-    let adIndex=1;
-    tasks.forEach((task,index)=>{
-      round(88,y,1264,56,12,'#ffffff','#e3eaf3');
-      round(108,y+14,28,28,6,task.checked?'#0b63f6':'#ffffff',task.checked?'#0b63f6':'#9aabc0');
-      if(task.checked){ctx.strokeStyle='#ffffff';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(115,y+28);ctx.lineTo(122,y+34);ctx.lineTo(131,y+21);ctx.stroke()}
-      drawText(fit(task.label,1150,20,'600'),157,y+36,20,'#10213b','600');
+    tasks.forEach(task=>{
+      round(88,y,1264,56,12,colors.white,colors.line);
+      round(108,y+14,28,28,6,task.checked?colors.blue:colors.white,task.checked?colors.blue:'#9aabc0');
+      if(task.checked){ctx.strokeStyle=colors.white;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(115,y+28);ctx.lineTo(122,y+34);ctx.lineTo(131,y+21);ctx.stroke()}
+      drawText(fit(task.label,1150,20,'600'),157,y+36,20,colors.ink,'600');
       y+=66;
-      if((index+1)%5===0&&index<tasks.length-1){drawAd(y,adIndex++);y+=106}
     });
     y+=22;
-    drawText('PLANNING DU JOUR J',88,y,18,'#0b63f6','700');
+    drawText('PLANNING DU JOUR J',88,y,18,colors.blue,'700');
     y+=22;
-    round(88,y,1264,schedule.length*52+28,16,'#f8fbff','#dbe6f5');
+    round(88,y,1264,schedule.length*52+28,16,colors.soft,colors.line);
     schedule.forEach((step,index)=>{
       const sy=y+36+index*52;
       if(index>0){ctx.strokeStyle='#e3eaf3';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(112,sy-19);ctx.lineTo(1320,sy-19);ctx.stroke()}
-      drawText(formatTime(step[0]),118,sy+4,20,'#0b63f6','700');
-      drawText(step[1],280,sy+4,19,'#10213b','600');
+      drawText(formatTime(step[0]),118,sy+4,20,colors.blue,'700');
+      drawText(step[1],280,sy+4,19,colors.ink,'600');
     });
     y+=schedule.length*52+58;
-    drawText('Trajet : '+travel+' min  ·  Marge : '+buffer+' min  ·  Arrivée au stade : '+arrivalLead+' min avant l’épreuve',112,y,15,'#68778c','400');
+    drawText('Trajet : '+travel+' min  ·  Marge : '+buffer+' min  ·  Arrivée au stade : '+arrivalLead+' min avant l’épreuve',112,y,15,colors.muted,'400');
     y+=44;
     if(noteText){
       round(88,y,1264,76,14,'#fffaf0','#f0dfb8');
@@ -164,10 +180,11 @@
       wrap(noteText,112,y+53,1200,17,'#574525','400',22,2);
       y+=98;
     }
-    drawAd(y,adIndex);
-    y+=122;
-    drawText('Généré avec MeetCheck · Loouis Launcher',88,y,16,'#68778c','700');
-    drawText('loouis.xyz/meetcheck',1350,y,16,'#0b63f6','700','right');
+    round(88,y,1264,88,16,colors.pale,'#cfe0fb');
+    drawText('Créé avec MeetCheck',116,y+37,21,colors.ink,'700');
+    drawText('→',380,y+37,22,colors.blue,'700');
+    drawText('loouis.xyz/meetcheck',418,y+37,21,colors.blue,'700');
+    drawText('Checklist de compétition · Loouis Launcher',116,y+65,14,colors.muted,'400');
     const slug=(athlete+'-'+competition).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,70)||'competition';
     const button=$('#exportPng');
     button.disabled=true;button.textContent='Création du PNG…';
@@ -181,5 +198,7 @@
       $('#exportStatus').textContent='PNG créé : tu peux maintenant l’envoyer à ton athlète.';
     },'image/png');
   }
-    $('#build').onclick=buildChecklist;$('#previewCoach').onclick=buildChecklist;$('#discipline').addEventListener('change',buildChecklist);$('#exportPng').addEventListener('click',()=>{try{exportChecklistPng()}catch(error){console.error('Export MeetCheck impossible :',error);$('#exportStatus').textContent='Une erreur a empêché la création du PNG.'}});['#startTime','#travelDuration','#travelBuffer','#arrivalLead'].forEach(selector=>$(selector).addEventListener('input',timeline));document.addEventListener('change',e=>{if(!e.target.matches('.sport-check input'))return;let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch{}saved[e.target.dataset.name]=e.target.checked;localStorage.setItem(key,JSON.stringify(saved));render()});items=[...common,...extra.middle,...extras.middle];render();
+    $('#build').onclick=buildChecklist;$('#previewCoach').onclick=buildChecklist;$('#discipline').addEventListener('change',buildChecklist);$('#coachAddItem').addEventListener('click',addCoachItem);$('#coachNewItem').addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();addCoachItem()}});$('#exportPng').addEventListener('click',()=>{try{exportChecklistPng()}catch(error){console.error('Export MeetCheck impossible :',error);$('#exportStatus').textContent='Une erreur a empêché la création du PNG.'}});['#startTime','#travelDuration','#travelBuffer','#arrivalLead'].forEach(selector=>$(selector).addEventListener('input',timeline));document.addEventListener('change',e=>{if(!e.target.matches('.sport-check input'))return;let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch{}saved[e.target.dataset.name]=e.target.checked;localStorage.setItem(key,JSON.stringify(saved));render()});items=[...common,...extra.middle,...extras.middle];render();
+  try{const stored=JSON.parse(localStorage.getItem(coachKey)||'null');coachItems=Array.isArray(stored)?stored.filter(item=>item&&typeof item.label==='string').slice(0,80).map(item=>({label:item.label.slice(0,100),included:item.included!==false})):items.map(label=>({label,included:true}))}catch{coachItems=items.map(label=>({label,included:true}))}
+  renderCoachItems();
 })();
