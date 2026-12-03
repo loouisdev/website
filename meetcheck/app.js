@@ -6,14 +6,11 @@
     if(timeParts.length!==2||timeParts.some(n=>!Number.isFinite(n))){$('#timeline').textContent='Renseigne une heure d’épreuve valide.';return}
     const startMinutes=timeParts[0]*60+timeParts[1];
     const number=(id,fallback,min,max)=>{const raw=$(id)?.value;const value=raw===''||raw==null?fallback:Number(raw);return Number.isFinite(value)?Math.min(max,Math.max(min,Math.round(value))):fallback};
-    const travel=number('#travelDuration',30,0,600);
-    const buffer=number('#travelBuffer',15,0,180);
     const arrivalLead=number('#arrivalLead',120,45,360);
     const format=value=>{const day=Math.floor(value/1440),minute=((value%1440)+1440)%1440;const clock=String(Math.floor(minute/60)).padStart(2,'0')+':'+String(minute%60).padStart(2,'0');return clock+(day<0?' · veille':day>0?' · lendemain':'')};
     const warmupDuration=Math.min(40,Math.max(10,arrivalLead-35));
     const warmupStart=startMinutes-35-warmupDuration;
     const steps=[
-      [startMinutes-arrivalLead-travel-buffer,'Départ de la maison'],
       [startMinutes-arrivalLead,'Arrivée au stade'],
       [warmupStart,'Début de l’échauffement'],
       [startMinutes-35,'Derniers préparatifs / pointes'],
@@ -21,8 +18,8 @@
       [startMinutes,'Début de l’épreuve']
     ];
     const root=$('#timeline');root.replaceChildren();
-    steps.forEach(([minute,label],index)=>{const row=document.createElement('div');row.className='plan-step';if(index===0)row.classList.add('plan-step-departure');const time=document.createElement('b'),text=document.createElement('span');time.textContent=format(minute);text.textContent=label;row.append(time,text);root.append(row)});
-    const note=document.createElement('p');note.className='muted';note.style.cssText='font-size:12px;line-height:1.5;margin:12px 0 0';note.textContent='Calcul : arrivée '+arrivalLead+' min avant l’épreuve · trajet '+travel+' min · marge de sécurité '+buffer+' min. Les horaires d’échauffement sont des repères à adapter aux consignes de l’organisateur et de ton entraîneur.';root.append(note);
+    steps.forEach(([minute,label],index)=>{const row=document.createElement('div');row.className='plan-step';const time=document.createElement('b'),text=document.createElement('span');time.textContent=format(minute);text.textContent=label;row.append(time,text);root.append(row)});
+    const note=document.createElement('p');note.className='muted';note.style.cssText='font-size:12px;line-height:1.5;margin:12px 0 0';note.textContent='Arrivée au stade '+arrivalLead+' min avant l’épreuve. Les horaires d’échauffement sont des repères à adapter aux consignes de l’organisateur et de ton entraîneur.';root.append(note);
   }
   function render(){let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch{}const root=$('#list');root.replaceChildren();items.forEach(text=>{const label=document.createElement('label');label.className=`sport-check${saved[text]?' done':''}`;const input=document.createElement('input');input.type='checkbox';input.dataset.name=text;input.checked=!!saved[text];const span=document.createElement('span'),strong=document.createElement('strong');strong.textContent=text;span.append(strong);label.append(input,span);root.append(label)});const boxes=[...root.querySelectorAll('input')],done=boxes.filter(x=>x.checked).length;$('#count').textContent=`${done}/${boxes.length}`;$('#bar').style.width=`${boxes.length?done/boxes.length*100:0}%`;timeline()}
 
@@ -86,12 +83,9 @@
     const [hour,minute]=startTime.split(':').map(Number);
     const startMinutes=hour*60+minute;
     const number=(id,fallback,min,max)=>{const raw=$(id)?.value;const value=raw===''||raw==null?fallback:Number(raw);return Number.isFinite(value)?Math.min(max,Math.max(min,Math.round(value))):fallback};
-    const travel=number('#travelDuration',30,0,600);
-    const buffer=number('#travelBuffer',15,0,180);
     const arrivalLead=number('#arrivalLead',120,45,360);
     const warmupDuration=Math.min(40,Math.max(10,arrivalLead-35));
     const schedule=[
-      [startMinutes-arrivalLead-travel-buffer,'Départ de la maison'],
       [startMinutes-arrivalLead,'Arrivée au stade'],
       [startMinutes-35-warmupDuration,'Début de l’échauffement'],
       [startMinutes-35,'Derniers préparatifs / pointes'],
@@ -110,7 +104,7 @@
       if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke()}
     };
     const drawText=(value,x,y,size,color,weight='400',align='left')=>{
-      ctx.font=weight+' '+size+'px Inter, "Segoe UI", Roboto, Arial, sans-serif';ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='alphabetic';ctx.fillText(String(value),x,y);
+      ctx.font=weight+' '+size+'px '+(size>=40?'Sora, Inter':'Inter')+', "Segoe UI", Roboto, Arial, sans-serif';ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='alphabetic';ctx.fillText(String(value),x,y);
     };
     const fit=(value,max,size,weight='400')=>{
       ctx.font=weight+' '+size+'px Inter, "Segoe UI", Roboto, Arial, sans-serif';let text=String(value||'—');
@@ -125,17 +119,18 @@
       if(shown)ctx.fillText(shown,x,y+lines*lineHeight);
       return y+(lines+1)*lineHeight;
     };
-    const colors={bg:'#f6f9fe',white:'#ffffff',ink:'#10213b',muted:'#68778c',blue:'#0b63f6',line:'#dbe6f5',pale:'#edf4ff',soft:'#f8fbff'};
+    const colors={bg:'#F5FFFB',white:'#FEFDFD',ink:'#0D3B30',text:'#234C41',muted:'#4D7167',green:'#068266',mint:'#01B897',line:'#CDEEE2',pale:'#E6FCF3',header:'#D3FCF4',soft:'#F5FFFB',track:'#E6FCF3',check:'#9ABFB2'};
     ctx.fillStyle=colors.bg;ctx.fillRect(0,0,canvas.width,canvas.height);
     round(36,36,1368,height-72,24,colors.white,colors.line);
+    round(64,64,1312,190,20,colors.header,colors.line);
     drawText('Meet',88,105,34,colors.ink,'700');
-    drawText('Check',170,105,34,colors.blue,'700');
-    drawText('ATHLÉTISME  ·  COMPÉTITION',88,146,14,colors.blue,'700');
+    drawText('Check',170,105,34,colors.green,'700');
+    drawText('ATHLÉTISME  ·  COMPÉTITION',88,146,14,colors.green,'700');
     drawText('Plan de compétition',88,204,52,colors.ink,'700');
     drawText('Checklist personnalisée pour le jour J',90,241,21,colors.muted,'400');
     let y=274;
     round(88,y,1264,214,18,colors.soft,colors.line);
-    drawText('INFORMATIONS DE LA COMPÉTITION',116,y+39,15,colors.blue,'700');
+    drawText('INFORMATIONS DE LA COMPÉTITION',116,y+39,15,colors.green,'700');
     const fields=[
       ['ATHLÈTE',athlete],['COACH',coach||'—'],
       ['CLUB / ÉQUIPE',team||'—'],['COMPÉTITION',competition],
@@ -148,42 +143,42 @@
       drawText(fit(field[1],510,18,'700'),x+174,fy,18,colors.ink,'700');
     });
     y+=250;
-    drawText('CHECKLIST À PRÉPARER',88,y,18,colors.blue,'700');
+    drawText('CHECKLIST À PRÉPARER',88,y,18,colors.green,'700');
     drawText(done+'/'+tasks.length+' éléments cochés',1350,y,16,colors.muted,'700','right');
     y+=27;
-    round(88,y,1264,9,5,'#e8eef8');
-    if(done)round(88,y,1264*done/tasks.length,9,5,colors.blue);
+    round(88,y,1264,9,5,colors.track);
+    if(done)round(88,y,1264*done/tasks.length,9,5,colors.green);
     y+=28;
     tasks.forEach(task=>{
       round(88,y,1264,56,12,colors.white,colors.line);
-      round(108,y+14,28,28,6,task.checked?colors.blue:colors.white,task.checked?colors.blue:'#9aabc0');
+      round(108,y+14,28,28,6,task.checked?colors.green:colors.white,task.checked?colors.green:'#9aabc0');
       if(task.checked){ctx.strokeStyle=colors.white;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(115,y+28);ctx.lineTo(122,y+34);ctx.lineTo(131,y+21);ctx.stroke()}
       drawText(fit(task.label,1150,20,'600'),157,y+36,20,colors.ink,'600');
       y+=66;
     });
     y+=22;
-    drawText('PLANNING DU JOUR J',88,y,18,colors.blue,'700');
+    drawText('PLANNING DU JOUR J',88,y,18,colors.green,'700');
     y+=22;
     round(88,y,1264,schedule.length*52+28,16,colors.soft,colors.line);
     schedule.forEach((step,index)=>{
       const sy=y+36+index*52;
-      if(index>0){ctx.strokeStyle='#e3eaf3';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(112,sy-19);ctx.lineTo(1320,sy-19);ctx.stroke()}
-      drawText(formatTime(step[0]),118,sy+4,20,colors.blue,'700');
+      if(index>0){ctx.strokeStyle=colors.line;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(112,sy-19);ctx.lineTo(1320,sy-19);ctx.stroke()}
+      drawText(formatTime(step[0]),118,sy+4,20,colors.green,'700');
       drawText(step[1],280,sy+4,19,colors.ink,'600');
     });
     y+=schedule.length*52+58;
-    drawText('Trajet : '+travel+' min  ·  Marge : '+buffer+' min  ·  Arrivée au stade : '+arrivalLead+' min avant l’épreuve',112,y,15,colors.muted,'400');
+    drawText('Arrivée au stade : '+arrivalLead+' min avant l’épreuve',112,y,15,colors.muted,'400');
     y+=44;
     if(noteText){
-      round(88,y,1264,76,14,'#fffaf0','#f0dfb8');
-      drawText('MESSAGE DU COACH',112,y+27,13,'#a56b10','700');
-      wrap(noteText,112,y+53,1200,17,'#574525','400',22,2);
+      round(88,y,1264,76,14,colors.pale,colors.line);
+      drawText('MESSAGE DU COACH',112,y+27,13,colors.green,'700');
+      wrap(noteText,112,y+53,1200,17,colors.text,'400',22,2);
       y+=98;
     }
-    round(88,y,1264,88,16,colors.pale,'#cfe0fb');
+    round(88,y,1264,88,16,colors.pale,colors.line);
     drawText('Créé avec MeetCheck',116,y+37,21,colors.ink,'700');
-    drawText('→',380,y+37,22,colors.blue,'700');
-    drawText('loouis.xyz/meetcheck',418,y+37,21,colors.blue,'700');
+    drawText('→',380,y+37,22,colors.green,'700');
+    drawText('loouis.xyz/meetcheck',418,y+37,21,colors.green,'700');
     drawText('Checklist de compétition · Loouis Launcher',116,y+65,14,colors.muted,'400');
     const slug=(athlete+'-'+competition).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,70)||'competition';
     const button=$('#exportPng');
@@ -198,7 +193,7 @@
       $('#exportStatus').textContent='PNG créé : tu peux maintenant l’envoyer à ton athlète.';
     },'image/png');
   }
-    $('#build').onclick=()=>{items=[...common,...(extra[$('#discipline').value]||[]),...(extras[$('#discipline').value]||[])];render()};$('#previewCoach').onclick=resetCoachItems;$('#discipline').addEventListener('change',buildChecklist);$('#coachAddItem').addEventListener('click',addCoachItem);$('#coachNewItem').addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();addCoachItem()}});$('#exportPng').addEventListener('click',()=>{try{exportChecklistPng()}catch(error){console.error('Export MeetCheck impossible :',error);$('#exportStatus').textContent='Une erreur a empêché la création du PNG.'}});['#startTime','#travelDuration','#travelBuffer','#arrivalLead'].forEach(selector=>$(selector).addEventListener('input',timeline));document.addEventListener('change',e=>{if(!e.target.matches('.sport-check input'))return;let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch{}saved[e.target.dataset.name]=e.target.checked;localStorage.setItem(key,JSON.stringify(saved));render()});items=[...common,...extra.middle,...extras.middle];render();
+    $('#build').onclick=()=>{items=[...common,...(extra[$('#discipline').value]||[]),...(extras[$('#discipline').value]||[])];render()};$('#previewCoach').onclick=resetCoachItems;$('#discipline').addEventListener('change',buildChecklist);$('#coachAddItem').addEventListener('click',addCoachItem);$('#coachNewItem').addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();addCoachItem()}});$('#exportPng').addEventListener('click',()=>{try{exportChecklistPng()}catch(error){console.error('Export MeetCheck impossible :',error);$('#exportStatus').textContent='Une erreur a empêché la création du PNG.'}});['#startTime','#arrivalLead'].forEach(selector=>$(selector).addEventListener('input',timeline));document.addEventListener('change',e=>{if(!e.target.matches('.sport-check input'))return;let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch{}saved[e.target.dataset.name]=e.target.checked;localStorage.setItem(key,JSON.stringify(saved));render()});items=[...common,...extra.middle,...extras.middle];render();
   try{const stored=JSON.parse(localStorage.getItem(coachKey)||'null');coachItems=Array.isArray(stored)?stored.filter(item=>item&&typeof item.label==='string').slice(0,80).map(item=>({label:item.label.slice(0,100),included:item.included!==false})):items.map(label=>({label,included:true}))}catch{coachItems=items.map(label=>({label,included:true}))}
   renderCoachItems();
 })();
