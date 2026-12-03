@@ -1,8 +1,7 @@
 (() => {
   'use strict';
   const apps = [
-    { name:'LENR1', category:'IA', description:'Assistant de calcul algébrique : développe et factorise les expressions, affiche les étapes et peut lire une feuille par OCR.', href:'/lenr1/' },
-    { name:'LES1', category:'IA', description:'Modèle neuronal DQN qui apprend à jouer à Snake et visualise ses décisions en direct.', href:'/les1/' }
+    { name:'MeetCheck', category:'Sport', description:'Prépare ta compétition d’athlétisme : dossard, licence, pointes, checklist et chronologie avant le départ.', href:'/meetcheck/' }
   ];
 
   const grid = document.querySelector('#appGrid');
