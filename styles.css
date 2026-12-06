@@ -363,7 +363,6 @@ h1 {
   white-space: nowrap;
   transition: background-color .16s ease, border-color .16s ease, color .16s ease;
 }
-.open-app::after { content: "→"; font-size: .95em; }
 .open-app:hover {
   border-color: var(--mint-600);
   background: var(--mint-600);

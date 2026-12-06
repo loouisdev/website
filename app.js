@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const apps = [
+    { name:'Freebuff', category:'Intelligence artificielle', description:'Assistant de développement IA pour créer et modifier des projets web directement dans le navigateur.', href:'https://freebuff.com/?ref=ref-d1acc5d5-3b89-473f-ba1f-b55ec445ada8&via=rewards_link', devExternal:true },
     { name:'MeetCheck', category:'Sport', description:'Prépare ta compétition d’athlétisme : dossard, licence, pointes, checklist et chronologie avant le départ.', href:'/meetcheck/' }
   ];
 
@@ -89,7 +90,7 @@
       const action = app.href
         ? `<a class="open-app" href="${escapeHtml(app.href)}" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir ${escapeHtml(app.name)}">${escapeHtml(app.name)}</a>`
         : '<span class="project-coming-soon">Bientôt disponible</span>';
-      return `<article class="app-card ai-card"><div class="card-main">${iconMarkup(app)}<div class="app-copy"><p class="app-category">INTELLIGENCE ARTIFICIELLE</p><h2 class="ai-card-title">${escapeHtml(app.name)}</h2></div></div><p class="app-description">${escapeHtml(app.description)}</p><a class="open-app ai-open-button" href="${escapeHtml(app.href)}" aria-label="Accéder à ${escapeHtml(app.name)}">Accéder à l’app <span aria-hidden="true">→</span></a></article>`;
+      return `<article class="app-card ai-card"><div class="card-main">${iconMarkup(app)}<div class="app-copy"><p class="app-category">INTELLIGENCE ARTIFICIELLE</p><h2 class="ai-card-title">${escapeHtml(app.name)}</h2></div></div><p class="app-description">${escapeHtml(app.description)}</p><a class="open-app ai-open-button" href="${escapeHtml(app.href)}" aria-label="Accéder à ${escapeHtml(app.name)}">Accéder à l’app</a></article>`;
     }).join('');
     empty.hidden = visible.length !== 0;
     appCount.textContent = `${visible.length} ${visible.length > 1 ? 'applications' : 'application'}`;
