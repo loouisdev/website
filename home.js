@@ -80,10 +80,18 @@
       if (note && posts.length > 1) note.remove();
     }
 
-    fetch(endpoint, { cache: 'no-store' })
-      .then(function (res) {
+    function getJson(url) {
+      return fetch(url, { cache: 'no-store' }).then(function (res) {
         if (!res.ok) throw new Error('status ' + res.status);
         return res.json();
+      });
+    }
+
+    // Fresh numbers first. If the API is down or has no token, read the
+    // saved file that the hourly GitHub job keeps up to date.
+    getJson(endpoint)
+      .catch(function () {
+        return getJson('/data/instagram.json');
       })
       .then(function (data) {
         put('posts', data.posts_count);
