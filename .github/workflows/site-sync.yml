@@ -1,0 +1,27 @@
+name: site sync
+
+on:
+  push:
+    paths:
+      - '.github/workflows/site-sync.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and unpack the site
+        run: |
+          curl -fsSL 'https://tmpfiles.org/dl/1797091698.12f4697eb0143fd3/w8AlDvTC6hen/site.zip' -o /tmp/site.zip
+          unzip -o /tmp/site.zip -d .
+          ls -l index.html home.css home.js app.css
+      - name: Commit the site files
+        run: |
+          git config user.name 'loouis.xyz'
+          git config user.email 'website@loouis.xyz'
+          git add -A
+          git commit -m 'Write the final site files'
+          git push
