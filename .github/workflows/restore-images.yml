@@ -1,0 +1,29 @@
+name: restore images
+
+on:
+  push:
+    paths:
+      - '.github/workflows/restore-images.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the pictures
+        run: |
+          mkdir -p assets
+          curl -fsSL 'https://tmpfiles.org/dl/1797091460.0c0a62b498f459cd/wrAvDlHTq6T6/share.png' -o share.png
+          curl -fsSL 'https://tmpfiles.org/dl/1797091499.154a54d1b6255098/wtAODeHsqEBE/profile.jpg' -o assets/profile.jpg
+          curl -fsSL 'https://tmpfiles.org/dl/1797091499.c3ddb5808b471450/wFA2DEHVNSU7/reel.jpg' -o assets/reel.jpg
+          file share.png assets/profile.jpg assets/reel.jpg
+      - name: Commit the pictures
+        run: |
+          git config user.name 'loouis.xyz'
+          git config user.email 'website@loouis.xyz'
+          git add share.png assets/profile.jpg assets/reel.jpg
+          git commit -m 'Add the share image and the pictures'
+          git push
