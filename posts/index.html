@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>All posts — Scroll less. Study more.</title>
+<meta name="description" content="Every reel and post about study sessions, timers and focus, newest first." />
+<link rel="canonical" href="https://loouis.xyz/posts" />
+<link rel="stylesheet" href="/app.css" />
+</head>
+<body>
+<main class="page">
+  <a class="back" href="/">← Back</a>
+  <h1>All posts</h1>
+  <p class="lede">Every reel and post, newest first.</p>
+
+  <div class="grid" id="grid"></div>
+  <p class="note" id="note">Loading the posts…</p>
+
+  <footer>
+    <a href="/">Home</a>
+    <a href="/press">Press</a>
+    <a href="https://www.instagram.com/loouis.xyz/" target="_blank" rel="noopener">Instagram</a>
+    <span>© 2026</span>
+  </footer>
+</main>
+
+<script>
+  (function () {
+    var grid = document.getElementById('grid');
+    var note = document.getElementById('note');
+
+    function dateLabel(iso) {
+      var d = new Date(iso);
+      if (isNaN(d.getTime())) return '';
+      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+
+    function makeCard(post, index) {
+      var link = document.createElement('a');
+      link.className = 'card';
+      link.href = post.permalink || 'https://www.instagram.com/loouis.xyz/';
+      link.target = '_blank';
+      link.rel = 'noopener';
+
+      var img = document.createElement('img');
+      img.loading = 'lazy';
+      img.alt = post.title || 'Instagram post';
+      if (post.thumbnail) img.src = post.thumbnail;
+
+      var body = document.createElement('div');
+      body.className = 'card-body';
+
+      var tags = document.createElement('div');
+      tags.className = 'card-tags';
+      var tag = document.createElement('span');
+      tag.className = 'tag';
+      tag.textContent = post.type === 'VIDEO' ? 'Reel' : 'Post';
+      tags.appendChild(tag);
+      if (index === 0) {
+        var fresh = document.createElement('span');
+        fresh.className = 'tag new';
+        fresh.textContent = 'New';
+        tags.appendChild(fresh);
+      }
+
+      var title = document.createElement('p');
+      title.className = 'card-title';
+      title.textContent = post.title || 'New post';
+
+      var meta = document.createElement('p');
+      meta.className = 'card-meta';
+      var parts = [];
+      if (post.likes !== null && post.likes !== undefined) parts.push(post.likes + ' likes');
+      var when = dateLabel(post.timestamp);
+      if (when) parts.push(when);
+      meta.textContent = parts.join(' · ');
+
+      body.appendChild(tags);
+      body.appendChild(title);
+      body.appendChild(meta);
+      link.appendChild(img);
+      link.appendChild(body);
+      return link;
+    }
+
+    function showNote(text) {
+      note.textContent = text;
+      note.hidden = false;
+    }
+
+    fetch('/api/instagram?limit=24', { cache: 'no-store' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('status ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        var posts = Array.isArray(data.posts) ? data.posts : [];
+        if (!posts.length) {
+          showNote('No posts yet. Follow on Instagram to see the next one.');
+          return;
+        }
+        var fragment = document.createDocumentFragment();
+        posts.forEach(function (post, index) {
+          fragment.appendChild(makeCard(post, index));
+        });
+        grid.appendChild(fragment);
+        note.hidden = true;
+      })
+      .catch(function () {
+        showNote('The posts are on Instagram right now. Open the profile to see them.');
+      });
+  })();
+</script>
+</body>
+</html>
