@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-14T13:00:00.000Z",
+  "updated_at": "2026-12-14T18:20:00.000Z",
   "posts_count": 2,
-  "followers_count": 21,
-  "follows_count": 39,
+  "followers_count": 25,
+  "follows_count": 47,
   "posts": [
     {
       "title": "2 pages a day is 60 pages a month",
       "type": "VIDEO",
       "timestamp": "2026-12-14T13:00:00+0000",
-      "likes": 3,
+      "likes": 7,
       "comments": null,
       "permalink": "https://www.instagram.com/reel/Dg7TkCKhtQK/",
       "thumbnail": "/assets/reel-2.jpg"
@@ -17,7 +17,7 @@
       "title": "1 min 30 of scrolling, then 1 h 30 of study",
       "type": "VIDEO",
       "timestamp": "2026-12-12T12:00:00+0000",
-      "likes": 17,
+      "likes": 18,
       "comments": null,
       "permalink": "https://www.instagram.com/reel/Dg2LsoFBiGt/",
       "thumbnail": "/assets/reel.jpg"
@@ -27,7 +27,7 @@
     "title": "2 pages a day is 60 pages a month",
     "type": "VIDEO",
     "timestamp": "2026-12-14T13:00:00+0000",
-    "likes": 3,
+    "likes": 7,
     "comments": null,
     "permalink": "https://www.instagram.com/reel/Dg7TkCKhtQK/",
     "thumbnail": "/assets/reel-2.jpg"
