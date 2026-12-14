@@ -90,24 +90,34 @@
       note.hidden = false;
     }
 
-    fetch('/api/instagram?limit=24', { cache: 'no-store' })
-      .then(function (res) {
+    function render(data) {
+      var posts = Array.isArray(data.posts) ? data.posts : [];
+      if (!posts.length) {
+        showNote('No posts yet. Follow on Instagram to see the next one.');
+        return;
+      }
+      var fragment = document.createDocumentFragment();
+      posts.forEach(function (post, index) {
+        fragment.appendChild(makeCard(post, index));
+      });
+      grid.appendChild(fragment);
+      note.hidden = true;
+    }
+
+    function load(url) {
+      return fetch(url, { cache: 'no-store' }).then(function (res) {
         if (!res.ok) throw new Error('status ' + res.status);
         return res.json();
+      });
+    }
+
+    // Fresh numbers first. If the API is down or has no token, read the
+    // saved file that the hourly GitHub job keeps up to date.
+    load('/api/instagram?limit=24')
+      .catch(function () {
+        return load('/data/instagram.json');
       })
-      .then(function (data) {
-        var posts = Array.isArray(data.posts) ? data.posts : [];
-        if (!posts.length) {
-          showNote('No posts yet. Follow on Instagram to see the next one.');
-          return;
-        }
-        var fragment = document.createDocumentFragment();
-        posts.forEach(function (post, index) {
-          fragment.appendChild(makeCard(post, index));
-        });
-        grid.appendChild(fragment);
-        note.hidden = true;
-      })
+      .then(render)
       .catch(function () {
         showNote('The posts are on Instagram right now. Open the profile to see them.');
       });
