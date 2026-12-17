@@ -1,4 +1,4 @@
-/* Shared styles for the second pages: /posts, /press and the 404 page. */
+/* Shared styles for the second pages: /press and the 404 page. */
 
 :root {
   --paper: #f2faf7;
@@ -58,67 +58,6 @@ h1 {
   max-width: 52ch;
   margin: 0 0 40px;
 }
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-
-.card {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 10px 10px 16px;
-  border-radius: 18px;
-  background: var(--panel);
-  text-decoration: none;
-  transition: background .18s ease, transform .18s ease;
-}
-
-.card:hover { background: var(--panel-deep); transform: translateY(-2px); }
-
-.card img {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  border-radius: 12px;
-  display: block;
-  background: var(--panel-deep);
-}
-
-.card-body { display: grid; gap: 7px; padding: 0 6px; }
-
-.card-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-
-.tag {
-  font-size: 10.5px;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  font-weight: 650;
-  background: rgba(255, 255, 255, .7);
-  color: var(--teal);
-  padding: 3px 9px;
-  border-radius: 999px;
-}
-
-.tag.new { background: var(--ink); color: #fff; }
-
-.card-title {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: -.01em;
-  line-height: 1.3;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.card-meta { margin: 0; font-size: 12px; color: var(--muted); }
-
-.note { margin: 16px 6px 0; font-size: 13px; color: var(--muted); }
 
 .btn {
   display: inline-flex;
@@ -217,11 +156,9 @@ footer a:hover { color: var(--teal); }
 
 @media (max-width: 760px) {
   .page { padding: 32px 20px 48px; }
-  .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .panels { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 480px) {
-  .grid { grid-template-columns: 1fr; }
   .panel { padding: 22px; }
 }

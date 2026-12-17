@@ -1,10 +1,4 @@
-.grid-note {
-    margin: 14px 6px 0;
-    font-size: 12.5px;
-    color: var(--muted);
-  }
-
-  .tools-grid {
+.tools-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 16px;
@@ -139,7 +133,6 @@
     .hero { grid-template-columns: 1fr; gap: 32px; }
     .stats { grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .stat { flex-direction: column; align-items: flex-start; gap: 2px; }
-    .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .tools-grid { grid-template-columns: 1fr; gap: 12px; }
     body { padding-bottom: 78px; }
     .mobile-follow {
