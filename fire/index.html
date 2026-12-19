@@ -153,7 +153,7 @@
       var TAU = Math.PI * 2;
 
       // Heat field grid: 0 = cold, 1.2 = white hot.
-      var GW = 160, GH = 138, N = GW * GH;
+      var GW = 176, GH = 152, N = GW * GH;
       var field = new Float32Array(N);
       var nextField = new Float32Array(N);
       var VX = new Float32Array(N), VY = new Float32Array(N);
@@ -163,11 +163,11 @@
       var i;
 
       for (i = 0; i < GW; i++) {
-        var ex = Math.min(i, GW - 1 - i) / 22;
+        var ex = Math.min(i, GW - 1 - i) / 24;
         colMask[i] = ex >= 1 ? 1 : ex * ex * (3 - 2 * ex);
       }
       for (i = 0; i < GH; i++) {
-        var ey = i / 18;
+        var ey = i / 20;
         rowMask[i] = ey >= 1 ? 1 : ey * ey * (3 - 2 * ey);
         // Wind bends the upper part of the flames; the base stays anchored.
         var hgt = (GH - 1 - i) / (GH * 0.30);
@@ -190,16 +190,17 @@
       (function () {
         var stops = [
           [0.00, 0, 0, 0, 0],
-          [0.03, 48, 5, 2, 0],
-          [0.07, 104, 12, 3, 0.34],
-          [0.14, 165, 28, 5, 0.62],
-          [0.25, 222, 62, 10, 0.82],
-          [0.40, 255, 108, 18, 0.95],
-          [0.56, 255, 152, 38, 1],
-          [0.72, 255, 198, 76, 1],
-          [0.86, 255, 230, 144, 1],
-          [1.00, 255, 246, 206, 1],
-          [1.20, 255, 253, 240, 1]
+          [0.03, 44, 4, 1, 0],
+          [0.08, 100, 10, 2, 0.36],
+          [0.15, 162, 26, 4, 0.66],
+          [0.26, 220, 58, 8, 0.86],
+          [0.39, 252, 98, 14, 0.96],
+          [0.53, 255, 140, 28, 1],
+          [0.67, 255, 184, 58, 1],
+          [0.81, 255, 218, 112, 1],
+          [0.92, 255, 240, 180, 1],
+          [1.05, 255, 250, 224, 1],
+          [1.20, 255, 254, 242, 1]
         ];
         for (var k = 0; k < 256; k++) {
           var v = k / 255 * 1.2;
@@ -228,22 +229,24 @@
         x.fillRect(0, 0, 64, 64);
         return c;
       }
-      var sprHot = makeSprite([[0, 'rgba(255,250,225,1)'], [0.25, 'rgba(255,200,90,0.85)'], [0.6, 'rgba(255,120,25,0.3)'], [1, 'rgba(255,90,10,0)']]);
-      var sprWarm = makeSprite([[0, 'rgba(255,205,110,0.95)'], [0.3, 'rgba(255,125,25,0.7)'], [0.65, 'rgba(220,60,8,0.22)'], [1, 'rgba(180,40,0,0)']]);
-      var sprEmber = makeSprite([[0, 'rgba(255,120,40,0.85)'], [0.3, 'rgba(230,60,10,0.5)'], [0.7, 'rgba(150,20,0,0.12)'], [1, 'rgba(100,10,0,0)']]);
       var sprGlow = makeSprite([[0, 'rgba(255,225,150,1)'], [0.2, 'rgba(255,150,55,0.85)'], [0.5, 'rgba(255,80,15,0.35)'], [1, 'rgba(200,40,0,0)']]);
-      var sprSmoke = makeSprite([[0, 'rgba(76,62,56,0.6)'], [0.45, 'rgba(50,42,39,0.36)'], [0.8, 'rgba(30,26,25,0.12)'], [1, 'rgba(20,18,17,0)']]);
+      var sprSpark = makeSprite([[0, 'rgba(255,252,236,1)'], [0.14, 'rgba(255,226,150,0.95)'], [0.38, 'rgba(255,148,52,0.42)'], [0.7, 'rgba(240,90,20,0.12)'], [1, 'rgba(200,50,5,0)']]);
+      var sprSmoke = makeSprite([[0, 'rgba(82,68,62,0.6)'], [0.45, 'rgba(54,45,42,0.36)'], [0.8, 'rgba(32,28,27,0.12)'], [1, 'rgba(20,18,17,0)']]);
+      var sprHalo = makeSprite([[0, 'rgba(255,150,58,0.95)'], [0.42, 'rgba(255,104,26,0.40)'], [0.75, 'rgba(190,55,10,0.12)'], [1, 'rgba(120,30,0,0)']]);
+      var sprGround = makeSprite([[0, 'rgba(255,132,46,1)'], [0.5, 'rgba(204,74,18,0.36)'], [1, 'rgba(120,30,0,0)']]);
+      var sprAsh = makeSprite([[0, 'rgba(66,58,54,0.62)'], [0.55, 'rgba(40,35,33,0.42)'], [1, 'rgba(24,21,20,0)']]);
+      var sprVeil = makeSprite([[0, 'rgba(255,140,50,1)'], [1, 'rgba(255,100,20,0)']]);
 
       // Random values make every load different.
       var pA = Math.random() * TAU, pB = Math.random() * TAU, pC = Math.random() * TAU, pD = Math.random() * TAU;
       var wp1 = Math.random() * TAU, wp2 = Math.random() * TAU, wp3 = Math.random() * TAU, wp4 = Math.random() * TAU;
 
-      // Turbulence: three curl-noise octaves (divergence free).
+      // Turbulence: four curl-noise octaves (divergence free).
       var octs = [
-        { fx: 1.0 + Math.random() * 0.4, fy: 1.2 + Math.random() * 0.4, amp: 72, k: 0, phx: Math.random() * TAU, phy: Math.random() * TAU, wx: 0.55 + Math.random() * 0.5, wy: -(0.35 + Math.random() * 0.4) },
-        { fx: 2.0 + Math.random() * 0.6, fy: 2.4 + Math.random() * 0.6, amp: 56, k: 0, phx: Math.random() * TAU, phy: Math.random() * TAU, wx: -(0.8 + Math.random() * 0.7), wy: 0.7 + Math.random() * 0.6 },
-        { fx: 3.6 + Math.random() * 1.0, fy: 4.2 + Math.random() * 1.0, amp: 38, k: 0, phx: Math.random() * TAU, phy: Math.random() * TAU, wx: 1.3 + Math.random() * 0.9, wy: -(1.0 + Math.random() * 0.8) },
-        { fx: 6.2 + Math.random() * 1.8, fy: 7.0 + Math.random() * 1.8, amp: 26, k: 0, phx: Math.random() * TAU, phy: Math.random() * TAU, wx: -(1.9 + Math.random() * 1.3), wy: 1.6 + Math.random() * 1.2 }
+        { fx: 1.0 + Math.random() * 0.4, fy: 1.2 + Math.random() * 0.4, amp: 78, k: 0, phx: Math.random() * TAU, phy: Math.random() * TAU, wx: 0.55 + Math.random() * 0.5, wy: -(0.35 + Math.random() * 0.4) },
+        { fx: 2.0 + Math.random() * 0.6, fy: 2.4 + Math.random() * 0.6, amp: 61, k: 0, phx: Math.random() * TAU, phy: Math.random() * TAU, wx: -(0.8 + Math.random() * 0.7), wy: 0.7 + Math.random() * 0.6 },
+        { fx: 3.6 + Math.random() * 1.0, fy: 4.2 + Math.random() * 1.0, amp: 42, k: 0, phx: Math.random() * TAU, phy: Math.random() * TAU, wx: 1.3 + Math.random() * 0.9, wy: -(1.0 + Math.random() * 0.8) },
+        { fx: 6.2 + Math.random() * 1.8, fy: 7.0 + Math.random() * 1.8, amp: 29, k: 0, phx: Math.random() * TAU, phy: Math.random() * TAU, wx: -(1.9 + Math.random() * 1.3), wy: 1.6 + Math.random() * 1.2 }
       ];
       octs.forEach(function (o) { o.k = (o.fx * GH) / (o.fy * GW); });
 
@@ -261,22 +264,77 @@
         });
       }
 
-      // Logs: positions in layout units around the fire centre.
+      // Logs: organic outlines, bark, knots, embers and glowing cracks.
       function makeLog(x1, y1, x2, y2, th, charBase, charRate) {
         var dx = x2 - x1, dy = y2 - y1;
         var len = Math.sqrt(dx * dx + dy * dy);
+        var wobF = 3.2 + Math.random() * 3.4, wobP = Math.random() * TAU;
+        var wobF2 = wobF * 2.15 + 0.8, wobP2 = Math.random() * TAU;
+        var lean = (Math.random() - 0.5) * 0.10;
+        function radAt(u) {
+          var t = Math.abs(u) / 0.5;
+          var cap = t > 0.82 ? Math.sqrt(Math.max(0, 1 - Math.pow((t - 0.82) / 0.18, 2))) : 1;
+          var w = 1 + 0.06 * Math.sin(u * wobF + wobP) + 0.035 * Math.sin(u * wobF2 + wobP2) + lean * u;
+          return Math.max(0, w * cap);
+        }
+        var path = new Path2D();
+        var steps = 18;
+        var j, u, yv;
+        for (j = 0; j <= steps; j++) {
+          u = -0.5 + j / steps;
+          yv = -radAt(u);
+          if (j === 0) path.moveTo(u, yv); else path.lineTo(u, yv);
+        }
+        for (j = steps; j >= 0; j--) {
+          u = -0.5 + j / steps;
+          path.lineTo(u, radAt(u));
+        }
+        path.closePath();
+
         var ridges = [];
-        var nR = Math.round(len / 5.5);
+        var nR = Math.round(len / 4.4);
         for (var r = 0; r < nR; r++) {
-          var u1 = -0.40 + Math.random() * 0.30;
+          var u1 = -0.44 + Math.random() * 0.26;
           ridges.push({
-            v: (Math.random() * 2 - 1) * 0.42,
+            v: (Math.random() * 2 - 1) * 0.76,
             u1: u1,
-            u2: Math.min(0.43, u1 + 0.12 + Math.random() * 0.55),
-            slope: (Math.random() - 0.5) * 0.10,
-            w: 0.025 + Math.random() * 0.05,
-            a: 0.22 + Math.random() * 0.5,
-            light: Math.random() < 0.2
+            u2: Math.min(0.45, u1 + 0.10 + Math.random() * 0.52),
+            bend: (Math.random() - 0.5) * 0.16,
+            w: 0.035 + Math.random() * 0.07,
+            a: 0.25 + Math.random() * 0.55,
+            light: Math.random() < 0.22
+          });
+        }
+        var knots = [];
+        var nK = 1 + Math.floor(Math.random() * 2);
+        for (var kk = 0; kk < nK; kk++) {
+          knots.push({
+            u: (Math.random() - 0.5) * 0.62,
+            v: (Math.random() - 0.5) * 0.9,
+            rx: 0.028 + Math.random() * 0.02,
+            ry: 0.15 + Math.random() * 0.14
+          });
+        }
+        var cracks = [];
+        var nCr = 2 + Math.floor(Math.random() * 2);
+        for (var c = 0; c < nCr; c++) {
+          var pts = [];
+          var cu = (Math.random() - 0.5) * 0.42;
+          var cv = (Math.random() - 0.5) * 0.85;
+          var dirU = Math.random() < 0.5 ? -1 : 1;
+          var nP = 6 + Math.floor(Math.random() * 3);
+          for (var p = 0; p < nP; p++) {
+            pts.push({ x: cu * len, y: cv * th * 0.42 });
+            cu += dirU * (0.03 + Math.random() * 0.04);
+            cv += (Math.random() - 0.5) * 0.95;
+            if (cv > 0.78) cv = 0.78; else if (cv < -0.78) cv = -0.78;
+          }
+          cracks.push({
+            pts: pts,
+            w: 0.5 + Math.random() * 0.7,
+            speed: 1.6 + Math.random() * 2.6,
+            phase: Math.random() * TAU,
+            thresh: 0.22 + Math.random() * 0.34
           });
         }
         var embers = [];
@@ -285,7 +343,7 @@
           embers.push({
             u: Math.random() * 0.8 - 0.4,
             v: Math.random() * 0.68 - 0.34,
-            size: 6 + Math.random() * 8,
+            size: 5 + Math.random() * 7,
             speed: 2.5 + Math.random() * 5,
             phase: Math.random() * TAU,
             bright: 0.55 + Math.random() * 0.45
@@ -296,18 +354,92 @@
           mx: (x1 + x2) / 2, my: (y1 + y2) / 2,
           cos: dx / len, sin: dy / len, ang: Math.atan2(dy, dx),
           charBase: charBase, charRate: charRate,
-          ridges: ridges, embers: embers
+          path: path, ridges: ridges, knots: knots, cracks: cracks, embers: embers
         };
       }
       var logs = [
-        makeLog(-86, -2, 66, 8, 20, 0.20, 0.72),
-        makeLog(80, -6, -60, 12, 19, 0.22, 0.68),
-        makeLog(94, 10, 6, -30, 17, 0.28, 0.62),
-        makeLog(-108, 24, 60, 34, 25, 0.18, 0.80),
-        makeLog(102, 20, -42, 38, 23, 0.20, 0.78)
+        makeLog(-74, -2, 62, 12, 26, 0.20, 0.72),
+        makeLog(76, -6, -56, 16, 25, 0.22, 0.68),
+        makeLog(86, 16, 2, -34, 22, 0.28, 0.62),
+        makeLog(-104, 28, 52, 42, 32, 0.18, 0.80),
+        makeLog(100, 24, -36, 46, 30, 0.20, 0.78)
       ];
       var backLogs = logs.slice(0, 3);
       var frontLogs = logs.slice(3);
+
+      // Ring of stones around the fire bed.
+      var stones = [];
+      (function () {
+        function blobPath(pts) {
+          var path = new Path2D();
+          var n = pts.length;
+          path.moveTo((pts[n - 1][0] + pts[0][0]) * 0.5, (pts[n - 1][1] + pts[0][1]) * 0.5);
+          for (var q = 0; q < n; q++) {
+            var p1 = pts[q], p2 = pts[(q + 1) % n];
+            path.quadraticCurveTo(p1[0], p1[1], (p1[0] + p2[0]) * 0.5, (p1[1] + p2[1]) * 0.5);
+          }
+          path.closePath();
+          return path;
+        }
+        var nS = 10;
+        for (var s = 0; s < nS; s++) {
+          var ang = (s + 0.5) / nS * TAU + (Math.random() - 0.5) * 0.20;
+          var rx = 166, ry = 44;
+          var size = 15 + Math.random() * 9;
+          var sinA = Math.sin(ang);
+          var pts = [];
+          var nV = 9;
+          for (var v = 0; v < nV; v++) {
+            var a = v / nV * TAU + (Math.random() - 0.5) * 0.32;
+            var rr = 0.76 + Math.random() * 0.34;
+            var yy = Math.sin(a) * rr;
+            if (yy > 0.50) yy = 0.50 + (yy - 0.50) * 0.38;
+            pts.push([Math.cos(a) * rr * 1.20, yy * 0.90]);
+          }
+          var topIdx = 0;
+          for (v = 1; v < nV; v++) if (pts[v][1] < pts[topIdx][1]) topIdx = v;
+          var path = new Path2D();
+          path.moveTo(pts[0][0], pts[0][1]);
+          for (v = 1; v < nV; v++) path.lineTo(pts[v][0], pts[v][1]);
+          path.closePath();
+          stones.push({
+            x: Math.cos(ang) * rx + (Math.random() - 0.5) * 12,
+            y: 20 + sinA * ry + (Math.random() - 0.5) * 5,
+            r: size * (1 + 0.14 * sinA),
+            sy: 0.60 + Math.random() * 0.14,
+            rot: (Math.random() - 0.5) * 0.45,
+            pts: pts, path: path, topIdx: topIdx,
+            bright: 0.85 + Math.random() * 0.35,
+            front: sinA > 0.02
+          });
+        }
+        stones.sort(function (a, b) { return a.y - b.y; });
+      })();
+      var backStones = stones.filter(function (s) { return !s.front; });
+      var frontStones = stones.filter(function (s) { return s.front; });
+
+      // Ash bed, glowing coals and soil speckles.
+      var coals = [];
+      for (i = 0; i < 12; i++) {
+        coals.push({
+          x: (Math.random() * 2 - 1) * 118,
+          y: 8 + Math.random() * 30,
+          r: 4 + Math.random() * 7,
+          phase: Math.random() * TAU,
+          speed: 2 + Math.random() * 3,
+          bright: 0.5 + Math.random() * 0.5
+        });
+      }
+      var groundDots = [];
+      for (i = 0; i < 90; i++) {
+        groundDots.push({
+          x: (Math.random() * 2 - 1) * 330,
+          y: 16 + (Math.random() * 2 - 1) * 92,
+          r: 0.5 + Math.random() * 2.0,
+          a: 0.07 + Math.random() * 0.16,
+          warm: Math.random() < 0.45
+        });
+      }
 
       var sparks = [], smoke = [];
 
@@ -326,15 +458,15 @@
 
       function resize(w, h) {
         bgGrad = g.createLinearGradient(0, 0, 0, h);
-        bgGrad.addColorStop(0, '#050303');
-        bgGrad.addColorStop(0.55, '#0d0705');
-        bgGrad.addColorStop(1, '#170c07');
+        bgGrad.addColorStop(0, '#040202');
+        bgGrad.addColorStop(0.55, '#0b0604');
+        bgGrad.addColorStop(1, '#150b06');
         scale = Math.max(0.8, Math.min(1.75, Math.min(w * 0.95, h * 0.80) / 650));
         cx = w * 0.5;
         baseY = h * 0.8;
-        rectW = 520 * scale;
+        rectW = 560 * scale;
         rectH = rectW * GH / GW;
-        rectBottom = baseY + 40 * scale;
+        rectBottom = baseY + 44 * scale;
         rectX = cx - rectW * 0.5;
         rectY = rectBottom - rectH;
         sparks = [];
@@ -346,7 +478,7 @@
         if (gustNext === null) gustNext = t + 3 + Math.random() * 4;
         if (age0 > 1.5 && t > gustNext) {
           gustDir = Math.random() < 0.5 ? -1 : 1;
-          gustAmp = 55 + Math.random() * 85;
+          gustAmp = 58 + Math.random() * 92;
           gustAttack = 0.10 + Math.random() * 0.08;
           gustTau = 0.25 + Math.random() * 0.20;
           gustStart = t;
@@ -359,7 +491,7 @@
         if (gustEnv < 0.004) gustEnv = 0;
 
         var w = 0.52 * Math.sin(t * 0.31 + wp1) + 0.30 * Math.sin(t * 0.73 + wp2) + 0.18 * Math.sin(t * 1.41 + wp3);
-        windCells = w * 58 + gustDir * gustAmp * gustEnv;
+        windCells = w * 63 + gustDir * gustAmp * gustEnv;
         windPx = windCells * (rectW / GW);
       }
 
@@ -399,8 +531,12 @@
         }
 
         // 2. Semi-Lagrangian advection with buoyancy and cooling.
-        var buoy = 285;
-        var coolF = Math.exp(-2.08 * dt);
+        var buoy = 356;
+        var coolF = Math.exp(-2.0 * dt);
+        // Gentle air inflow below the flames keeps a strong convection column.
+        var baseUpK = 82 * (0.22 + 0.78 * Math.pow(level, 1.25));
+        var baseY0 = (GH * 0.62) | 0;
+        var invHalf = 1 / (GW * 0.5);
         for (y = 0; y < GH; y++) {
           var rm = rowMask[y];
           var wm = windRow[y];
@@ -409,7 +545,11 @@
             i2 = row2 + x;
             var ti = field[i2];
             var tn = ti > 0 ? (ti > 1.15 ? 1.15 : ti) : 0;
-            var up = tn > 0.02 ? buoy * Math.pow(tn, 1.25) : 0;
+            var up = tn > 0.02 ? buoy * tn * Math.sqrt(Math.sqrt(tn)) : 0;
+            if (y > baseY0) {
+              var dxb = (x - GW * 0.5) * invHalf;
+              if (dxb > -0.40 && dxb < 0.40) up += baseUpK * (1 - dxb * dxb * 6.25);
+            }
             var vx = VX[i2] + windCells * wm;
             var vy = VY[i2] - up;
             var px = x - vx * dt;
@@ -449,7 +589,7 @@
           tg.a = 0.72 + 0.28 * Math.sin(t * tg.fa + tg.pa);
         }
         var windShift = Math.max(-0.14, Math.min(0.14, windCells * 0.0006));
-        var amp = (0.24 + 0.88 * Math.pow(level, 1.05)) * (1 + 0.05 * Math.sin(t * 9.1 + pA) + 0.035 * Math.sin(t * 15.7 + pB));
+        var amp = (0.22 + 0.92 * Math.pow(level, 1.6)) * (1 + 0.05 * Math.sin(t * 9.1 + pA) + 0.035 * Math.sin(t * 15.7 + pB));
         var envW = 0.37 * (0.62 + 0.38 * level);
         var posMul = 0.65 + 0.35 * level;
         var rowB = (GH - 1) * GW, rowB2 = (GH - 2) * GW;
@@ -488,88 +628,193 @@
         energy += (target - energy) * Math.min(1, dt * 6);
       }
 
+      function logChar(lg, lvl) {
+        return lg.charBase + (1 - lg.charBase) * lg.charRate * Math.min(1, lvl * 1.05);
+      }
+
       function drawLog(lg, t, lvl) {
-        var charAmt = lg.charBase + (1 - lg.charBase) * lg.charRate * Math.min(1, lvl * 1.05);
+        var charAmt = logChar(lg, lvl);
         var f = 0.40 + 0.60 * Math.min(1, 0.30 + 0.85 * Math.min(1, lvl * 1.1));
+        var w = lg.len * scale, r = lg.th * 0.5 * scale;
         g.save();
         g.translate(cx + lg.mx * scale, baseY + lg.my * scale);
         g.rotate(lg.ang);
-        var w = lg.len * scale, h = lg.th * scale, r = h * 0.5;
-        g.beginPath();
-        g.moveTo(-w * 0.5 + r, -r);
-        g.lineTo(w * 0.5 - r, -r);
-        g.arc(w * 0.5 - r, 0, r, -Math.PI * 0.5, Math.PI * 0.5);
-        g.lineTo(-w * 0.5 + r, r);
-        g.arc(-w * 0.5 + r, 0, r, Math.PI * 0.5, Math.PI * 1.5);
-        g.closePath();
-        var grad = g.createLinearGradient(0, -r, 0, r);
-        grad.addColorStop(0, 'rgb(' + ((116 * f) | 0) + ',' + ((72 * f) | 0) + ',' + ((40 * f) | 0) + ')');
-        grad.addColorStop(0.38, 'rgb(' + ((80 * f) | 0) + ',' + ((46 * f) | 0) + ',' + ((25 * f) | 0) + ')');
-        grad.addColorStop(0.75, 'rgb(' + ((44 * f) | 0) + ',' + ((25 * f) | 0) + ',' + ((14 * f) | 0) + ')');
-        grad.addColorStop(1, 'rgb(' + ((20 * f) | 0) + ',' + ((11 * f) | 0) + ',' + ((7 * f) | 0) + ')');
+        // Unit space: x from -0.5 to 0.5 along the log, y from -1 to 1 across it.
+        g.scale(w, r);
+        g.fillStyle = 'rgb(' + ((128 * f) | 0) + ',' + ((78 * f) | 0) + ',' + ((42 * f) | 0) + ')';
+        var grad = g.createLinearGradient(0, -1, 0, 1);
+        grad.addColorStop(0, 'rgb(' + ((130 * f) | 0) + ',' + ((80 * f) | 0) + ',' + ((43 * f) | 0) + ')');
+        grad.addColorStop(0.30, 'rgb(' + ((92 * f) | 0) + ',' + ((54 * f) | 0) + ',' + ((28 * f) | 0) + ')');
+        grad.addColorStop(0.68, 'rgb(' + ((52 * f) | 0) + ',' + ((30 * f) | 0) + ',' + ((17 * f) | 0) + ')');
+        grad.addColorStop(1, 'rgb(' + ((22 * f) | 0) + ',' + ((13 * f) | 0) + ',' + ((8 * f) | 0) + ')');
         g.fillStyle = grad;
-        g.fill();
+        g.fill(lg.path);
         g.save();
-        g.clip();
+        g.clip(lg.path);
+
         // Bark ridges.
-        for (var j = 0; j < lg.ridges.length; j++) {
-          var rd = lg.ridges[j];
-          g.strokeStyle = rd.light ? 'rgba(214,148,92,' + (rd.a * 0.33 * f).toFixed(3) + ')' : 'rgba(10,6,4,' + (rd.a * 0.85).toFixed(3) + ')';
-          g.lineWidth = Math.max(1, h * rd.w);
+        var j, rd;
+        g.lineCap = 'round';
+        for (j = 0; j < lg.ridges.length; j++) {
+          rd = lg.ridges[j];
+          g.strokeStyle = rd.light ? 'rgba(216,152,96,' + (rd.a * 0.30 * f).toFixed(3) + ')' : 'rgba(8,5,3,' + (rd.a * 0.8).toFixed(3) + ')';
+          g.lineWidth = rd.w;
           g.beginPath();
-          g.moveTo(rd.u1 * w, rd.v * h);
-          g.lineTo(rd.u2 * w, rd.v * h + rd.slope * h);
+          g.moveTo(rd.u1, rd.v);
+          g.quadraticCurveTo((rd.u1 + rd.u2) * 0.5, rd.v + rd.bend, rd.u2, rd.v + rd.bend * 0.4);
           g.stroke();
         }
-        // Cut ends.
-        g.fillStyle = 'rgba(168,112,66,' + (0.55 * f).toFixed(3) + ')';
-        g.beginPath(); g.ellipse(-w * 0.5 + r * 0.72, 0, r * 0.30, r * 0.72, 0, 0, TAU); g.fill();
-        g.beginPath(); g.ellipse(w * 0.5 - r * 0.72, 0, r * 0.30, r * 0.72, 0, 0, TAU); g.fill();
-        g.strokeStyle = 'rgba(60,32,16,0.5)';
-        g.lineWidth = Math.max(1, r * 0.07);
-        g.beginPath(); g.ellipse(-w * 0.5 + r * 0.72, 0, r * 0.16, r * 0.4, 0, 0, TAU); g.stroke();
-        g.beginPath(); g.ellipse(w * 0.5 - r * 0.72, 0, r * 0.16, r * 0.4, 0, 0, TAU); g.stroke();
-        // Charring overlay and hot rim along the top edge.
-        g.fillStyle = 'rgba(10,7,5,' + (charAmt * 0.92).toFixed(3) + ')';
-        g.fillRect(-w * 0.5, -r, w, h);
-        if (lvl > 0.05) {
-          g.strokeStyle = 'rgba(255,118,34,' + (0.30 * lvl * charAmt).toFixed(3) + ')';
-          g.lineWidth = Math.max(1, r * 0.16);
+        // Knots.
+        for (j = 0; j < lg.knots.length; j++) {
+          var kn = lg.knots[j];
+          g.fillStyle = 'rgba(18,10,6,0.72)';
           g.beginPath();
-          g.moveTo(-w * 0.5 + r, -r * 0.74);
-          g.lineTo(w * 0.5 - r, -r * 0.74);
+          g.ellipse(kn.u, kn.v, kn.rx, kn.ry, 0, 0, TAU);
+          g.fill();
+          g.strokeStyle = 'rgba(150,96,54,' + (0.28 * f).toFixed(3) + ')';
+          g.lineWidth = 0.035;
+          g.beginPath();
+          g.ellipse(kn.u, kn.v, kn.rx * 1.7, kn.ry * 1.5, 0, 0, TAU);
+          g.stroke();
+        }
+        // Cut ends with growth rings.
+        for (var side = -1; side <= 1; side += 2) {
+          var ex = side * 0.452;
+          g.fillStyle = 'rgba(172,116,66,' + (0.62 * f).toFixed(3) + ')';
+          g.beginPath();
+          g.ellipse(ex, 0, 0.044, 0.80, 0, 0, TAU);
+          g.fill();
+          g.strokeStyle = 'rgba(72,42,22,0.6)';
+          g.lineWidth = 0.03;
+          g.beginPath(); g.ellipse(ex, 0, 0.030, 0.55, 0, 0, TAU); g.stroke();
+          g.beginPath(); g.ellipse(ex, 0, 0.017, 0.30, 0, 0, TAU); g.stroke();
+          g.beginPath(); g.moveTo(ex, -0.72); g.lineTo(ex, 0.05); g.stroke();
+        }
+        // Charring overlay.
+        g.fillStyle = 'rgba(9,7,6,' + (charAmt * 0.90).toFixed(3) + ')';
+        g.fillRect(-0.5, -1.05, 1.0, 2.1);
+        // Warm rim light along the top edge, strongest in the middle.
+        if (lvl > 0.05) {
+          var rim = 0.48 * lvl * charAmt;
+          var rg = g.createLinearGradient(-0.5, 0, 0.5, 0);
+          rg.addColorStop(0, 'rgba(255,120,40,0)');
+          rg.addColorStop(0.5, 'rgba(255,126,44,' + rim.toFixed(3) + ')');
+          rg.addColorStop(1, 'rgba(255,120,40,0)');
+          g.strokeStyle = rg;
+          g.lineWidth = 0.085;
+          g.beginPath();
+          g.moveTo(-0.45, -0.58);
+          g.quadraticCurveTo(0, -0.80, 0.45, -0.58);
           g.stroke();
         }
         g.restore();
         g.restore();
       }
 
-      function drawEmbers(t, lvl) {
+      // Glowing cracks and embers on the logs (additive).
+      function drawLogGlow(t, lvl) {
         g.globalCompositeOperation = 'lighter';
+        g.lineCap = 'round';
+        g.lineJoin = 'round';
         for (var li = 0; li < logs.length; li++) {
           var lg = logs[li];
-          var charAmt = lg.charBase + (1 - lg.charBase) * lg.charRate * Math.min(1, lvl * 1.05);
-          for (var j = 0; j < lg.embers.length; j++) {
+          var charAmt = logChar(lg, lvl);
+          var cosA = lg.cos, sinA = lg.sin;
+          var j, p, wx, wy;
+
+          // Cracks: thin orange veins with a hotter inner line.
+          for (var c = 0; c < lg.cracks.length; c++) {
+            var cr = lg.cracks[c];
+            var vis = Math.max(0, Math.min(1, (charAmt - cr.thresh) / 0.45));
+            if (vis <= 0.02) continue;
+            var pulse = 0.55 + 0.45 * Math.sin(t * cr.speed + cr.phase);
+            pulse = pulse * (0.75 + 0.25 * Math.sin(t * cr.speed * 2.7 + cr.phase * 1.9));
+            var ca = Math.max(0, Math.min(1, vis * (0.35 + 0.65 * pulse)));
+            if (ca < 0.03) continue;
+            g.beginPath();
+            for (j = 0; j < cr.pts.length; j++) {
+              p = cr.pts[j];
+              wx = cx + (lg.mx + p.x * cosA - p.y * sinA) * scale;
+              wy = baseY + (lg.my + p.x * sinA + p.y * cosA) * scale;
+              if (j === 0) g.moveTo(wx, wy); else g.lineTo(wx, wy);
+            }
+            g.strokeStyle = 'rgba(255,116,30,' + (ca * 0.85).toFixed(3) + ')';
+            g.lineWidth = Math.max(0.8, (1.5 + cr.w) * scale);
+            g.stroke();
+            g.strokeStyle = 'rgba(255,214,120,' + (ca * 0.7).toFixed(3) + ')';
+            g.lineWidth = Math.max(0.5, (0.7 + cr.w * 0.45) * scale);
+            g.stroke();
+          }
+
+          // Ember spots.
+          for (j = 0; j < lg.embers.length; j++) {
             var e = lg.embers[j];
-            var vis = (0.32 + 0.68 * Math.min(1, 0.22 + lvl * 1.5)) * (0.5 + 0.5 * charAmt);
+            var ev = (0.32 + 0.68 * Math.min(1, 0.22 + lvl * 1.5)) * (0.5 + 0.5 * charAmt);
             var fl = 0.62 + 0.28 * Math.sin(t * e.speed + e.phase) + 0.10 * Math.sin(t * e.speed * 2.7 + e.phase * 1.7) + 0.08 * Math.sin(t * e.speed * 0.31 + e.phase);
-            var a = Math.max(0, Math.min(1, vis * fl * e.bright));
+            var a = Math.max(0, Math.min(1, ev * fl * e.bright));
             if (a < 0.02) continue;
             var lx = e.u * lg.len, ly = e.v * lg.th;
-            var wx = cx + (lg.mx + lx * lg.cos - ly * lg.sin) * scale;
-            var wy = baseY + (lg.my + lx * lg.sin + ly * lg.cos) * scale;
+            wx = cx + (lg.mx + lx * cosA - ly * sinA) * scale;
+            wy = baseY + (lg.my + lx * sinA + ly * cosA) * scale;
             var R = e.size * scale * (0.85 + 0.3 * fl);
             g.globalAlpha = a;
             g.drawImage(sprGlow, wx - R, wy - R, R * 2, R * 2);
             if (a > 0.25) {
-              g.globalAlpha = a * 0.85;
-              g.fillStyle = 'rgba(255,225,150,1)';
-              g.fillRect(wx - 0.9 * scale, wy - 0.9 * scale, 1.8 * scale, 1.8 * scale);
+              g.globalAlpha = a * 0.9;
+              g.fillStyle = 'rgba(255,232,170,1)';
+              g.beginPath();
+              g.arc(wx, wy, Math.max(0.6, 0.9 * scale), 0, TAU);
+              g.fill();
             }
           }
         }
         g.globalAlpha = 1;
         g.globalCompositeOperation = 'source-over';
+      }
+
+      function drawStones(list, t, lvl, fl) {
+        for (var s = 0; s < list.length; s++) {
+          var st = list[s];
+          var R = st.r * scale;
+          var l = Math.min(1, lvl * fl * 1.2 + 0.05) * st.bright;
+          var wob = 1 + 0.05 * Math.sin(t * 9.3 + s * 2.1);
+          var sx0 = cx + st.x * scale, sy0 = baseY + st.y * scale;
+          // Contact shadow on the soil.
+          g.save();
+          g.translate(sx0, sy0 + R * st.sy * 0.78);
+          g.scale(R * 1.28, R * 0.30);
+          g.fillStyle = 'rgba(0,0,0,0.42)';
+          g.beginPath();
+          g.arc(0, 0, 1, 0, TAU);
+          g.fill();
+          g.restore();
+          g.save();
+          g.translate(sx0, sy0);
+          g.rotate(st.rot);
+          g.scale(R, R * st.sy);
+          var gr = g.createLinearGradient(0, -1, 0, 1);
+          gr.addColorStop(0, 'rgb(' + ((30 + 190 * l * wob) | 0) + ',' + ((20 + 112 * l * wob) | 0) + ',' + ((12 + 68 * l * wob) | 0) + ')');
+          gr.addColorStop(0.45, 'rgb(' + ((20 + 68 * l) | 0) + ',' + ((15 + 42 * l) | 0) + ',' + ((12 + 27 * l) | 0) + ')');
+          gr.addColorStop(1, 'rgb(8,7,7)');
+          g.fillStyle = gr;
+          g.strokeStyle = gr;
+          g.lineJoin = 'round';
+          g.lineWidth = 0.16;
+          g.fill(st.path);
+          g.stroke(st.path);
+          if (lvl > 0.06) {
+            var n = st.pts.length;
+            var pa = st.pts[(st.topIdx + n - 1) % n], pb = st.pts[st.topIdx], pc = st.pts[(st.topIdx + 1) % n];
+            g.strokeStyle = 'rgba(255,160,90,' + (0.45 * lvl * fl * st.bright).toFixed(3) + ')';
+            g.lineWidth = 0.09;
+            g.beginPath();
+            g.moveTo(pa[0], pa[1]);
+            g.lineTo(pb[0], pb[1]);
+            g.lineTo(pc[0], pc[1]);
+            g.stroke();
+          }
+          g.restore();
+        }
       }
 
       function drawSmoke(dt, t, lvl) {
@@ -585,7 +830,7 @@
               grow: (12 + 16 * Math.random()) * scale,
               maxR: (62 + 60 * Math.random()) * scale,
               life: 0, max: 3.6 + Math.random() * 3.0,
-              a: (0.10 + 0.10 * Math.random()) * (0.5 + 0.5 * lvl),
+              a: (0.14 + 0.12 * Math.random()) * (0.5 + 0.5 * lvl),
               seed: Math.random() * TAU
             });
           }
@@ -610,20 +855,21 @@
       }
 
       function drawSparks(dt, t, lvl) {
-        var rate = 2 + 68 * Math.pow(Math.max(0, lvl), 1.2) + 45 * gustEnv;
+        var rate = 2 + 92 * Math.pow(Math.max(0, lvl), 1.2) + 55 * gustEnv;
         var spawnN = rate * dt;
         var n = Math.floor(spawnN);
         if (Math.random() < spawnN - n) n++;
-        for (var k = 0; k < n && sparks.length < 260; k++) {
+        for (var k = 0; k < n && sparks.length < 330; k++) {
+          var slow = Math.random() > 0.72;
           sparks.push({
-            x: cx + (Math.random() + Math.random() - 1) * 0.55 * (rectW * 0.30),
-            y: baseY + (Math.random() * 18 - 10) * scale,
+            x: cx + (Math.random() + Math.random() - 1) * 0.55 * (rectW * 0.28),
+            y: baseY + (Math.random() * 20 - 12) * scale,
             px: 0, py: 0, init: false,
-            vx: (Math.random() - 0.5) * 40 * scale + windPx * 0.12,
-            vy: -(78 + Math.random() * 220) * scale * (0.55 + 0.45 * lvl),
-            life: 0, max: 1.0 + Math.random() * 1.8,
-            r: (1.0 + Math.random() * 1.6) * scale,
-            seed: Math.random() * TAU, sp: 8 + Math.random() * 14
+            vx: (Math.random() - 0.5) * 46 * scale + windPx * 0.12,
+            vy: -(slow ? (36 + Math.random() * 80) : (95 + Math.random() * 245)) * scale * (0.55 + 0.45 * lvl),
+            life: 0, max: slow ? 1.8 + Math.random() * 1.8 : 0.8 + Math.random() * 1.5,
+            r: (0.75 + Math.random() * 1.1) * scale,
+            slow: slow, seed: Math.random() * TAU, sp: 8 + Math.random() * 16
           });
         }
         g.globalCompositeOperation = 'lighter';
@@ -636,29 +882,41 @@
           var ax = Math.sin(s.y * 0.011 + t * 1.6 + s.seed) * 46 * scale + Math.cos(s.x * 0.009 - t * 1.2 + s.seed * 0.7) * 30 * scale;
           var ay = Math.sin(s.x * 0.010 + t * 1.1 + s.seed * 1.3) * 26 * scale;
           s.px = s.x; s.py = s.y;
-          s.vx += (windPx * 0.5 + ax - s.vx) * Math.min(1, dt * 1.4);
-          s.vy += (ay - s.vy) * Math.min(1, dt * 0.35) + 22 * scale * dt;
+          if (s.slow) {
+            s.vx += (windPx * 0.68 + ax * 1.3 - s.vx) * Math.min(1, dt * 1.0);
+            s.vy += (ay * 1.2 - s.vy) * Math.min(1, dt * 0.5) + 7 * scale * dt;
+          } else {
+            s.vx += (windPx * 0.5 + ax - s.vx) * Math.min(1, dt * 1.4);
+            s.vy += (ay - s.vy) * Math.min(1, dt * 0.35) + 20 * scale * dt;
+          }
           s.x += s.vx * dt;
           s.y += s.vy * dt;
-          var fl = 0.72 + 0.28 * Math.sin(t * s.sp + s.seed * 3.1);
-          var a = Math.pow(1 - f, 0.85) * fl * (0.68 + 0.32 * lvl);
-          if (a <= 0.01) continue;
-          var spr = f < 0.22 ? sprHot : f < 0.55 ? sprWarm : sprEmber;
-          var size = s.r * (f < 0.5 ? 8.5 : 6.5);
+
+          var fl = 0.70 + 0.30 * Math.sin(t * s.sp + s.seed * 3.1);
+          var a = Math.pow(1 - f, 0.8) * fl * (0.82 + 0.18 * lvl);
+          if (s.slow) a *= 0.55 + 0.45 * Math.sin(t * s.sp * 0.7 + s.seed * 5.3);
+          if (a <= 0.015) continue;
           if (a > 1) a = 1;
+          var red, grn, blu, cr, cg, cb;
+          if (f < 0.18) { red = 255; grn = 240; blu = 195; }
+          else if (f < 0.5) { red = 255; grn = 168; blu = 66; }
+          else { red = 235; grn = 92; blu = 26; }
+          cr = red + ',' + grn + ',' + blu;
+
+          // Streak along the velocity, then a tiny bright head.
+          var tail = s.slow ? 0.016 : 0.032;
+          var tx = s.x - s.vx * tail;
+          var ty = s.y - s.vy * tail;
+          g.strokeStyle = 'rgba(' + cr + ',1)';
+          g.globalAlpha = a * 0.62;
+          g.lineWidth = Math.max(0.6, s.r * 0.95);
+          g.beginPath();
+          g.moveTo(tx, ty);
+          g.lineTo(s.x, s.y);
+          g.stroke();
+          var size = s.r * (f < 0.5 ? 5.8 : 4.4);
           g.globalAlpha = a;
-          if (s.init) {
-            g.strokeStyle = f < 0.5 ? 'rgba(255,170,70,1)' : 'rgba(235,90,25,1)';
-            g.globalAlpha = a * 0.34;
-            g.lineWidth = Math.max(0.8, s.r * 0.9);
-            g.beginPath();
-            g.moveTo(s.px, s.py);
-            g.lineTo(s.x, s.y);
-            g.stroke();
-            g.globalAlpha = a;
-          }
-          s.init = true;
-          g.drawImage(spr, s.x - size * 0.5, s.y - size * 0.5, size, size);
+          g.drawImage(sprSpark, s.x - size * 0.5, s.y - size * 0.5, size, size);
         }
         g.globalAlpha = 1;
         g.globalCompositeOperation = 'source-over';
@@ -681,30 +939,59 @@
         var glowR = (330 + 90 * lvl) * scale * (0.95 + 0.06 * Math.sin(t * 6.3 + pB));
         var gy = baseY - (28 + 46 * lvl) * scale;
         var ga = (0.07 + 0.27 * lvl) * fl;
-        var gl = g.createRadialGradient(cx, gy, 0, cx, gy, glowR);
-        gl.addColorStop(0, 'rgba(255,150,58,' + ga.toFixed(3) + ')');
-        gl.addColorStop(0.42, 'rgba(255,104,26,' + (ga * 0.42).toFixed(3) + ')');
-        gl.addColorStop(0.75, 'rgba(190,55,10,' + (ga * 0.12).toFixed(3) + ')');
-        gl.addColorStop(1, 'rgba(120,30,0,0)');
-        g.fillStyle = gl;
-        g.fillRect(cx - glowR, gy - glowR, glowR * 2, glowR * 2);
+        g.globalAlpha = Math.max(0, Math.min(1, ga));
+        g.drawImage(sprHalo, cx - glowR, gy - glowR, glowR * 2, glowR * 2);
+        g.globalAlpha = 1;
 
         // Lit ground.
         g.save();
+        g.translate(cx, baseY + 22 * scale);
+        g.scale(1, 0.27);
+        var gR = 250 * scale;
+        var gga = (0.10 + 0.27 * lvl) * fl;
+        g.globalAlpha = Math.max(0, Math.min(1, gga));
+        g.drawImage(sprGround, -gR, -gR, gR * 2, gR * 2);
+        g.restore();
+        g.globalAlpha = 1;
+
+        // Soil texture: dark pebbles and a few warm glints.
+        for (k = 0; k < groundDots.length; k++) {
+          var gd = groundDots[k];
+          var px0 = cx + gd.x * scale, py0 = baseY + gd.y * scale;
+          if (gd.warm) {
+            g.fillStyle = 'rgba(255,150,84,' + (gd.a * lvl * fl * 1.3).toFixed(3) + ')';
+          } else {
+            g.fillStyle = 'rgba(0,0,0,' + (gd.a * 1.4).toFixed(3) + ')';
+          }
+          g.beginPath();
+          g.ellipse(px0, py0, gd.r * scale * 1.6, gd.r * scale * 0.8, 0, 0, TAU);
+          g.fill();
+        }
+
+        // Ash bed under the logs.
+        g.save();
         g.translate(cx, baseY + 20 * scale);
-        g.scale(1, 0.26);
-        var gR = 240 * scale;
-        var ggd = g.createRadialGradient(0, 0, 0, 0, 0, gR);
-        var gga = (0.10 + 0.26 * lvl) * fl;
-        ggd.addColorStop(0, 'rgba(255,128,42,' + gga.toFixed(3) + ')');
-        ggd.addColorStop(0.5, 'rgba(200,70,16,' + (gga * 0.35).toFixed(3) + ')');
-        ggd.addColorStop(1, 'rgba(120,30,0,0)');
-        g.fillStyle = ggd;
-        g.beginPath();
-        g.arc(0, 0, gR, 0, TAU);
-        g.fill();
+        g.scale(1, 0.30);
+        var ashR = 170 * scale;
+        g.drawImage(sprAsh, -ashR, -ashR, ashR * 2, ashR * 2);
         g.restore();
 
+        // Glowing coals in the ash.
+        g.globalCompositeOperation = 'lighter';
+        for (k = 0; k < coals.length; k++) {
+          var co = coals[k];
+          var cp = 0.5 + 0.5 * Math.sin(t * co.speed + co.phase);
+          cp *= 0.7 + 0.3 * Math.sin(t * co.speed * 2.3 + co.phase * 2.1);
+          var ca2 = (0.22 + 0.78 * Math.min(1, 0.25 + lvl * 1.4)) * (0.35 + 0.65 * cp) * co.bright;
+          if (ca2 < 0.03) continue;
+          var cxp = cx + co.x * scale, cyp = baseY + co.y * scale, cR = co.r * scale * (0.85 + 0.25 * cp);
+          g.globalAlpha = Math.min(1, ca2);
+          g.drawImage(sprGlow, cxp - cR, cyp - cR, cR * 2, cR * 2);
+        }
+        g.globalAlpha = 1;
+        g.globalCompositeOperation = 'source-over';
+
+        drawStones(backStones, t, lvl, fl);
         for (k = 0; k < backLogs.length; k++) drawLog(backLogs[k], t, lvl);
 
         drawSmoke(dt, t, lvl);
@@ -717,14 +1004,15 @@
         g.globalAlpha = 1;
         g.drawImage(offC, rectX, rectY, rectW, rectH);
         g.globalCompositeOperation = 'lighter';
-        g.globalAlpha = 0.28;
+        g.globalAlpha = 0.22;
         g.drawImage(offC, rectX, rectY, rectW, rectH);
         g.globalAlpha = 1;
         g.globalCompositeOperation = 'source-over';
 
         for (k = 0; k < frontLogs.length; k++) drawLog(frontLogs[k], t, lvl);
+        drawStones(frontStones, t, lvl, fl);
 
-        drawEmbers(t, lvl);
+        drawLogGlow(t, lvl);
         drawSparks(dt, t, lvl);
 
         // Soft warm veil over the whole fire.
@@ -732,12 +1020,10 @@
           g.globalCompositeOperation = 'lighter';
           var vr = 220 * scale;
           var vy0 = baseY - 40 * scale;
-          var vg = g.createRadialGradient(cx, vy0, 0, cx, vy0, vr);
           var va = 0.06 * lvl * fl;
-          vg.addColorStop(0, 'rgba(255,140,50,' + va.toFixed(3) + ')');
-          vg.addColorStop(1, 'rgba(255,100,20,0)');
-          g.fillStyle = vg;
-          g.fillRect(cx - vr, vy0 - vr, vr * 2, vr * 2);
+          g.globalAlpha = Math.max(0, Math.min(1, va));
+          g.drawImage(sprVeil, cx - vr, vy0 - vr, vr * 2, vr * 2);
+          g.globalAlpha = 1;
           g.globalCompositeOperation = 'source-over';
         }
       }
