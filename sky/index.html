@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sky over Brussels — Scroll less. Study more.</title>
+<meta name="description" content="The colour of the sky over Brussels right now, with the time, the sunrise, the sunset and the next event. No account, no cookies." />
+<link rel="canonical" href="https://loouis.xyz/sky" />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#2f5f9e" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1f1a'/%3E%3Cpath d='M10 23 14 9' stroke='%23cdf0e4' stroke-width='3'/%3E%3Cpath d='M16 23 20 9' stroke='%230f8f74' stroke-width='3'/%3E%3Cpath d='M22 23 26 9' stroke='%237bd3ba' stroke-width='3'/%3E%3C/svg%3E" />
+<style>
+  :root {
+    --ink: #10241f;
+    --fg-top: #f7fbfa;
+    --fg-bot: #f7fbfa;
+    --sh-top: 0 1px 16px rgba(4, 8, 20, .3);
+    --sh-bot: 0 1px 16px rgba(4, 8, 20, .3);
+    --sky-top: #2f5f9e;
+    --sky-mid: #7fa3cc;
+    --sky-bottom: #d8c4ad;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: #2f5f9e;
+    color: var(--fg-top);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; }
+
+  [hidden] { display: none !important; }
+
+  .sky {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 55%, var(--sky-bottom) 100%);
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    min-height: 100dvh;
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 28px 24px 24px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    color: var(--fg-top);
+    text-shadow: var(--sh-top);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    font-weight: 650;
+  }
+
+  .clock {
+    margin: 0;
+    text-align: right;
+    line-height: 1.25;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .clock time {
+    display: block;
+    font-size: 16px;
+    font-weight: 650;
+    letter-spacing: -.01em;
+  }
+
+  .clock span {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .now {
+    margin-top: auto;
+    padding-top: 48px;
+    color: var(--fg-bot);
+    text-shadow: var(--sh-bot);
+  }
+
+  .next {
+    margin: 0 0 8px;
+    font-size: clamp(18px, 2.4vw, 22px);
+    font-weight: 650;
+    letter-spacing: -.02em;
+    line-height: 1.25;
+  }
+
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+    margin: 0 0 28px;
+    font-size: 13px;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .facts div {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .facts dt { font-weight: 500; }
+
+  .facts dd {
+    margin: 0;
+    font-weight: 650;
+  }
+
+  footer {
+    color: var(--fg-bot);
+    text-shadow: var(--sh-bot);
+    display: grid;
+    gap: 8px;
+    font-size: 12px;
+    line-height: 1.5;
+    max-width: 76ch;
+  }
+
+  .foot-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 2px;
+  }
+
+  .foot-links a {
+    font-weight: 600;
+    font-size: 13px;
+    text-decoration: none;
+  }
+
+  .foot-links a:hover { text-decoration: underline; }
+
+  @media (max-width: 560px) {
+    .wrap { padding: 24px 20px 20px; }
+    .facts { gap: 6px 16px; margin-bottom: 24px; }
+    .now { padding-top: 40px; }
+  }
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+
+<main class="wrap">
+  <header class="top">
+    <h1>Sky over Brussels</h1>
+    <p class="clock"><time id="clock">--:--</time><span>Brussels time</span></p>
+  </header>
+
+  <section class="now" aria-label="Sun today">
+    <p class="next" id="next">Reading the sky…</p>
+    <dl class="facts">
+      <div><dt>Sunrise</dt><dd id="sunrise">—</dd></div>
+      <div><dt>Sunset</dt><dd id="sunset">—</dd></div>
+      <div id="cloud-fact" hidden><dt>Clouds</dt><dd id="clouds">—</dd></div>
+    </dl>
+  </section>
+
+  <footer>
+    <div class="foot-links">
+      <a href="/">Home</a>
+      <a href="/press">Press kit</a>
+      <a href="https://www.instagram.com/loouis.xyz/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <span>© 2026 — loouis.xyz. Cloud cover from Open-Meteo. No cookies and no advertising.</span>
+  </footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var LAT = 50.8503;
+  var LON = 4.3517;
+  var TZ = 'Europe/Brussels';
+  var RAD = Math.PI / 180;
+  var WEATHER_URL = 'https://api.open-meteo.com/v1/forecast?latitude=' + LAT + '&longitude=' + LON + '&current=cloud_cover&timezone=' + encodeURIComponent(TZ);
+  var CLOUD_REFRESH_MS = 10 * 60 * 1000;
+
+  var root = document.documentElement;
+  var metaTheme = document.querySelector('meta[name="theme-color"]');
+  var clockEl = document.getElementById('clock');
+  var nextEl = document.getElementById('next');
+  var sunriseEl = document.getElementById('sunrise');
+  var sunsetEl = document.getElementById('sunset');
+  var cloudsEl = document.getElementById('clouds');
+  var cloudFactEl = document.getElementById('cloud-fact');
+
+  var dateFmt = new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' });
+  var timeFmt = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+
+  var INK = [16, 36, 31];
+  var LIGHT_TEXT = '#f7fbfa';
+  var DARK_TEXT = '#10241f';
+  var LIGHT_SHADOW = '0 1px 16px rgba(4, 8, 20, .3)';
+  var DARK_SHADOW = '0 1px 14px rgba(255, 255, 255, .32)';
+
+  // Sun elevation, in degrees, mapped to top, middle and bottom sky colours.
+  var STOPS = [
+    { el: -90, top: [9, 13, 28], mid: [16, 23, 46], bottom: [28, 37, 64] },
+    { el: -18, top: [11, 17, 37], mid: [24, 33, 64], bottom: [46, 49, 84] },
+    { el: -12, top: [19, 28, 61], mid: [48, 53, 100], bottom: [92, 75, 112] },
+    { el: -6, top: [37, 54, 105], mid: [104, 88, 139], bottom: [190, 124, 126] },
+    { el: -0.833, top: [58, 88, 150], mid: [170, 128, 150], bottom: [246, 166, 116] },
+    { el: 3, top: [74, 128, 196], mid: [206, 152, 136], bottom: [255, 190, 130] },
+    { el: 8, top: [74, 138, 208], mid: [154, 186, 226], bottom: [246, 214, 166] },
+    { el: 18, top: [56, 124, 204], mid: [118, 178, 232], bottom: [210, 228, 242] },
+    { el: 40, top: [44, 104, 186], mid: [100, 164, 226], bottom: [192, 222, 246] },
+    { el: 90, top: [38, 96, 178], mid: [94, 156, 220], bottom: [186, 218, 244] }
+  ];
+
+  function mod(a, n) { return ((a % n) + n) % n; }
+
+  // Sun declination (degrees) and equation of time (minutes), NOAA formulas.
+  function sunPosition(date) {
+    var jd = date.getTime() / 86400000 + 2440587.5;
+    var T = (jd - 2451545) / 36525;
+    var L0 = mod(280.46646 + T * (36000.76983 + T * 0.0003032), 360);
+    var M = 357.52911 + T * (35999.05029 - 0.0001537 * T);
+    var e = 0.016708634 - T * (0.000042037 + 0.0000001267 * T);
+    var C = Math.sin(M * RAD) * (1.914602 - T * (0.004817 + 0.000014 * T)) +
+            Math.sin(2 * M * RAD) * (0.019993 - 0.000101 * T) +
+            Math.sin(3 * M * RAD) * 0.000289;
+    var trueLong = L0 + C;
+    var omega = 125.04 - 1934.136 * T;
+    var lambda = trueLong - 0.00569 - 0.00478 * Math.sin(omega * RAD);
+    var eps0 = 23 + (26 + (21.448 - T * (46.815 + T * (0.00059 - T * 0.001813))) / 60) / 60;
+    var eps = eps0 + 0.00256 * Math.cos(omega * RAD);
+    var decl = Math.asin(Math.sin(eps * RAD) * Math.sin(lambda * RAD)) / RAD;
+    var y = Math.tan(eps * RAD / 2);
+    y = y * y;
+    var eqTime = (4 / RAD) * (
+      y * Math.sin(2 * L0 * RAD) -
+      2 * e * Math.sin(M * RAD) +
+      4 * e * y * Math.sin(M * RAD) * Math.cos(2 * M * RAD) -
+      0.5 * y * y * Math.sin(4 * L0 * RAD) -
+      1.25 * e * e * Math.sin(2 * M * RAD)
+    );
+    return { decl: decl, eqTime: eqTime };
+  }
+
+  function solarElevation(date) {
+    var pos = sunPosition(date);
+    var utcMinutes = date.getUTCHours() * 60 + date.getUTCMinutes() + date.getUTCSeconds() / 60;
+    var trueSolarTime = mod(utcMinutes + pos.eqTime + 4 * LON, 1440);
+    var hourAngle = trueSolarTime / 4 - 180;
+    var cosZenith = Math.sin(LAT * RAD) * Math.sin(pos.decl * RAD) +
+                    Math.cos(LAT * RAD) * Math.cos(pos.decl * RAD) * Math.cos(hourAngle * RAD);
+    return Math.asin(Math.max(-1, Math.min(1, cosZenith))) / RAD;
+  }
+
+  function brusselsDate(date) {
+    var out = {};
+    dateFmt.formatToParts(date).forEach(function (part) {
+      if (part.type === 'year') out.year = Number(part.value);
+      if (part.type === 'month') out.month = Number(part.value);
+      if (part.type === 'day') out.day = Number(part.value);
+    });
+    return out;
+  }
+
+  // Sunrise and sunset for one Brussels calendar day, as real instants.
+  function sunTimes(year, month, day) {
+    var noonUTC = new Date(Date.UTC(year, month - 1, day, 12, 0, 0));
+    var pos = sunPosition(noonUTC);
+    var cosH = (Math.cos(90.833 * RAD) - Math.sin(LAT * RAD) * Math.sin(pos.decl * RAD)) /
+               (Math.cos(LAT * RAD) * Math.cos(pos.decl * RAD));
+    if (cosH >= 1 || cosH <= -1) return null;
+    var ha = Math.acos(cosH) / RAD;
+    var solarNoonUTC = 720 - 4 * LON - pos.eqTime;
+    var base = Date.UTC(year, month - 1, day);
+    return {
+      sunrise: new Date(base + (solarNoonUTC - 4 * ha) * 60000),
+      sunset: new Date(base + (solarNoonUTC + 4 * ha) * 60000)
+    };
+  }
+
+  function nextEvent(now) {
+    var d = brusselsDate(now);
+    var events = [];
+    for (var k = 0; k < 3; k++) {
+      var day = new Date(Date.UTC(d.year, d.month - 1, d.day + k));
+      var times = sunTimes(day.getUTCFullYear(), day.getUTCMonth() + 1, day.getUTCDate());
+      if (!times) continue;
+      events.push({ name: 'Sunrise', time: times.sunrise });
+      events.push({ name: 'Sunset', time: times.sunset });
+    }
+    var future = events.filter(function (e) {
+      return e.time.getTime() > now.getTime();
+    }).sort(function (a, b) {
+      return a.time.getTime() - b.time.getTime();
+    });
+    return future[0] || null;
+  }
+
+  function describeIn(ms) {
+    var total = Math.max(1, Math.ceil(ms / 60000));
+    if (total <= 1) return 'in less than a minute';
+    var h = Math.floor(total / 60);
+    var m = total % 60;
+    if (h === 0) return 'in ' + m + ' min';
+    if (m === 0) return 'in ' + h + ' h';
+    return 'in ' + h + ' h ' + m + ' min';
+  }
+
+  function mix(a, b, t) {
+    return [
+      a[0] + (b[0] - a[0]) * t,
+      a[1] + (b[1] - a[1]) * t,
+      a[2] + (b[2] - a[2]) * t
+    ];
+  }
+
+  function interpolateSky(elevation) {
+    if (elevation <= STOPS[0].el) {
+      return { top: STOPS[0].top.slice(), mid: STOPS[0].mid.slice(), bottom: STOPS[0].bottom.slice() };
+    }
+    var last = STOPS[STOPS.length - 1];
+    if (elevation >= last.el) {
+      return { top: last.top.slice(), mid: last.mid.slice(), bottom: last.bottom.slice() };
+    }
+    for (var i = 0; i < STOPS.length - 1; i++) {
+      var a = STOPS[i];
+      var b = STOPS[i + 1];
+      if (elevation <= b.el) {
+        var t = (elevation - a.el) / (b.el - a.el);
+        return {
+          top: mix(a.top, b.top, t),
+          mid: mix(a.mid, b.mid, t),
+          bottom: mix(a.bottom, b.bottom, t)
+        };
+      }
+    }
+    return { top: last.top.slice(), mid: last.mid.slice(), bottom: last.bottom.slice() };
+  }
+
+  // Clouds pull each colour toward grey: lighter grey at night, dimmer grey by day.
+  function withClouds(rgb, cloud) {
+    if (!cloud) return rgb;
+    var k = Math.max(0, Math.min(1, cloud / 100));
+    var luma = 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+    var grey = luma;
+    if (luma < 70) grey = luma + 14;
+    else if (luma > 170) grey = luma - 22;
+    grey = Math.max(0, Math.min(255, grey));
+    var amount = Math.pow(k, 1.2) * 0.72;
+    return [
+      rgb[0] + (grey - rgb[0]) * amount,
+      rgb[1] + (grey - rgb[1]) * amount,
+      rgb[2] + (grey - rgb[2]) * amount
+    ];
+  }
+
+  function skyColors(elevation, cloud) {
+    var sky = interpolateSky(elevation);
+    if (cloud) {
+      sky.top = withClouds(sky.top, cloud);
+      sky.mid = withClouds(sky.mid, cloud);
+      sky.bottom = withClouds(sky.bottom, cloud);
+    }
+    return sky;
+  }
+
+  function toCss(rgb) {
+    return 'rgb(' + Math.round(rgb[0]) + ', ' + Math.round(rgb[1]) + ', ' + Math.round(rgb[2]) + ')';
+  }
+
+  function channel(v) {
+    v = v / 255;
+    return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+  }
+
+  function luminance(rgb) {
+    return 0.2126 * channel(rgb[0]) + 0.7152 * channel(rgb[1]) + 0.0722 * channel(rgb[2]);
+  }
+
+  var INK_L = luminance(INK);
+
+  // Pick the text colour with the best contrast on a given sky colour.
+  function setTone(rgb, key) {
+    var L = luminance(rgb);
+    var whiteContrast = 1.05 / (L + 0.05);
+    var inkContrast = (L + 0.05) / (INK_L + 0.05);
+    var useLight = whiteContrast >= inkContrast;
+    root.style.setProperty('--fg-' + key, useLight ? LIGHT_TEXT : DARK_TEXT);
+    root.style.setProperty('--sh-' + key, useLight ? LIGHT_SHADOW : DARK_SHADOW);
+  }
+
+  var clouds = null;
+  var lastCloudTry = 0;
+
+  function loadClouds(now) {
+    if (typeof fetch !== 'function') return;
+    if (now.getTime() - lastCloudTry < CLOUD_REFRESH_MS) return;
+    lastCloudTry = now.getTime();
+    var controller = typeof AbortController === 'function' ? new AbortController() : null;
+    var abortTimer = controller ? setTimeout(function () { controller.abort(); }, 8000) : null;
+    var options = controller ? { signal: controller.signal } : {};
+    fetch(WEATHER_URL, options)
+      .then(function (res) {
+        if (!res.ok) throw new Error('status ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        var value = data && data.current ? Number(data.current.cloud_cover) : NaN;
+        if (!isFinite(value)) throw new Error('missing cloud cover');
+        clouds = Math.max(0, Math.min(100, value));
+        if (cloudFactEl && cloudsEl) {
+          cloudsEl.textContent = Math.round(clouds) + '%';
+          cloudFactEl.hidden = false;
+        }
+        paint(new Date());
+      })
+      .catch(function () {
+        // No cloud data. Keep the sun-only sky, or the last value we had.
+      })
+      .then(function () {
+        if (abortTimer) clearTimeout(abortTimer);
+      });
+  }
+
+  function paint(now) {
+    var sky = skyColors(solarElevation(now), clouds);
+    root.style.setProperty('--sky-top', toCss(sky.top));
+    root.style.setProperty('--sky-mid', toCss(sky.mid));
+    root.style.setProperty('--sky-bottom', toCss(sky.bottom));
+    if (metaTheme) metaTheme.setAttribute('content', toCss(sky.top));
+    setTone(sky.top, 'top');
+    setTone(sky.bottom, 'bot');
+  }
+
+  function updateInfo(now) {
+    var d = brusselsDate(now);
+    clockEl.textContent = timeFmt.format(now);
+    clockEl.dateTime = now.toISOString();
+
+    var today = sunTimes(d.year, d.month, d.day);
+    sunriseEl.textContent = today ? timeFmt.format(today.sunrise) : '—';
+    sunsetEl.textContent = today ? timeFmt.format(today.sunset) : '—';
+
+    var event = nextEvent(now);
+    if (event) {
+      nextEl.textContent = event.name + ' ' + describeIn(event.time.getTime() - now.getTime());
+      nextEl.title = event.name + ' at ' + timeFmt.format(event.time);
+    } else {
+      nextEl.textContent = '';
+    }
+  }
+
+  function refresh() {
+    var now = new Date();
+    updateInfo(now);
+    paint(now);
+    loadClouds(now);
+  }
+
+  refresh();
+
+  // Refresh at the start of each minute, and again when the tab comes back.
+  function scheduleTick() {
+    var now = Date.now();
+    var delay = 60000 - (now % 60000) + 50;
+    setTimeout(function () {
+      refresh();
+      scheduleTick();
+    }, delay);
+  }
+  scheduleTick();
+
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) refresh();
+  });
+})();
+</script>
+</body>
+</html>
