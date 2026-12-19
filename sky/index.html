@@ -54,6 +54,20 @@
     padding: 26px 24px 24px;
     display: flex;
     flex-direction: column;
+    transition: opacity .8s ease;
+  }
+
+  html.is-idle,
+  html.is-idle body,
+  html.is-idle * { cursor: none !important; }
+
+  html.is-idle .wrap {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wrap { transition-duration: .001ms; }
   }
 
   .top {
@@ -280,6 +294,7 @@
   var STORAGE_KEY = 'loouis.sky.place.v1';
   var RAD = Math.PI / 180;
   var CLOUD_REFRESH_MS = 10 * 60 * 1000;
+  var IDLE_MS = 5000;
   var GEO_URL = 'https://geocoding-api.open-meteo.com/v1/search';
   var WEATHER_URL = 'https://api.open-meteo.com/v1/forecast';
   var REVERSE_URL = 'https://api.bigdatacloud.net/data/reverse-geocode-client';
@@ -336,6 +351,11 @@
   var activeIndex = -1;
 
   var geoSeq = 0;
+
+  var idleTimer = null;
+  var isIdle = false;
+  var positionPending = false;
+  var searchPending = false;
 
   function mod(a, n) { return ((a % n) + n) % n; }
 
@@ -678,6 +698,42 @@
 
   function clearNote() { showNote(''); }
 
+  // ----- Idle fade: hide the whole interface after 5 s with no activity -----
+
+  function shouldStayAwake() {
+    return positionPending || searchPending || !suggestEl.hidden || document.activeElement === inputEl;
+  }
+
+  function cancelIdle() {
+    if (idleTimer) {
+      clearTimeout(idleTimer);
+      idleTimer = null;
+    }
+  }
+
+  function checkIdle() {
+    idleTimer = null;
+    if (shouldStayAwake()) {
+      idleTimer = setTimeout(checkIdle, 1000);
+      return;
+    }
+    isIdle = true;
+    root.classList.add('is-idle');
+  }
+
+  function scheduleIdle() {
+    cancelIdle();
+    idleTimer = setTimeout(checkIdle, IDLE_MS);
+  }
+
+  function wake() {
+    if (isIdle) {
+      isIdle = false;
+      root.classList.remove('is-idle');
+    }
+    scheduleIdle();
+  }
+
   function clearSuggestions() {
     results = [];
     resultsQuery = '';
@@ -686,6 +742,7 @@
     suggestEl.hidden = true;
     inputEl.setAttribute('aria-expanded', 'false');
     inputEl.removeAttribute('aria-activedescendant');
+    scheduleIdle();
   }
 
   function updateActive() {
@@ -740,6 +797,7 @@
     });
     suggestEl.hidden = false;
     inputEl.setAttribute('aria-expanded', 'true');
+    cancelIdle();
     updateActive();
   }
 
@@ -768,8 +826,10 @@
 
   function selectResult(r) {
     geoSeq++;
-    clearTimeout(searchTimer);
     searchSeq++;
+    searchPending = false;
+    positionPending = false;
+    clearTimeout(searchTimer);
     if (searchAbort) {
       searchAbort.abort();
       searchAbort = null;
@@ -779,15 +839,18 @@
     clearNote();
     inputEl.blur();
     applyLocation({ name: r.label, lat: r.lat, lon: r.lon, tz: r.tz || 'UTC' }, { save: true });
+    scheduleIdle();
   }
 
   function runSearch(query, pickFirst) {
     if (typeof fetch !== 'function') {
       showNote('Search is not available in this browser.');
+      scheduleIdle();
       return;
     }
     searchSeq++;
     var seq = searchSeq;
+    searchPending = true;
     if (searchAbort) searchAbort.abort();
     searchAbort = typeof AbortController === 'function' ? new AbortController() : null;
     var controller = searchAbort;
@@ -799,6 +862,7 @@
       })
       .then(function (data) {
         if (seq !== searchSeq) return;
+        searchPending = false;
         results = normalizeResults(data && data.results);
         resultsQuery = query;
         activeIndex = results.length ? 0 : -1;
@@ -809,10 +873,13 @@
         renderSuggestions();
         if (!results.length) showNote('No place found for “' + query + '”.');
         else clearNote();
+        scheduleIdle();
       })
       .catch(function () {
         if (seq !== searchSeq) return;
+        searchPending = false;
         if (pickFirst) showNote('Search failed. Check your connection and try again.');
+        scheduleIdle();
       });
   }
 
@@ -820,11 +887,13 @@
 
   inputEl.addEventListener('input', function () {
     var q = inputEl.value.trim();
+    wake();
     clearNote();
     clearTimeout(searchTimer);
     if (q !== resultsQuery) clearSuggestions();
     if (q.length < 2) {
       searchSeq++;
+      searchPending = false;
       if (searchAbort) {
         searchAbort.abort();
         searchAbort = null;
@@ -833,6 +902,9 @@
     }
     searchTimer = setTimeout(function () { runSearch(q, false); }, 250);
   });
+
+  inputEl.addEventListener('focus', wake);
+  inputEl.addEventListener('blur', function () { scheduleIdle(); });
 
   inputEl.addEventListener('keydown', function (e) {
     if (!results.length) return;
@@ -866,6 +938,13 @@
     runSearch(q, true);
   });
 
+  // A click outside the picker or the menu closes the suggestions.
+  document.addEventListener('pointerdown', function (e) {
+    if (suggestEl.hidden) return;
+    if (formEl.contains(e.target) || suggestEl.contains(e.target)) return;
+    clearSuggestions();
+  });
+
   // ----- GPS button: asks for the position only on click -----
 
   function reverseGeocode(lat, lon, cb) {
@@ -894,12 +973,20 @@
   locateEl.addEventListener('click', function () {
     if (!('geolocation' in navigator)) {
       showNote('Location is not available in this browser.');
+      scheduleIdle();
       return;
     }
     var seq = ++geoSeq;
-    clearTimeout(searchTimer);
     searchSeq++;
+    searchPending = false;
+    clearTimeout(searchTimer);
+    if (searchAbort) {
+      searchAbort.abort();
+      searchAbort = null;
+    }
     clearSuggestions();
+    positionPending = true;
+    cancelIdle();
     showNote('Finding your position…');
     navigator.geolocation.getCurrentPosition(function (pos) {
       if (seq !== geoSeq) return;
@@ -917,21 +1004,31 @@
           document.title = 'Sky over ' + name + ' — Scroll less. Study more.';
           savePlace();
         }
+        positionPending = false;
         clearNote();
+        scheduleIdle();
       });
     }, function (err) {
       if (seq !== geoSeq) return;
+      positionPending = false;
       var msg = 'Location not shared. Still showing ' + state.name + '.';
       if (err && err.code === 1) msg = 'Location not allowed. Still showing ' + state.name + '.';
       else if (err && err.code === 3) msg = 'Location took too long. Still showing ' + state.name + '.';
       showNote(msg);
+      scheduleIdle();
     }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
   });
 
   // ----- Start -----
 
+  ['mousemove', 'mousedown', 'pointermove', 'pointerdown', 'touchstart', 'touchmove', 'wheel', 'scroll'].forEach(function (name) {
+    window.addEventListener(name, wake, { passive: true });
+  });
+  window.addEventListener('keydown', wake);
+
   var saved = loadSaved();
   applyLocation(saved || DEFAULT_PLACE, { save: false });
+  wake();
 
   // Refresh at the start of each minute, and again when the tab comes back.
   function scheduleTick() {
