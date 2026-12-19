@@ -385,33 +385,43 @@
         }
         var nS = 10;
         for (var s = 0; s < nS; s++) {
-          var ang = (s + 0.5) / nS * TAU + (Math.random() - 0.5) * 0.20;
+          var ang = (s + 0.5) / nS * TAU + (Math.random() - 0.5) * 0.46;
           var rx = 166, ry = 44;
-          var size = 15 + Math.random() * 9;
+          var size = 12 + Math.random() * 12;
           var sinA = Math.sin(ang);
+          var ax = 1.02 + Math.random() * 0.46, ay = 0.70 + Math.random() * 0.32;
           var pts = [];
-          var nV = 9;
+          var nV = 8;
           for (var v = 0; v < nV; v++) {
-            var a = v / nV * TAU + (Math.random() - 0.5) * 0.32;
-            var rr = 0.76 + Math.random() * 0.34;
+            var a = v / nV * TAU + (Math.random() - 0.5) * 0.42;
+            var rr = 0.64 + Math.random() * 0.48;
             var yy = Math.sin(a) * rr;
-            if (yy > 0.50) yy = 0.50 + (yy - 0.50) * 0.38;
-            pts.push([Math.cos(a) * rr * 1.20, yy * 0.90]);
+            if (yy > 0.42) yy = 0.42 + (yy - 0.42) * 0.34;
+            pts.push([Math.cos(a) * rr * ax, yy * ay]);
           }
-          var topIdx = 0;
-          for (v = 1; v < nV; v++) if (pts[v][1] < pts[topIdx][1]) topIdx = v;
+          var topIdx = 0, facetIdx = 0;
+          for (v = 1; v < nV; v++) {
+            if (pts[v][1] < pts[topIdx][1]) topIdx = v;
+            if (pts[v][0] + pts[v][1] * 0.8 > pts[facetIdx][0] + pts[facetIdx][1] * 0.8) facetIdx = v;
+          }
           var path = new Path2D();
           path.moveTo(pts[0][0], pts[0][1]);
           for (v = 1; v < nV; v++) path.lineTo(pts[v][0], pts[v][1]);
           path.closePath();
+          var facet = new Path2D();
+          var fa = pts[(facetIdx + nV - 1) % nV], fb = pts[facetIdx], fc = pts[(facetIdx + 1) % nV];
+          facet.moveTo(fa[0], fa[1]);
+          facet.lineTo(fb[0], fb[1]);
+          facet.lineTo((fa[0] + fc[0]) * 0.5, (fa[1] + fc[1]) * 0.5);
+          facet.closePath();
           stones.push({
-            x: Math.cos(ang) * rx + (Math.random() - 0.5) * 12,
-            y: 20 + sinA * ry + (Math.random() - 0.5) * 5,
+            x: Math.cos(ang) * rx + (Math.random() - 0.5) * 34,
+            y: 20 + sinA * ry + (Math.random() - 0.5) * 11,
             r: size * (1 + 0.14 * sinA),
-            sy: 0.60 + Math.random() * 0.14,
-            rot: (Math.random() - 0.5) * 0.45,
-            pts: pts, path: path, topIdx: topIdx,
-            bright: 0.85 + Math.random() * 0.35,
+            sy: 0.52 + Math.random() * 0.22,
+            rot: (Math.random() - 0.5) * 0.34,
+            pts: pts, path: path, topIdx: topIdx, facet: facet,
+            bright: 0.55 + Math.random() * 0.45,
             front: sinA > 0.02
           });
         }
@@ -785,7 +795,7 @@
           g.save();
           g.translate(sx0, sy0 + R * st.sy * 0.78);
           g.scale(R * 1.28, R * 0.30);
-          g.fillStyle = 'rgba(0,0,0,0.42)';
+          g.fillStyle = 'rgba(0,0,0,0.55)';
           g.beginPath();
           g.arc(0, 0, 1, 0, TAU);
           g.fill();
@@ -795,20 +805,22 @@
           g.rotate(st.rot);
           g.scale(R, R * st.sy);
           var gr = g.createLinearGradient(0, -1, 0, 1);
-          gr.addColorStop(0, 'rgb(' + ((30 + 190 * l * wob) | 0) + ',' + ((20 + 112 * l * wob) | 0) + ',' + ((12 + 68 * l * wob) | 0) + ')');
-          gr.addColorStop(0.45, 'rgb(' + ((20 + 68 * l) | 0) + ',' + ((15 + 42 * l) | 0) + ',' + ((12 + 27 * l) | 0) + ')');
-          gr.addColorStop(1, 'rgb(8,7,7)');
+          gr.addColorStop(0, 'rgb(' + ((22 + 104 * l * wob) | 0) + ',' + ((15 + 54 * l * wob) | 0) + ',' + ((10 + 32 * l * wob) | 0) + ')');
+          gr.addColorStop(0.42, 'rgb(' + ((13 + 38 * l) | 0) + ',' + ((10 + 22 * l) | 0) + ',' + ((8 + 15 * l) | 0) + ')');
+          gr.addColorStop(1, 'rgb(5,4,4)');
           g.fillStyle = gr;
           g.strokeStyle = gr;
           g.lineJoin = 'round';
-          g.lineWidth = 0.16;
+          g.lineWidth = 0.10;
           g.fill(st.path);
           g.stroke(st.path);
+          g.fillStyle = 'rgba(0,0,0,0.26)';
+          g.fill(st.facet);
           if (lvl > 0.06) {
             var n = st.pts.length;
             var pa = st.pts[(st.topIdx + n - 1) % n], pb = st.pts[st.topIdx], pc = st.pts[(st.topIdx + 1) % n];
-            g.strokeStyle = 'rgba(255,160,90,' + (0.45 * lvl * fl * st.bright).toFixed(3) + ')';
-            g.lineWidth = 0.09;
+            g.strokeStyle = 'rgba(255,150,80,' + (0.26 * lvl * fl * st.bright).toFixed(3) + ')';
+            g.lineWidth = 0.07;
             g.beginPath();
             g.moveTo(pa[0], pa[1]);
             g.lineTo(pb[0], pb[1]);
