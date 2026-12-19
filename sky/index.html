@@ -12,9 +12,7 @@
 <style>
   :root {
     --ink: #10241f;
-    --fg-top: #f7fbfa;
     --fg-bot: #f7fbfa;
-    --sh-top: 0 1px 16px rgba(4, 8, 20, .3);
     --sh-bot: 0 1px 16px rgba(4, 8, 20, .3);
     --sky-top: #2f5f9e;
     --sky-mid: #7fa3cc;
@@ -29,7 +27,7 @@
     min-height: 100vh;
     min-height: 100dvh;
     background: #2f5f9e;
-    color: var(--fg-top);
+    color: #fff;
     font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
@@ -53,88 +51,162 @@
     min-height: 100dvh;
     max-width: 980px;
     margin: 0 auto;
-    padding: 28px 24px 24px;
+    padding: 26px 24px 24px;
     display: flex;
     flex-direction: column;
   }
 
   .top {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-start;
     align-items: flex-start;
-    gap: 16px;
-    color: var(--fg-top);
-    text-shadow: var(--sh-top);
+  }
+
+  .info {
+    max-width: 320px;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(4, 8, 20, .45), 0 2px 16px rgba(4, 8, 20, .35);
   }
 
   h1 {
-    margin: 0;
-    font-size: 13px;
+    margin: 0 0 7px;
+    font-size: 11px;
     line-height: 1.5;
     letter-spacing: .1em;
     text-transform: uppercase;
-    font-weight: 650;
+    font-weight: 600;
   }
 
-  .clock {
-    margin: 0;
-    text-align: right;
-    line-height: 1.25;
+  .line {
+    margin: 0 0 3px;
+    font-size: 12px;
+    line-height: 1.55;
+    font-weight: 400;
     font-variant-numeric: tabular-nums;
   }
 
-  .clock time {
-    display: block;
-    font-size: 16px;
-    font-weight: 650;
-    letter-spacing: -.01em;
+  .line.main-line { font-weight: 500; }
+
+  .facts-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 14px;
+    margin-bottom: 0;
   }
 
-  .clock span {
-    display: block;
-    font-size: 12px;
+  .facts-line b {
     font-weight: 500;
   }
 
-  .now {
-    margin-top: auto;
-    padding-top: 48px;
-    color: var(--fg-bot);
-    text-shadow: var(--sh-bot);
-  }
-
-  .next {
-    margin: 0 0 8px;
-    font-size: clamp(18px, 2.4vw, 22px);
-    font-weight: 650;
-    letter-spacing: -.02em;
-    line-height: 1.25;
-  }
-
-  .facts {
+  .picker {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px 22px;
-    margin: 0 0 28px;
-    font-size: 13px;
-    line-height: 1.5;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .facts div {
-    display: flex;
-    align-items: baseline;
+    align-items: center;
     gap: 6px;
+    margin-top: 13px;
+    text-shadow: none;
   }
 
-  .facts dt { font-weight: 500; }
+  .picker input {
+    width: 150px;
+    height: 30px;
+    padding: 0 11px;
+    border: 1px solid rgba(255, 255, 255, .34);
+    border-radius: 999px;
+    background: rgba(10, 20, 40, .16);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.2;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+  }
 
-  .facts dd {
-    margin: 0;
-    font-weight: 650;
+  .picker input::-webkit-search-cancel-button { display: none; }
+
+  .picker input::placeholder { color: rgba(255, 255, 255, .8); opacity: 1; }
+
+  .picker input:focus {
+    border-color: rgba(255, 255, 255, .75);
+    background: rgba(10, 20, 40, .3);
+  }
+
+  .picker button {
+    height: 30px;
+    padding: 0 11px;
+    border: 1px solid rgba(255, 255, 255, .34);
+    border-radius: 999px;
+    background: rgba(10, 20, 40, .16);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.2;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .picker button:hover,
+  .picker button:focus-visible {
+    background: rgba(10, 20, 40, .32);
+    border-color: rgba(255, 255, 255, .7);
+    outline: none;
+  }
+
+  .suggest {
+    list-style: none;
+    margin: 6px 0 0;
+    padding: 4px;
+    width: 260px;
+    max-width: 100%;
+    background: rgba(8, 16, 34, .45);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    text-shadow: none;
+  }
+
+  .suggest button {
+    display: block;
+    width: 100%;
+    padding: 6px 8px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: #fff;
+    font: inherit;
+    font-size: 12px;
+    line-height: 1.35;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .suggest button:hover,
+  .suggest button.is-active {
+    background: rgba(255, 255, 255, .16);
+  }
+
+  .sug-name { display: block; font-weight: 500; }
+
+  .sug-sub { display: block; font-size: 11px; color: rgba(255, 255, 255, .76); }
+
+  .note {
+    margin: 7px 0 0;
+    font-size: 11px;
+    line-height: 1.5;
+    font-weight: 400;
+    color: #fff;
   }
 
   footer {
+    margin-top: auto;
+    padding-top: 48px;
     color: var(--fg-bot);
     text-shadow: var(--sh-bot);
     display: grid;
@@ -160,9 +232,10 @@
   .foot-links a:hover { text-decoration: underline; }
 
   @media (max-width: 560px) {
-    .wrap { padding: 24px 20px 20px; }
-    .facts { gap: 6px 16px; margin-bottom: 24px; }
-    .now { padding-top: 40px; }
+    .wrap { padding: 22px 20px 20px; }
+    .picker input { width: 166px; font-size: 16px; }
+    .picker button { height: 32px; }
+    .suggest { width: 280px; }
   }
 </style>
 </head>
@@ -171,18 +244,23 @@
 
 <main class="wrap">
   <header class="top">
-    <h1>Sky over Brussels</h1>
-    <p class="clock"><time id="clock">--:--</time><span>Brussels time</span></p>
-  </header>
+    <div class="info">
+      <h1>Sky over <span id="place">Brussels</span></h1>
+      <p class="line main-line"><time id="clock">--:--</time> local time · <span id="next">Reading the sky…</span></p>
+      <p class="line facts-line">
+        <span>Sunrise <b id="sunrise">—</b></span>
+        <span>Sunset <b id="sunset">—</b></span>
+        <span id="cloud-fact" hidden>Clouds <b id="clouds">—</b></span>
+      </p>
 
-  <section class="now" aria-label="Sun today">
-    <p class="next" id="next">Reading the sky…</p>
-    <dl class="facts">
-      <div><dt>Sunrise</dt><dd id="sunrise">—</dd></div>
-      <div><dt>Sunset</dt><dd id="sunset">—</dd></div>
-      <div id="cloud-fact" hidden><dt>Clouds</dt><dd id="clouds">—</dd></div>
-    </dl>
-  </section>
+      <form class="picker" id="place-form" autocomplete="off" novalidate>
+        <input id="place-input" type="search" placeholder="Change city" aria-label="Search a city" role="combobox" aria-expanded="false" aria-controls="suggestions" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="80" />
+        <button id="locate" type="button">My position</button>
+      </form>
+      <ul id="suggestions" class="suggest" role="listbox" aria-label="City suggestions" hidden></ul>
+      <p id="place-note" class="note" role="status" aria-live="polite" hidden></p>
+    </div>
+  </header>
 
   <footer>
     <div class="foot-links">
@@ -198,24 +276,28 @@
 (function () {
   'use strict';
 
-  var LAT = 50.8503;
-  var LON = 4.3517;
-  var TZ = 'Europe/Brussels';
+  var DEFAULT_PLACE = { name: 'Brussels', lat: 50.8503, lon: 4.3517, tz: 'Europe/Brussels' };
+  var STORAGE_KEY = 'loouis.sky.place.v1';
   var RAD = Math.PI / 180;
-  var WEATHER_URL = 'https://api.open-meteo.com/v1/forecast?latitude=' + LAT + '&longitude=' + LON + '&current=cloud_cover&timezone=' + encodeURIComponent(TZ);
   var CLOUD_REFRESH_MS = 10 * 60 * 1000;
+  var GEO_URL = 'https://geocoding-api.open-meteo.com/v1/search';
+  var WEATHER_URL = 'https://api.open-meteo.com/v1/forecast';
+  var REVERSE_URL = 'https://api.bigdatacloud.net/data/reverse-geocode-client';
 
   var root = document.documentElement;
   var metaTheme = document.querySelector('meta[name="theme-color"]');
+  var placeEl = document.getElementById('place');
   var clockEl = document.getElementById('clock');
   var nextEl = document.getElementById('next');
   var sunriseEl = document.getElementById('sunrise');
   var sunsetEl = document.getElementById('sunset');
   var cloudsEl = document.getElementById('clouds');
   var cloudFactEl = document.getElementById('cloud-fact');
-
-  var dateFmt = new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' });
-  var timeFmt = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  var formEl = document.getElementById('place-form');
+  var inputEl = document.getElementById('place-input');
+  var locateEl = document.getElementById('locate');
+  var suggestEl = document.getElementById('suggestions');
+  var noteEl = document.getElementById('place-note');
 
   var INK = [16, 36, 31];
   var LIGHT_TEXT = '#f7fbfa';
@@ -236,6 +318,24 @@
     { el: 40, top: [44, 104, 186], mid: [100, 164, 226], bottom: [192, 222, 246] },
     { el: 90, top: [38, 96, 178], mid: [94, 156, 220], bottom: [186, 218, 244] }
   ];
+
+  var state = { name: DEFAULT_PLACE.name, lat: DEFAULT_PLACE.lat, lon: DEFAULT_PLACE.lon, tz: DEFAULT_PLACE.tz };
+  var dateFmt = null;
+  var timeFmt = null;
+
+  var clouds = null;
+  var lastCloudTry = 0;
+  var weatherSeq = 0;
+  var weatherController = null;
+
+  var searchSeq = 0;
+  var searchTimer = null;
+  var searchAbort = null;
+  var results = [];
+  var resultsQuery = '';
+  var activeIndex = -1;
+
+  var geoSeq = 0;
 
   function mod(a, n) { return ((a % n) + n) % n; }
 
@@ -267,17 +367,31 @@
     return { decl: decl, eqTime: eqTime };
   }
 
-  function solarElevation(date) {
+  function solarElevation(date, lat, lon) {
     var pos = sunPosition(date);
     var utcMinutes = date.getUTCHours() * 60 + date.getUTCMinutes() + date.getUTCSeconds() / 60;
-    var trueSolarTime = mod(utcMinutes + pos.eqTime + 4 * LON, 1440);
+    var trueSolarTime = mod(utcMinutes + pos.eqTime + 4 * lon, 1440);
     var hourAngle = trueSolarTime / 4 - 180;
-    var cosZenith = Math.sin(LAT * RAD) * Math.sin(pos.decl * RAD) +
-                    Math.cos(LAT * RAD) * Math.cos(pos.decl * RAD) * Math.cos(hourAngle * RAD);
+    var cosZenith = Math.sin(lat * RAD) * Math.sin(pos.decl * RAD) +
+                    Math.cos(lat * RAD) * Math.cos(pos.decl * RAD) * Math.cos(hourAngle * RAD);
     return Math.asin(Math.max(-1, Math.min(1, cosZenith))) / RAD;
   }
 
-  function brusselsDate(date) {
+  function setFormatters(tz) {
+    try {
+      dateFmt = new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' });
+      timeFmt = new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+      state.tz = tz;
+      return true;
+    } catch (e) {
+      dateFmt = new Intl.DateTimeFormat('en-CA', { timeZone: 'UTC', year: 'numeric', month: '2-digit', day: '2-digit' });
+      timeFmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+      state.tz = 'UTC';
+      return false;
+    }
+  }
+
+  function localDate(date) {
     var out = {};
     dateFmt.formatToParts(date).forEach(function (part) {
       if (part.type === 'year') out.year = Number(part.value);
@@ -287,15 +401,15 @@
     return out;
   }
 
-  // Sunrise and sunset for one Brussels calendar day, as real instants.
-  function sunTimes(year, month, day) {
+  // Sunrise and sunset for one local calendar day, as real instants.
+  function sunTimes(year, month, day, lat, lon) {
     var noonUTC = new Date(Date.UTC(year, month - 1, day, 12, 0, 0));
     var pos = sunPosition(noonUTC);
-    var cosH = (Math.cos(90.833 * RAD) - Math.sin(LAT * RAD) * Math.sin(pos.decl * RAD)) /
-               (Math.cos(LAT * RAD) * Math.cos(pos.decl * RAD));
-    if (cosH >= 1 || cosH <= -1) return null;
+    var cosH = (Math.cos(90.833 * RAD) - Math.sin(lat * RAD) * Math.sin(pos.decl * RAD)) /
+               (Math.cos(lat * RAD) * Math.cos(pos.decl * RAD));
+    if (!isFinite(cosH) || cosH >= 1 || cosH <= -1) return null;
     var ha = Math.acos(cosH) / RAD;
-    var solarNoonUTC = 720 - 4 * LON - pos.eqTime;
+    var solarNoonUTC = 720 - 4 * lon - pos.eqTime;
     var base = Date.UTC(year, month - 1, day);
     return {
       sunrise: new Date(base + (solarNoonUTC - 4 * ha) * 60000),
@@ -303,12 +417,12 @@
     };
   }
 
-  function nextEvent(now) {
-    var d = brusselsDate(now);
+  function nextEvent(now, loc) {
+    var d = localDate(now);
     var events = [];
     for (var k = 0; k < 3; k++) {
       var day = new Date(Date.UTC(d.year, d.month - 1, d.day + k));
-      var times = sunTimes(day.getUTCFullYear(), day.getUTCMonth() + 1, day.getUTCDate());
+      var times = sunTimes(day.getUTCFullYear(), day.getUTCMonth() + 1, day.getUTCDate(), loc.lat, loc.lon);
       if (!times) continue;
       events.push({ name: 'Sunrise', time: times.sunrise });
       events.push({ name: 'Sunset', time: times.sunset });
@@ -404,38 +518,86 @@
 
   var INK_L = luminance(INK);
 
-  // Pick the text colour with the best contrast on a given sky colour.
-  function setTone(rgb, key) {
+  // Footer text (top text stays white): pick the colour with the best contrast.
+  function setFooterTone(rgb) {
     var L = luminance(rgb);
     var whiteContrast = 1.05 / (L + 0.05);
     var inkContrast = (L + 0.05) / (INK_L + 0.05);
     var useLight = whiteContrast >= inkContrast;
-    root.style.setProperty('--fg-' + key, useLight ? LIGHT_TEXT : DARK_TEXT);
-    root.style.setProperty('--sh-' + key, useLight ? LIGHT_SHADOW : DARK_SHADOW);
+    root.style.setProperty('--fg-bot', useLight ? LIGHT_TEXT : DARK_TEXT);
+    root.style.setProperty('--sh-bot', useLight ? LIGHT_SHADOW : DARK_SHADOW);
   }
 
-  var clouds = null;
-  var lastCloudTry = 0;
+  // ----- Saved place -----
+
+  function loadSaved() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      var p = JSON.parse(raw);
+      if (!p || typeof p.name !== 'string' || !p.name) return null;
+      var lat = Number(p.lat);
+      var lon = Number(p.lon);
+      if (!isFinite(lat) || !isFinite(lon)) return null;
+      if (lat < -90 || lat > 90 || lon < -180 || lon > 180) return null;
+      return {
+        name: p.name.slice(0, 80),
+        lat: lat,
+        lon: lon,
+        tz: typeof p.tz === 'string' && p.tz ? p.tz : 'UTC'
+      };
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function savePlace() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        name: state.name,
+        lat: state.lat,
+        lon: state.lon,
+        tz: state.tz
+      }));
+    } catch (e) {
+      // Storage can be off. The page still works for this visit.
+    }
+  }
+
+  // ----- Weather and sky paint -----
 
   function loadClouds(now) {
     if (typeof fetch !== 'function') return;
     if (now.getTime() - lastCloudTry < CLOUD_REFRESH_MS) return;
     lastCloudTry = now.getTime();
+    var seq = weatherSeq;
     var controller = typeof AbortController === 'function' ? new AbortController() : null;
+    weatherController = controller;
     var abortTimer = controller ? setTimeout(function () { controller.abort(); }, 8000) : null;
+    var url = WEATHER_URL +
+      '?latitude=' + encodeURIComponent(state.lat.toFixed(4)) +
+      '&longitude=' + encodeURIComponent(state.lon.toFixed(4)) +
+      '&current=cloud_cover&timezone=auto';
     var options = controller ? { signal: controller.signal } : {};
-    fetch(WEATHER_URL, options)
+    fetch(url, options)
       .then(function (res) {
         if (!res.ok) throw new Error('status ' + res.status);
         return res.json();
       })
       .then(function (data) {
+        if (seq !== weatherSeq || controller !== weatherController) return;
         var value = data && data.current ? Number(data.current.cloud_cover) : NaN;
         if (!isFinite(value)) throw new Error('missing cloud cover');
         clouds = Math.max(0, Math.min(100, value));
         if (cloudFactEl && cloudsEl) {
           cloudsEl.textContent = Math.round(clouds) + '%';
           cloudFactEl.hidden = false;
+        }
+        if (data.timezone && typeof data.timezone === 'string' && data.timezone !== state.tz) {
+          if (setFormatters(data.timezone)) {
+            updateInfo(new Date());
+            savePlace();
+          }
         }
         paint(new Date());
       })
@@ -444,34 +606,35 @@
       })
       .then(function () {
         if (abortTimer) clearTimeout(abortTimer);
+        if (controller === weatherController) weatherController = null;
       });
   }
 
   function paint(now) {
-    var sky = skyColors(solarElevation(now), clouds);
+    var sky = skyColors(solarElevation(now, state.lat, state.lon), clouds);
     root.style.setProperty('--sky-top', toCss(sky.top));
     root.style.setProperty('--sky-mid', toCss(sky.mid));
     root.style.setProperty('--sky-bottom', toCss(sky.bottom));
     if (metaTheme) metaTheme.setAttribute('content', toCss(sky.top));
-    setTone(sky.top, 'top');
-    setTone(sky.bottom, 'bot');
+    setFooterTone(sky.bottom);
   }
 
   function updateInfo(now) {
-    var d = brusselsDate(now);
+    var d = localDate(now);
     clockEl.textContent = timeFmt.format(now);
     clockEl.dateTime = now.toISOString();
 
-    var today = sunTimes(d.year, d.month, d.day);
+    var today = sunTimes(d.year, d.month, d.day, state.lat, state.lon);
     sunriseEl.textContent = today ? timeFmt.format(today.sunrise) : '—';
     sunsetEl.textContent = today ? timeFmt.format(today.sunset) : '—';
 
-    var event = nextEvent(now);
+    var event = nextEvent(now, state);
     if (event) {
       nextEl.textContent = event.name + ' ' + describeIn(event.time.getTime() - now.getTime());
       nextEl.title = event.name + ' at ' + timeFmt.format(event.time);
     } else {
-      nextEl.textContent = '';
+      nextEl.textContent = 'No sunrise or sunset for now';
+      nextEl.removeAttribute('title');
     }
   }
 
@@ -482,7 +645,293 @@
     loadClouds(now);
   }
 
-  refresh();
+  function applyLocation(place, opts) {
+    state = { name: place.name, lat: Number(place.lat), lon: Number(place.lon), tz: place.tz || 'UTC' };
+    setFormatters(state.tz);
+    placeEl.textContent = state.name;
+    document.title = 'Sky over ' + state.name + ' — Scroll less. Study more.';
+
+    weatherSeq++;
+    if (weatherController) {
+      weatherController.abort();
+      weatherController = null;
+    }
+    clouds = null;
+    lastCloudTry = 0;
+    cloudFactEl.hidden = true;
+    cloudsEl.textContent = '—';
+
+    if (opts && opts.save) savePlace();
+
+    var now = new Date();
+    updateInfo(now);
+    paint(now);
+    loadClouds(now);
+  }
+
+  // ----- Notes and suggestions -----
+
+  function showNote(msg) {
+    noteEl.textContent = msg || '';
+    noteEl.hidden = !msg;
+  }
+
+  function clearNote() { showNote(''); }
+
+  function clearSuggestions() {
+    results = [];
+    resultsQuery = '';
+    activeIndex = -1;
+    suggestEl.innerHTML = '';
+    suggestEl.hidden = true;
+    inputEl.setAttribute('aria-expanded', 'false');
+    inputEl.removeAttribute('aria-activedescendant');
+  }
+
+  function updateActive() {
+    var buttons = suggestEl.querySelectorAll('button[role="option"]');
+    for (var i = 0; i < buttons.length; i++) {
+      var on = i === activeIndex;
+      buttons[i].classList.toggle('is-active', on);
+      buttons[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    if (activeIndex >= 0 && activeIndex < buttons.length) {
+      inputEl.setAttribute('aria-activedescendant', buttons[activeIndex].id);
+      if (buttons[activeIndex].scrollIntoView) buttons[activeIndex].scrollIntoView({ block: 'nearest' });
+    } else {
+      inputEl.removeAttribute('aria-activedescendant');
+    }
+  }
+
+  function renderSuggestions() {
+    suggestEl.innerHTML = '';
+    if (!results.length) {
+      suggestEl.hidden = true;
+      inputEl.setAttribute('aria-expanded', 'false');
+      inputEl.removeAttribute('aria-activedescendant');
+      return;
+    }
+    results.forEach(function (r, i) {
+      var li = document.createElement('li');
+      li.setAttribute('role', 'presentation');
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'suggestion-' + i;
+      btn.setAttribute('role', 'option');
+      btn.setAttribute('aria-selected', i === activeIndex ? 'true' : 'false');
+      if (i === activeIndex) btn.classList.add('is-active');
+
+      var name = document.createElement('span');
+      name.className = 'sug-name';
+      name.textContent = r.name;
+      btn.appendChild(name);
+
+      var subText = [r.region, r.country].filter(Boolean).join(', ');
+      if (subText) {
+        var sub = document.createElement('span');
+        sub.className = 'sug-sub';
+        sub.textContent = subText;
+        btn.appendChild(sub);
+      }
+
+      btn.addEventListener('click', function () { selectResult(r); });
+      li.appendChild(btn);
+      suggestEl.appendChild(li);
+    });
+    suggestEl.hidden = false;
+    inputEl.setAttribute('aria-expanded', 'true');
+    updateActive();
+  }
+
+  function normalizeResults(list) {
+    var out = [];
+    if (!Array.isArray(list)) return out;
+    list.forEach(function (r) {
+      if (!r || typeof r.name !== 'string') return;
+      var lat = Number(r.latitude);
+      var lon = Number(r.longitude);
+      if (!isFinite(lat) || !isFinite(lon)) return;
+      var region = r.admin1 && r.admin1 !== r.name ? r.admin1 : '';
+      var country = r.country || '';
+      out.push({
+        name: r.name,
+        region: region,
+        country: country,
+        label: r.name + (country ? ', ' + country : ''),
+        lat: lat,
+        lon: lon,
+        tz: typeof r.timezone === 'string' ? r.timezone : ''
+      });
+    });
+    return out;
+  }
+
+  function selectResult(r) {
+    geoSeq++;
+    clearTimeout(searchTimer);
+    searchSeq++;
+    if (searchAbort) {
+      searchAbort.abort();
+      searchAbort = null;
+    }
+    inputEl.value = '';
+    clearSuggestions();
+    clearNote();
+    inputEl.blur();
+    applyLocation({ name: r.label, lat: r.lat, lon: r.lon, tz: r.tz || 'UTC' }, { save: true });
+  }
+
+  function runSearch(query, pickFirst) {
+    if (typeof fetch !== 'function') {
+      showNote('Search is not available in this browser.');
+      return;
+    }
+    searchSeq++;
+    var seq = searchSeq;
+    if (searchAbort) searchAbort.abort();
+    searchAbort = typeof AbortController === 'function' ? new AbortController() : null;
+    var controller = searchAbort;
+    var url = GEO_URL + '?name=' + encodeURIComponent(query) + '&count=6&language=en&format=json';
+    fetch(url, controller ? { signal: controller.signal } : {})
+      .then(function (res) {
+        if (!res.ok) throw new Error('status ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        if (seq !== searchSeq) return;
+        results = normalizeResults(data && data.results);
+        resultsQuery = query;
+        activeIndex = results.length ? 0 : -1;
+        if (pickFirst && results.length) {
+          selectResult(results[0]);
+          return;
+        }
+        renderSuggestions();
+        if (!results.length) showNote('No place found for “' + query + '”.');
+        else clearNote();
+      })
+      .catch(function () {
+        if (seq !== searchSeq) return;
+        if (pickFirst) showNote('Search failed. Check your connection and try again.');
+      });
+  }
+
+  // ----- Manual search -----
+
+  inputEl.addEventListener('input', function () {
+    var q = inputEl.value.trim();
+    clearNote();
+    clearTimeout(searchTimer);
+    if (q !== resultsQuery) clearSuggestions();
+    if (q.length < 2) {
+      searchSeq++;
+      if (searchAbort) {
+        searchAbort.abort();
+        searchAbort = null;
+      }
+      return;
+    }
+    searchTimer = setTimeout(function () { runSearch(q, false); }, 250);
+  });
+
+  inputEl.addEventListener('keydown', function (e) {
+    if (!results.length) return;
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      activeIndex = (activeIndex + 1) % results.length;
+      updateActive();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      activeIndex = (activeIndex - 1 + results.length) % results.length;
+      updateActive();
+    } else if (e.key === 'Escape') {
+      e.preventDefault();
+      clearSuggestions();
+    }
+  });
+
+  formEl.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var q = inputEl.value.trim();
+    if (!q) {
+      inputEl.focus();
+      return;
+    }
+    clearTimeout(searchTimer);
+    if (resultsQuery === q && results.length) {
+      var chosen = results[activeIndex >= 0 ? activeIndex : 0];
+      selectResult(chosen);
+      return;
+    }
+    runSearch(q, true);
+  });
+
+  // ----- GPS button: asks for the position only on click -----
+
+  function reverseGeocode(lat, lon, cb) {
+    if (typeof fetch !== 'function') { cb(''); return; }
+    var controller = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, 6000) : null;
+    var url = REVERSE_URL +
+      '?latitude=' + encodeURIComponent(lat) +
+      '&longitude=' + encodeURIComponent(lon) +
+      '&localityLanguage=en';
+    fetch(url, controller ? { signal: controller.signal } : {})
+      .then(function (res) {
+        if (!res.ok) throw new Error('status ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        var city = data && (data.city || data.locality || data.principalSubdivision) ? (data.city || data.locality || data.principalSubdivision) : '';
+        var country = data && data.countryName ? data.countryName : '';
+        var name = city ? (country && city !== country ? city + ', ' + country : city) : '';
+        cb(name);
+      })
+      .catch(function () { cb(''); })
+      .then(function () { if (timer) clearTimeout(timer); });
+  }
+
+  locateEl.addEventListener('click', function () {
+    if (!('geolocation' in navigator)) {
+      showNote('Location is not available in this browser.');
+      return;
+    }
+    var seq = ++geoSeq;
+    clearTimeout(searchTimer);
+    searchSeq++;
+    clearSuggestions();
+    showNote('Finding your position…');
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      if (seq !== geoSeq) return;
+      var lat = pos.coords.latitude;
+      var lon = pos.coords.longitude;
+      var deviceTz = '';
+      try { deviceTz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+      var fallbackName = lat.toFixed(2) + '°, ' + lon.toFixed(2) + '°';
+      applyLocation({ name: fallbackName, lat: lat, lon: lon, tz: deviceTz || 'UTC' }, { save: true });
+      reverseGeocode(lat, lon, function (name) {
+        if (seq !== geoSeq) return;
+        if (name) {
+          state.name = name;
+          placeEl.textContent = name;
+          document.title = 'Sky over ' + name + ' — Scroll less. Study more.';
+          savePlace();
+        }
+        clearNote();
+      });
+    }, function (err) {
+      if (seq !== geoSeq) return;
+      var msg = 'Location not shared. Still showing ' + state.name + '.';
+      if (err && err.code === 1) msg = 'Location not allowed. Still showing ' + state.name + '.';
+      else if (err && err.code === 3) msg = 'Location took too long. Still showing ' + state.name + '.';
+      showNote(msg);
+    }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
+  });
+
+  // ----- Start -----
+
+  var saved = loadSaved();
+  applyLocation(saved || DEFAULT_PLACE, { save: false });
 
   // Refresh at the start of each minute, and again when the tab comes back.
   function scheduleTick() {
