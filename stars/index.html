@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Stars — Scroll less. Study more.</title>
+<meta name="description" content="A fullscreen slowly turning night sky with stars and the Milky Way, with a soft synthesized night sound." />
+<link rel="canonical" href="https://loouis.xyz/stars" />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#050914" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1f1a'/%3E%3Cpath d='M10 23 14 9' stroke='%23cdf0e4' stroke-width='3'/%3E%3Cpath d='M16 23 20 9' stroke='%230f8f74' stroke-width='3'/%3E%3Cpath d='M22 23 26 9' stroke='%237bd3ba' stroke-width='3'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="/ambient/ambient.css" />
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<script src="/ambient/ambient.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  function createNightSound(ctx, master) {
+    var brown = Ambient.noiseBuffer(ctx, 3, 'brown');
+    var wind = Ambient.noiseSource(ctx, brown);
+    var lp = ctx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.value = 420;
+    var gWind = Ambient.gain(ctx, 0.085);
+    wind.connect(lp);
+    lp.connect(gWind);
+    gWind.connect(master);
+
+    var lfo = ctx.createOscillator();
+    lfo.frequency.value = 0.07;
+    var lfoGain = Ambient.gain(ctx, 0.032);
+    lfo.connect(lfoGain);
+    lfoGain.connect(gWind.gain);
+
+    var padGain = Ambient.gain(ctx, 0.018);
+    var pad1 = ctx.createOscillator();
+    pad1.type = 'sine';
+    pad1.frequency.value = 73.42;
+    var pad2 = ctx.createOscillator();
+    pad2.type = 'sine';
+    pad2.frequency.value = 110;
+    pad1.connect(padGain);
+    pad2.connect(padGain);
+    padGain.connect(master);
+
+    var running = false;
+    var timers = [];
+
+    function chirp() {
+      if (!running) return;
+      var base = 2800 + Math.random() * 900;
+      var t = ctx.currentTime;
+      var count = 2 + Math.floor(Math.random() * 3);
+      for (var i = 0; i < count; i++) {
+        var osc = ctx.createOscillator();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(base, t + i * 0.075);
+        var gn = ctx.createGain();
+        gn.gain.setValueAtTime(0.0001, t + i * 0.075);
+        gn.gain.exponentialRampToValueAtTime(0.01 + Math.random() * 0.007, t + i * 0.075 + 0.012);
+        gn.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.075 + 0.05);
+        osc.connect(gn);
+        gn.connect(master);
+        osc.start(t + i * 0.075);
+        osc.stop(t + i * 0.075 + 0.06);
+      }
+      timers.push(setTimeout(chirp, 1200 + Math.random() * 3000));
+    }
+
+    return {
+      start: function () {
+        if (running) return;
+        running = true;
+        wind.start();
+        lfo.start();
+        pad1.start();
+        pad2.start();
+        timers.push(setTimeout(chirp, 900));
+      },
+      dispose: function () {
+        running = false;
+        timers.forEach(function (id) { clearTimeout(id); });
+        timers = [];
+        [wind, lfo, pad1, pad2].forEach(function (s) {
+          try { s.stop(); } catch (e) {}
+          try { s.disconnect(); } catch (e) {}
+        });
+        [lp, gWind, lfoGain, padGain].forEach(function (n) { try { n.disconnect(); } catch (e) {} });
+      }
+    };
+  }
+
+  Ambient.init({
+    title: 'Stars',
+    subtitle: 'The night sky, turning slowly',
+    sound: { create: createNightSound },
+    setup: function (env) {
+      var g = env.ctx;
+      var sky = document.createElement('canvas');
+      var skyCtx = sky.getContext('2d');
+      var pivot = { x: 0, y: 0 };
+      var radius = 0;
+      var skySize = 0;
+      var bright = [];
+      var bgGrad = null;
+      var hillGrad = null;
+      var rot = 0;
+      var shoot = null;
+      var nextShoot = 4 + Math.random() * 5;
+
+      function build(w, h, dpr) {
+        pivot.x = w * 0.5;
+        pivot.y = h * 0.95;
+        var maxD = 0;
+        [[0, 0], [w, 0], [0, h], [w, h]].forEach(function (c) {
+          var d = Math.hypot(c[0] - pivot.x, c[1] - pivot.y);
+          if (d > maxD) maxD = d;
+        });
+        radius = maxD * 1.06;
+        var scale = Math.min(dpr, w > 900 ? 1 : 1.5);
+        skySize = Math.ceil(radius * 2);
+        sky.width = Math.max(1, Math.ceil(skySize * scale));
+        sky.height = Math.max(1, Math.ceil(skySize * scale));
+        skyCtx.setTransform(scale, 0, 0, scale, 0, 0);
+        skyCtx.clearRect(0, 0, skySize, skySize);
+        skyCtx.save();
+        skyCtx.translate(skySize / 2, skySize / 2);
+
+        // Milky Way band.
+        var bandAngle = -0.58;
+        skyCtx.save();
+        skyCtx.rotate(bandAngle);
+        var bandLen = radius * 2.05;
+        var bandW = radius * 0.42;
+        var bandFill = skyCtx.createLinearGradient(0, -bandW, 0, bandW);
+        bandFill.addColorStop(0, 'rgba(140,160,235,0)');
+        bandFill.addColorStop(0.36, 'rgba(150,165,235,0)');
+        bandFill.addColorStop(0.5, 'rgba(195,205,255,0.11)');
+        bandFill.addColorStop(0.64, 'rgba(150,165,235,0)');
+        bandFill.addColorStop(1, 'rgba(140,160,235,0)');
+        skyCtx.fillStyle = bandFill;
+        skyCtx.fillRect(-bandLen / 2, -bandW, bandLen, bandW * 2);
+        for (var i = 0; i < 120; i++) {
+          var bx = (Math.random() - 0.5) * bandLen;
+          var by = (Math.random() + Math.random() - 1) * bandW * 0.72;
+          var br = 42 + Math.random() * 95;
+          var alpha = 0.055 + Math.random() * 0.075;
+          var grad = skyCtx.createRadialGradient(bx, by, 0, bx, by, br);
+          grad.addColorStop(0, 'rgba(205,212,255,' + alpha.toFixed(3) + ')');
+          grad.addColorStop(0.5, 'rgba(160,155,232,' + (alpha * 0.55).toFixed(3) + ')');
+          grad.addColorStop(1, 'rgba(120,120,200,0)');
+          skyCtx.fillStyle = grad;
+          skyCtx.fillRect(bx - br, by - br, br * 2, br * 2);
+        }
+
+        // Dense stars inside the band.
+        for (i = 0; i < 1200; i++) {
+          var sx = (Math.random() - 0.5) * radius * 2;
+          var sy = (Math.random() + Math.random() - 1) * radius * 0.3;
+          var sr = 0.24 + Math.random() * 0.9;
+          var sa = 0.3 + Math.random() * 0.6;
+          var sc = Math.random() < 0.25 ? '208,218,255' : '255,250,240';
+          skyCtx.fillStyle = 'rgba(' + sc + ',' + sa.toFixed(3) + ')';
+          skyCtx.beginPath();
+          skyCtx.arc(sx, sy, sr, 0, 6.2832);
+          skyCtx.fill();
+        }
+        skyCtx.restore();
+
+        // Field stars across the whole sky.
+        for (i = 0; i < 760; i++) {
+          var ang = Math.random() * 6.2832;
+          var dist = Math.sqrt(Math.random()) * radius * 0.98;
+          var fx = Math.cos(ang) * dist;
+          var fy = Math.sin(ang) * dist;
+          var fr = 0.3 + Math.pow(Math.random(), 2.2) * 1.3;
+          var fa = 0.28 + Math.random() * 0.64;
+          var fc = Math.random() < 0.18 ? '198,214,255' : (Math.random() < 0.12 ? '255,226,200' : '255,252,245');
+          skyCtx.fillStyle = 'rgba(' + fc + ',' + fa.toFixed(3) + ')';
+          skyCtx.beginPath();
+          skyCtx.arc(fx, fy, fr, 0, 6.2832);
+          skyCtx.fill();
+        }
+        skyCtx.restore();
+
+        // Bright twinkling stars, defined around the same pivot.
+        bright = [];
+        var count = Math.round(Math.max(16, Math.min(36, (w * h) / 32000)));
+        for (i = 0; i < count; i++) {
+          bright.push({
+            ang: Math.random() * 6.2832,
+            dist: Math.sqrt(Math.random()) * radius * 0.9,
+            r: 0.9 + Math.random() * 1.6,
+            phase: Math.random() * 6.28,
+            speed: 0.5 + Math.random() * 1.7,
+            col: Math.random() < 0.3 ? '205,222,255' : '255,250,238'
+          });
+        }
+
+        bgGrad = g.createLinearGradient(0, 0, 0, h);
+        bgGrad.addColorStop(0, '#04070f');
+        bgGrad.addColorStop(0.6, '#0a1122');
+        bgGrad.addColorStop(0.9, '#141c2e');
+        bgGrad.addColorStop(1, '#070b13');
+
+        hillGrad = g.createLinearGradient(0, h * 0.82, 0, h);
+        hillGrad.addColorStop(0, '#070b14');
+        hillGrad.addColorStop(1, '#03050a');
+      }
+
+      function resize(w, h, dpr) {
+        build(w, h, dpr);
+      }
+
+      function drawLandscape(w, h) {
+        // Soft horizon glow.
+        var glow = g.createLinearGradient(0, h * 0.78, 0, h * 0.92);
+        glow.addColorStop(0, 'rgba(60,86,126,0)');
+        glow.addColorStop(1, 'rgba(60,86,126,0.14)');
+        g.fillStyle = glow;
+        g.fillRect(0, h * 0.78, w, h * 0.14);
+
+        g.fillStyle = hillGrad;
+        g.beginPath();
+        g.moveTo(0, h * 0.855);
+        g.quadraticCurveTo(w * 0.16, h * 0.825, w * 0.34, h * 0.86);
+        g.quadraticCurveTo(w * 0.5, h * 0.885, w * 0.66, h * 0.85);
+        g.quadraticCurveTo(w * 0.84, h * 0.82, w, h * 0.86);
+        g.lineTo(w, h);
+        g.lineTo(0, h);
+        g.closePath();
+        g.fill();
+
+        // Pine silhouettes on the ridge.
+        g.fillStyle = '#04070d';
+        var trees = [
+          [0.09, 0.845, 26], [0.145, 0.84, 34], [0.2, 0.85, 22],
+          [0.77, 0.842, 30], [0.83, 0.83, 38], [0.9, 0.84, 24]
+        ];
+        trees.forEach(function (tr) {
+          var x = tr[0] * w;
+          var base = tr[1] * h + 10;
+          var size = tr[2] * Math.max(0.7, Math.min(1.4, w / 900));
+          for (var layer = 0; layer < 3; layer++) {
+            var y0 = base - size * (0.75 + layer * 0.42);
+            var half = size * (0.42 + layer * 0.1);
+            g.beginPath();
+            g.moveTo(x, y0 - size * 0.55);
+            g.lineTo(x - half, y0 + size * 0.35);
+            g.lineTo(x + half, y0 + size * 0.35);
+            g.closePath();
+            g.fill();
+          }
+          g.fillRect(x - 1.4, base - 2, 2.8, 16);
+        });
+      }
+
+      function frame(dt, t) {
+        var w = env.w, h = env.h;
+        rot += dt * 0.0055;
+
+        g.fillStyle = bgGrad;
+        g.fillRect(0, 0, w, h);
+
+        g.save();
+        g.translate(pivot.x, pivot.y);
+        g.rotate(rot);
+        g.drawImage(sky, -skySize / 2, -skySize / 2, skySize, skySize);
+        g.restore();
+
+        // Twinkling stars, rotated with the sky.
+        for (var i = 0; i < bright.length; i++) {
+          var s = bright[i];
+          var dx = Math.cos(s.ang + rot) * s.dist;
+          var dy = Math.sin(s.ang + rot) * s.dist;
+          var x = pivot.x + dx;
+          var y = pivot.y + dy;
+          if (y > h * 0.83) continue;
+          var a = 0.5 + 0.5 * Math.sin(t * s.speed + s.phase);
+          var alpha = 0.35 + 0.65 * a;
+          g.fillStyle = 'rgba(' + s.col + ',' + (alpha * 0.16).toFixed(3) + ')';
+          g.beginPath();
+          g.arc(x, y, s.r * 3.2, 0, 6.2832);
+          g.fill();
+          g.fillStyle = 'rgba(' + s.col + ',' + alpha.toFixed(3) + ')';
+          g.beginPath();
+          g.arc(x, y, s.r, 0, 6.2832);
+          g.fill();
+        }
+
+        // Occasional shooting star.
+        nextShoot -= dt;
+        if (!shoot && nextShoot <= 0) {
+          var startX = w * (0.15 + Math.random() * 0.65);
+          var startY = h * (0.08 + Math.random() * 0.25);
+          var angle = 0.45 + Math.random() * 0.35;
+          var speed = 520 + Math.random() * 220;
+          shoot = { x: startX, y: startY, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, life: 0, max: 0.55 + Math.random() * 0.35 };
+        }
+        if (shoot) {
+          shoot.life += dt;
+          shoot.x += shoot.vx * dt;
+          shoot.y += shoot.vy * dt;
+          var q = shoot.life / shoot.max;
+          if (q >= 1) {
+            shoot = null;
+            nextShoot = 6 + Math.random() * 9;
+          } else {
+            var tail = 0.09;
+            var tx = shoot.x - shoot.vx * tail;
+            var ty = shoot.y - shoot.vy * tail;
+            var lg = g.createLinearGradient(tx, ty, shoot.x, shoot.y);
+            lg.addColorStop(0, 'rgba(255,255,255,0)');
+            lg.addColorStop(1, 'rgba(240,246,255,' + (Math.sin(q * Math.PI) * 0.85).toFixed(3) + ')');
+            g.strokeStyle = lg;
+            g.lineWidth = 1.6;
+            g.lineCap = 'round';
+            g.beginPath();
+            g.moveTo(tx, ty);
+            g.lineTo(shoot.x, shoot.y);
+            g.stroke();
+          }
+        }
+
+        drawLandscape(w, h);
+      }
+
+      return { resize: resize, frame: frame };
+    }
+  });
+})();
+</script>
+</body>
+</html>

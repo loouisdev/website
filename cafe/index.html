@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Café — Scroll less. Study more.</title>
+<meta name="description" content="A warm café room with soft lamps, cups and drifting steam, fullscreen, with a synthesized café murmur." />
+<link rel="canonical" href="https://loouis.xyz/cafe" />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#24130d" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1f1a'/%3E%3Cpath d='M10 23 14 9' stroke='%23cdf0e4' stroke-width='3'/%3E%3Cpath d='M16 23 20 9' stroke='%230f8f74' stroke-width='3'/%3E%3Cpath d='M22 23 26 9' stroke='%237bd3ba' stroke-width='3'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="/ambient/ambient.css" />
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<script src="/ambient/ambient.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  function createCafeSound(ctx, master) {
+    var pink = Ambient.noiseBuffer(ctx, 3, 'pink');
+    var brown = Ambient.noiseBuffer(ctx, 3, 'brown');
+
+    var srcMurmur = Ambient.noiseSource(ctx, pink);
+    var bp = ctx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.value = 520;
+    bp.Q.value = 0.7;
+    var gMurmur = Ambient.gain(ctx, 0.13);
+    srcMurmur.connect(bp);
+    bp.connect(gMurmur);
+    gMurmur.connect(master);
+
+    var lfo = ctx.createOscillator();
+    lfo.frequency.value = 0.17;
+    var lfoGain = Ambient.gain(ctx, 0.035);
+    lfo.connect(lfoGain);
+    lfoGain.connect(gMurmur.gain);
+
+    var srcLow = Ambient.noiseSource(ctx, brown);
+    var lp = ctx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.value = 220;
+    var gLow = Ambient.gain(ctx, 0.06);
+    srcLow.connect(lp);
+    lp.connect(gLow);
+    gLow.connect(master);
+
+    var running = false;
+    var timer = null;
+
+    function clink() {
+      if (!running) return;
+      var t = ctx.currentTime;
+      var f = 1750 + Math.random() * 1500;
+      var osc = ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.value = f;
+      var gn = ctx.createGain();
+      gn.gain.setValueAtTime(0.0001, t);
+      gn.gain.exponentialRampToValueAtTime(0.014 + Math.random() * 0.012, t + 0.01);
+      gn.gain.exponentialRampToValueAtTime(0.0001, t + 0.3 + Math.random() * 0.2);
+      osc.connect(gn);
+      gn.connect(master);
+      osc.start(t);
+      osc.stop(t + 0.6);
+
+      if (Math.random() < 0.5) {
+        var osc2 = ctx.createOscillator();
+        osc2.type = 'sine';
+        osc2.frequency.value = f * 1.62;
+        var g2 = ctx.createGain();
+        g2.gain.setValueAtTime(0.0001, t + 0.015);
+        g2.gain.exponentialRampToValueAtTime(0.008, t + 0.025);
+        g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.28);
+        osc2.connect(g2);
+        g2.connect(master);
+        osc2.start(t + 0.015);
+        osc2.stop(t + 0.35);
+      }
+      timer = setTimeout(clink, 2200 + Math.random() * 4500);
+    }
+
+    return {
+      start: function () {
+        if (running) return;
+        running = true;
+        srcMurmur.start();
+        srcLow.start();
+        lfo.start();
+        timer = setTimeout(clink, 1200 + Math.random() * 1800);
+      },
+      dispose: function () {
+        running = false;
+        if (timer) clearTimeout(timer);
+        [srcMurmur, srcLow, lfo].forEach(function (s) {
+          try { s.stop(); } catch (e) {}
+          try { s.disconnect(); } catch (e) {}
+        });
+        [bp, gMurmur, lfoGain, lp, gLow].forEach(function (n) { try { n.disconnect(); } catch (e) {} });
+      }
+    };
+  }
+
+  Ambient.init({
+    title: 'Café',
+    subtitle: 'Warm light, cups and quiet talk',
+    sound: { create: createCafeSound },
+    setup: function (env) {
+      var g = env.ctx;
+      var bg = document.createElement('canvas');
+      var bgx = bg.getContext('2d');
+      var lamps = [];
+      var cupTops = [];
+      var steam = [];
+      var dust = [];
+      var steamSprite = document.createElement('canvas');
+      steamSprite.width = 32;
+      steamSprite.height = 32;
+      (function () {
+        var sg = steamSprite.getContext('2d');
+        var grad = sg.createRadialGradient(16, 16, 0, 16, 16, 16);
+        grad.addColorStop(0, 'rgba(255,243,228,0.55)');
+        grad.addColorStop(0.45, 'rgba(255,240,222,0.24)');
+        grad.addColorStop(1, 'rgba(255,240,222,0)');
+        sg.fillStyle = grad;
+        sg.beginPath();
+        sg.arc(16, 16, 16, 0, 6.2832);
+        sg.fill();
+      })();
+
+      function build(w, h, dpr) {
+        bg.width = Math.max(1, Math.round(w * dpr));
+        bg.height = Math.max(1, Math.round(h * dpr));
+        bgx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        var wall = bgx.createLinearGradient(0, 0, 0, h);
+        wall.addColorStop(0, '#1e0f0a');
+        wall.addColorStop(0.45, '#402315');
+        wall.addColorStop(0.72, '#32190f');
+        wall.addColorStop(1, '#1b0d08');
+        bgx.fillStyle = wall;
+        bgx.fillRect(0, 0, w, h);
+
+        // Soft bokeh on the back wall.
+        var bokeh = ['255,180,95', '255,205,130', '255,150,80', '230,160,90'];
+        var count = Math.round(Math.max(6, Math.min(14, w / 90)));
+        for (var i = 0; i < count; i++) {
+          var x = Math.random() * w;
+          var y = h * (0.12 + Math.random() * 0.48);
+          var r = 24 + Math.random() * 70;
+          var c = bokeh[Math.floor(Math.random() * bokeh.length)];
+          var a = 0.05 + Math.random() * 0.08;
+          var gr = bgx.createRadialGradient(x, y, 0, x, y, r);
+          gr.addColorStop(0, 'rgba(' + c + ',' + a + ')');
+          gr.addColorStop(1, 'rgba(' + c + ',0)');
+          bgx.fillStyle = gr;
+          bgx.fillRect(x - r, y - r, r * 2, r * 2);
+        }
+
+        // Wainscot line.
+        var yMid = h * 0.56;
+        bgx.fillStyle = 'rgba(18,9,6,0.35)';
+        bgx.fillRect(0, yMid, w, h * 0.16);
+        bgx.strokeStyle = 'rgba(255,190,120,0.08)';
+        bgx.lineWidth = 1;
+        bgx.beginPath();
+        bgx.moveTo(0, yMid);
+        bgx.lineTo(w, yMid);
+        bgx.stroke();
+
+        // Counter.
+        var counterY = h * 0.68;
+        var wood = bgx.createLinearGradient(0, counterY, 0, h);
+        wood.addColorStop(0, '#3d2113');
+        wood.addColorStop(0.25, '#2c170d');
+        wood.addColorStop(1, '#180c07');
+        bgx.fillStyle = wood;
+        bgx.fillRect(0, counterY, w, h - counterY);
+        bgx.fillStyle = 'rgba(255,180,110,0.16)';
+        bgx.fillRect(0, counterY, w, 2);
+        bgx.strokeStyle = 'rgba(10,5,3,0.35)';
+        bgx.lineWidth = 1;
+        for (i = 1; i < 5; i++) {
+          var px = (w / 5) * i;
+          bgx.beginPath();
+          bgx.moveTo(px, counterY + 14);
+          bgx.lineTo(px, h);
+          bgx.stroke();
+        }
+
+        // Hanging lamps (shade and cord; the glow is drawn each frame).
+        var lampXs = [0.24, 0.52, 0.79];
+        lamps = [];
+        lampXs.forEach(function (fx, idx) {
+          var lx = w * fx;
+          var shadeY = h * (idx === 1 ? 0.085 : 0.12);
+          var cs = Math.max(0.72, Math.min(1.25, w / 900));
+          lamps.push({ x: lx, y: shadeY + 22 * cs, scale: cs, phase: idx * 1.7 });
+          bgx.strokeStyle = '#120906';
+          bgx.lineWidth = 2 * cs;
+          bgx.beginPath();
+          bgx.moveTo(lx, 0);
+          bgx.lineTo(lx, shadeY);
+          bgx.stroke();
+          bgx.fillStyle = '#160b07';
+          bgx.beginPath();
+          bgx.moveTo(lx - 9 * cs, shadeY);
+          bgx.lineTo(lx + 9 * cs, shadeY);
+          bgx.lineTo(lx + 34 * cs, shadeY + 25 * cs);
+          bgx.lineTo(lx - 34 * cs, shadeY + 25 * cs);
+          bgx.closePath();
+          bgx.fill();
+          bgx.fillStyle = 'rgba(255,205,130,0.85)';
+          bgx.beginPath();
+          bgx.arc(lx, shadeY + 24 * cs, 5.5 * cs, 0, 6.2832);
+          bgx.fill();
+        });
+
+        // Cups on the counter.
+        var cupXs = [0.25, 0.5, 0.75];
+        var cs = Math.max(0.72, Math.min(1.25, w / 900));
+        cupTops = [];
+        cupXs.forEach(function (fx, idx) {
+          var x = w * fx;
+          var y = counterY;
+          // saucer
+          bgx.fillStyle = 'rgba(224,204,180,0.8)';
+          bgx.beginPath();
+          bgx.ellipse(x, y + 5 * cs, 43 * cs, 8 * cs, 0, 0, 6.2832);
+          bgx.fill();
+          bgx.fillStyle = 'rgba(120,92,68,0.35)';
+          bgx.beginPath();
+          bgx.ellipse(x, y + 6 * cs, 41 * cs, 6 * cs, 0, 0, 6.2832);
+          bgx.fill();
+          // body
+          var cupGrad = bgx.createLinearGradient(x - 28 * cs, 0, x + 28 * cs, 0);
+          cupGrad.addColorStop(0, '#e8d4ba');
+          cupGrad.addColorStop(0.55, '#f4e8d7');
+          cupGrad.addColorStop(1, '#bda081');
+          bgx.fillStyle = cupGrad;
+          bgx.beginPath();
+          bgx.moveTo(x - 28 * cs, y - 46 * cs);
+          bgx.lineTo(x + 28 * cs, y - 46 * cs);
+          bgx.quadraticCurveTo(x + 26 * cs, y - 10 * cs, x + 19 * cs, y - 1 * cs);
+          bgx.lineTo(x - 19 * cs, y - 1 * cs);
+          bgx.quadraticCurveTo(x - 26 * cs, y - 10 * cs, x - 28 * cs, y - 46 * cs);
+          bgx.closePath();
+          bgx.fill();
+          // handle
+          bgx.strokeStyle = '#d9c0a3';
+          bgx.lineWidth = 5 * cs;
+          bgx.beginPath();
+          bgx.arc(x + 27 * cs, y - 27 * cs, 12 * cs, -1.25, 1.25);
+          bgx.stroke();
+          // coffee
+          bgx.fillStyle = '#2a140b';
+          bgx.beginPath();
+          bgx.ellipse(x, y - 45 * cs, 26 * cs, 5.5 * cs, 0, 0, 6.2832);
+          bgx.fill();
+          bgx.fillStyle = 'rgba(255,225,185,0.22)';
+          bgx.beginPath();
+          bgx.ellipse(x - 7 * cs, y - 46 * cs, 11 * cs, 2 * cs, -0.15, 0, 6.2832);
+          bgx.fill();
+          cupTops.push({ x: x, y: y - 50 * cs, scale: cs });
+        });
+
+        dust = [];
+        var dCount = Math.round(Math.max(18, Math.min(38, w / 32)));
+        for (i = 0; i < dCount; i++) {
+          dust.push({
+            x: Math.random() * w,
+            y: h * (0.15 + Math.random() * 0.5),
+            r: 0.6 + Math.random() * 1.3,
+            phase: Math.random() * 6.28,
+            speed: 0.15 + Math.random() * 0.35
+          });
+        }
+      }
+
+      function resize(w, h, dpr) {
+        build(w, h, dpr);
+        steam = [];
+      }
+
+      function frame(dt, t) {
+        var w = env.w, h = env.h;
+        g.drawImage(bg, 0, 0, w, h);
+
+        // Warm lamp glow.
+        g.save();
+        g.globalCompositeOperation = 'lighter';
+        for (var i = 0; i < lamps.length; i++) {
+          var lp = lamps[i];
+          var pulse = 0.15 + 0.018 * Math.sin(t * 1.15 + lp.phase) + 0.01 * Math.sin(t * 2.7 + lp.phase * 2);
+          var R = 230 * lp.scale;
+          var gr = g.createRadialGradient(lp.x, lp.y, 0, lp.x, lp.y, R);
+          gr.addColorStop(0, 'rgba(255,186,100,' + (pulse * 1.5).toFixed(3) + ')');
+          gr.addColorStop(0.4, 'rgba(255,150,70,' + (pulse * 0.6).toFixed(3) + ')');
+          gr.addColorStop(1, 'rgba(255,140,60,0)');
+          g.fillStyle = gr;
+          g.fillRect(lp.x - R, lp.y - R, R * 2, R * 2);
+        }
+
+        // Dust motes in the warm light.
+        for (i = 0; i < dust.length; i++) {
+          var d = dust[i];
+          var dx = d.x + Math.sin(t * d.speed + d.phase) * 22;
+          var dy = d.y + Math.cos(t * d.speed * 0.7 + d.phase) * 16;
+          g.fillStyle = 'rgba(255,216,165,' + (0.16 + 0.12 * Math.sin(t * 0.8 + d.phase)).toFixed(3) + ')';
+          g.beginPath();
+          g.arc(dx, dy, d.r, 0, 6.2832);
+          g.fill();
+        }
+        g.restore();
+
+        // Steam over each cup.
+        var spawnRate = 10 * dt;
+        for (i = 0; i < cupTops.length; i++) {
+          if (Math.random() < spawnRate && steam.length < 90) {
+            var c = cupTops[i];
+            steam.push({
+              x: c.x + (Math.random() - 0.5) * 18 * c.scale,
+              y: c.y + Math.random() * 4,
+              vy: -(16 + Math.random() * 20) * c.scale,
+              life: 0,
+              max: 2.2 + Math.random() * 1.6,
+              r: (5 + Math.random() * 6) * c.scale,
+              seed: Math.random() * 6.28
+            });
+          }
+        }
+        for (i = steam.length - 1; i >= 0; i--) {
+          var s = steam[i];
+          s.life += dt;
+          if (s.life >= s.max) {
+            steam.splice(i, 1);
+            continue;
+          }
+          s.y += s.vy * dt;
+          var f = s.life / s.max;
+          var sx = s.x + Math.sin(t * 1.4 + s.seed + f * 3) * (10 + f * 16) * (cupTops[0] ? cupTops[0].scale : 1);
+          var rad = s.r * (0.9 + f * 2.4);
+          var alpha = Math.sin(Math.min(1, f * 1.4) * Math.PI) * (1 - f * 0.62) * 0.72;
+          g.globalAlpha = Math.max(0, alpha);
+          g.drawImage(steamSprite, sx - rad * 2, s.y - rad * 2, rad * 4, rad * 4);
+        }
+        g.globalAlpha = 1;
+      }
+
+      return { resize: resize, frame: frame };
+    }
+  });
+})();
+</script>
+</body>
+</html>

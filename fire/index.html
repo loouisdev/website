@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Fire — Scroll less. Study more.</title>
+<meta name="description" content="A calm campfire in the dark, fullscreen, with synthesized crackling sound." />
+<link rel="canonical" href="https://loouis.xyz/fire" />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#120905" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1f1a'/%3E%3Cpath d='M10 23 14 9' stroke='%23cdf0e4' stroke-width='3'/%3E%3Cpath d='M16 23 20 9' stroke='%230f8f74' stroke-width='3'/%3E%3Cpath d='M22 23 26 9' stroke='%237bd3ba' stroke-width='3'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="/ambient/ambient.css" />
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<script src="/ambient/ambient.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  function createFireSound(ctx, master) {
+    var white = Ambient.noiseBuffer(ctx, 2, 'white');
+    var brown = Ambient.noiseBuffer(ctx, 3, 'brown');
+    var srcHiss = Ambient.noiseSource(ctx, brown);
+    var lp = ctx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.value = 620;
+    var gHiss = Ambient.gain(ctx, 0.11);
+    srcHiss.connect(lp);
+    lp.connect(gHiss);
+    gHiss.connect(master);
+
+    var running = false;
+    var timer = null;
+
+    function crackle(vol, freq, dur) {
+      var src = ctx.createBufferSource();
+      src.buffer = white;
+      var bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.value = freq;
+      bp.Q.value = 1.4;
+      var gn = ctx.createGain();
+      var t = ctx.currentTime;
+      gn.gain.setValueAtTime(0.0001, t);
+      gn.gain.exponentialRampToValueAtTime(vol, t + 0.006);
+      gn.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      src.connect(bp);
+      bp.connect(gn);
+      gn.connect(master);
+      src.start(t, Math.random() * 1.5, dur + 0.02);
+      src.stop(t + dur + 0.05);
+    }
+
+    function schedule() {
+      if (!running) return;
+      var r = Math.random();
+      if (r < 0.75) crackle(0.05 + Math.random() * 0.1, 900 + Math.random() * 2400, 0.03 + Math.random() * 0.07);
+      else crackle(0.11 + Math.random() * 0.1, 350 + Math.random() * 500, 0.06 + Math.random() * 0.08);
+      if (Math.random() < 0.18) {
+        setTimeout(function () {
+          if (running) crackle(0.05 + Math.random() * 0.07, 1800 + Math.random() * 1200, 0.02 + Math.random() * 0.03);
+        }, 90);
+      }
+      timer = setTimeout(schedule, 75 + Math.random() * 290);
+    }
+
+    return {
+      start: function () {
+        if (running) return;
+        running = true;
+        srcHiss.start();
+        schedule();
+      },
+      dispose: function () {
+        running = false;
+        if (timer) clearTimeout(timer);
+        try { srcHiss.stop(); } catch (e) {}
+        try { srcHiss.disconnect(); } catch (e) {}
+        [lp, gHiss].forEach(function (n) { try { n.disconnect(); } catch (e) {} });
+      }
+    };
+  }
+
+  Ambient.init({
+    title: 'Fire',
+    subtitle: 'Campfire in the dark',
+    sound: { create: createFireSound },
+    setup: function (env) {
+      var g = env.ctx;
+      var parts = [];
+      var sparks = [];
+      var bgGrad = null;
+      var scale = 1;
+      var cx = 0;
+      var baseY = 0;
+
+      function resize(w, h) {
+        bgGrad = g.createLinearGradient(0, 0, 0, h);
+        bgGrad.addColorStop(0, '#0c0705');
+        bgGrad.addColorStop(0.6, '#1d0f09');
+        bgGrad.addColorStop(1, '#2a140b');
+        scale = Math.max(0.8, Math.min(1.7, Math.min(w * 0.9, h) / 650));
+        cx = w * 0.5;
+        baseY = h * 0.82;
+        parts = [];
+        sparks = [];
+      }
+
+      function spawnFlame() {
+        var spread = 98 * scale;
+        var x = cx + (Math.random() + Math.random() - 1) * spread;
+        var edge = 1 - Math.abs(x - cx) / (spread * 2.6);
+        parts.push({
+          x: x,
+          y: baseY + (Math.random() - 0.5) * 12 * scale,
+          vx: (x - cx) * (0.09 + Math.random() * 0.16) + (Math.random() - 0.5) * 8,
+          vy: -(74 + Math.random() * 96) * scale,
+          life: 0,
+          max: 0.6 + Math.random() * 0.65,
+          r: (6 + Math.random() * 12) * scale * edge + 3 * scale,
+          seed: Math.random() * 6.28
+        });
+      }
+
+      function spawnSpark() {
+        sparks.push({
+          x: cx + (Math.random() + Math.random() - 1) * 70 * scale,
+          y: baseY - Math.random() * 30 * scale,
+          vx: (Math.random() - 0.5) * 28 * scale,
+          vy: -(55 + Math.random() * 95) * scale,
+          life: 0,
+          max: 1.1 + Math.random() * 1.5,
+          r: (1.1 + Math.random() * 1.7) * scale,
+          seed: Math.random() * 6.28
+        });
+      }
+
+      function frame(dt, t) {
+        var w = env.w, h = env.h;
+
+        g.fillStyle = bgGrad;
+        g.fillRect(0, 0, w, h);
+
+        // Warm glow around the fire.
+        var flicker = 0.17 + 0.025 * Math.sin(t * 9) + 0.02 * Math.sin(t * 14.3 + 1.2);
+        var glowR = 300 * scale;
+        var glow = g.createRadialGradient(cx, baseY - 25 * scale, 0, cx, baseY - 25 * scale, glowR);
+        glow.addColorStop(0, 'rgba(255,145,55,' + flicker.toFixed(3) + ')');
+        glow.addColorStop(0.45, 'rgba(255,105,30,' + (flicker * 0.42).toFixed(3) + ')');
+        glow.addColorStop(1, 'rgba(255,90,20,0)');
+        g.fillStyle = glow;
+        g.fillRect(cx - glowR, baseY - 25 * scale - glowR, glowR * 2, glowR * 2);
+
+        // Logs.
+        g.lineCap = 'round';
+        g.strokeStyle = '#25130b';
+        g.lineWidth = 24 * scale;
+        g.beginPath();
+        g.moveTo(cx - 72 * scale, baseY + 22 * scale);
+        g.lineTo(cx + 68 * scale, baseY + 34 * scale);
+        g.stroke();
+        g.strokeStyle = '#1e0f08';
+        g.lineWidth = 21 * scale;
+        g.beginPath();
+        g.moveTo(cx + 64 * scale, baseY + 20 * scale);
+        g.lineTo(cx - 64 * scale, baseY + 36 * scale);
+        g.stroke();
+        g.strokeStyle = 'rgba(255,135,45,0.22)';
+        g.lineWidth = 4 * scale;
+        g.beginPath();
+        g.moveTo(cx - 42 * scale, baseY + 27 * scale);
+        g.lineTo(cx + 38 * scale, baseY + 34 * scale);
+        g.stroke();
+
+        // Flames (additive particles).
+        g.globalCompositeOperation = 'lighter';
+        var spawn = (168 + 34 * Math.sin(t * 2.1)) * scale * dt;
+        var n = Math.floor(spawn) + (Math.random() < spawn % 1 ? 1 : 0);
+        for (var i = 0; i < n && parts.length < 360; i++) spawnFlame();
+
+        for (i = parts.length - 1; i >= 0; i--) {
+          var p = parts[i];
+          p.life += dt;
+          if (p.life >= p.max) {
+            parts.splice(i, 1);
+            continue;
+          }
+          p.x += (p.vx + Math.sin(t * 4.6 + p.seed) * 17 * scale) * dt;
+          p.y += p.vy * dt;
+          p.vy -= 14 * scale * dt;
+          var f = p.life / p.max;
+          var r = p.r * (1 - f * 0.6);
+          var alpha = Math.pow(1 - f, 1.35) * 0.33;
+          var red = 255;
+          var green = Math.round(232 - 150 * f);
+          var blue = Math.round(175 * Math.max(0, 1 - f * 1.7));
+          g.fillStyle = 'rgba(' + red + ',' + green + ',' + blue + ',' + alpha.toFixed(3) + ')';
+          g.beginPath();
+          g.ellipse(p.x, p.y, Math.max(0.5, r * 0.82), Math.max(0.6, r * 1.4), 0, 0, 6.2832);
+          g.fill();
+        }
+
+        // Sparks.
+        if (Math.random() < 8 * dt && sparks.length < 60) spawnSpark();
+        for (i = sparks.length - 1; i >= 0; i--) {
+          var s = sparks[i];
+          s.life += dt;
+          if (s.life >= s.max) {
+            sparks.splice(i, 1);
+            continue;
+          }
+          s.x += (s.vx + Math.sin(t * 2.8 + s.seed) * 18 * scale) * dt;
+          s.y += s.vy * dt;
+          s.vy += 6 * dt;
+          var sf = s.life / s.max;
+          var sa = (1 - sf) * (0.55 + 0.35 * Math.sin(t * 18 + s.seed));
+          g.fillStyle = 'rgba(255,' + Math.round(170 - 60 * sf) + ',90,' + Math.max(0, sa).toFixed(3) + ')';
+          g.beginPath();
+          g.arc(s.x, s.y, Math.max(0.4, s.r * (1 - sf * 0.4)), 0, 6.2832);
+          g.fill();
+        }
+        g.globalCompositeOperation = 'source-over';
+      }
+
+      return { resize: resize, frame: frame };
+    }
+  });
+})();
+</script>
+</body>
+</html>

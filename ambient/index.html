@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ambient — Scroll less. Study more.</title>
+<meta name="description" content="Eight quiet fullscreen scenes to leave on a screen: rain, fire, storm, stars, snow, café, beach and aquarium. Free, static, sound made in your browser." />
+<link rel="canonical" href="https://loouis.xyz/ambient" />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#f2faf7" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1f1a'/%3E%3Cpath d='M10 23 14 9' stroke='%23cdf0e4' stroke-width='3'/%3E%3Cpath d='M16 23 20 9' stroke='%230f8f74' stroke-width='3'/%3E%3Cpath d='M22 23 26 9' stroke='%237bd3ba' stroke-width='3'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="/app.css" />
+<style>
+  .amb-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .amb-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--panel);
+    border-radius: 22px;
+    overflow: hidden;
+    color: var(--ink);
+    text-decoration: none;
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+
+  .amb-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 34px -24px rgba(16, 36, 31, .55);
+  }
+
+  .amb-card:focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 3px;
+  }
+
+  .amb-preview {
+    aspect-ratio: 16 / 9;
+    background: #08111f;
+    overflow: hidden;
+  }
+
+  .amb-preview svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .amb-card-body { padding: 18px 20px 20px; }
+
+  .amb-card-body h2 {
+    margin: 0 0 4px;
+    font-size: 17px;
+    line-height: 1.3;
+    letter-spacing: -.01em;
+    font-weight: 650;
+    color: var(--ink);
+  }
+
+  .amb-card-body p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  @media (max-width: 760px) {
+    .amb-grid { grid-template-columns: 1fr; gap: 16px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .amb-card { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <a class="back" href="/">← Back</a>
+  <h1>Ambient</h1>
+  <p class="lede">Eight quiet scenes to leave on a screen. Sound stays off until you ask for it, and every sound is made in your browser.</p>
+
+  <div class="amb-grid">
+    <a class="amb-card" href="/rain">
+      <div class="amb-preview">
+        <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="pv-rain-bg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#07111f" />
+              <stop offset="1" stop-color="#1a3249" />
+            </linearGradient>
+            <radialGradient id="pv-rain-glow" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stop-color="#ffb46b" stop-opacity=".55" />
+              <stop offset="1" stop-color="#ffb46b" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="pv-rain-cool" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stop-color="#8fd0e8" stop-opacity=".45" />
+              <stop offset="1" stop-color="#8fd0e8" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <rect width="320" height="180" fill="url(#pv-rain-bg)" />
+          <circle cx="72" cy="150" r="46" fill="url(#pv-rain-glow)" />
+          <circle cx="212" cy="146" r="40" fill="url(#pv-rain-cool)" />
+          <circle cx="266" cy="158" r="44" fill="url(#pv-rain-glow)" opacity=".7" />
+          <g stroke="#bcdcff" stroke-linecap="round">
+            <path d="M24 10l-5 20M58 38l-5 20M92 6l-5 20M128 44l-5 20M164 14l-5 20M200 52l-5 20M236 10l-5 20M272 44l-5 20M306 18l-5 20M42 92l-5 20M114 104l-5 20M186 96l-5 20M252 108l-5 20M78 138l-5 20M152 144l-5 20M224 136l-5 20M292 142l-5 20" stroke-width="1.4" opacity=".5" />
+            <path d="M76 58l-6 24M142 76l-6 24M212 24l-6 24M282 82l-6 24M16 128l-6 24M104 152l-6 24M176 122l-6 24M244 156l-6 24" stroke-width="2" opacity=".32" />
+          </g>
+        </svg>
+      </div>
+      <div class="amb-card-body">
+        <h2>Rain</h2>
+        <p>Night rain on a window. Set the intensity.</p>
+      </div>
+    </a>
+
+    <a class="amb-card" href="/fire">
+      <div class="amb-preview">
+        <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="pv-fire-bg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#0c0705" />
+              <stop offset="1" stop-color="#2c150b" />
+            </linearGradient>
+            <radialGradient id="pv-fire-glow" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stop-color="#ff9a3c" stop-opacity=".6" />
+              <stop offset="1" stop-color="#ff6a1a" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="pv-fire-flame" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0" stop-color="#ff5a12" />
+              <stop offset=".55" stop-color="#ff9a2e" />
+              <stop offset="1" stop-color="#ffe08a" />
+            </linearGradient>
+          </defs>
+          <rect width="320" height="180" fill="url(#pv-fire-bg)" />
+          <circle cx="160" cy="142" r="86" fill="url(#pv-fire-glow)" />
+          <g stroke="#26130b" stroke-linecap="round">
+            <path d="M98 156l124 12" stroke-width="15" />
+            <path d="M222 152L98 170" stroke-width="13" />
+          </g>
+          <path d="M102 158c-20-14-18-42 2-58 0 12 8 17 12 12-2 14 4 18 10 12-2-12 4-22 12-30 0 16 10 24 6 38 10-6 12-16 10-26 22 14 24 40 14 52z" fill="url(#pv-fire-flame)" opacity=".9" />
+          <path d="M160 164c-22-8-28-28-14-46 2 10 8 12 12 8 4 10 12 12 16 4 2 10 8 12 12 6 8 18-4 26-26 28z" fill="#ffd166" />
+          <path d="M162 168c-10-4-14-14-7-24 2 6 6 8 9 5 4 9 2 15-2 19z" fill="#fff3c4" />
+          <g fill="#ffb347">
+            <circle cx="142" cy="72" r="1.6" /><circle cx="186" cy="54" r="1.2" /><circle cx="172" cy="40" r="1.5" /><circle cx="128" cy="56" r="1" /><circle cx="200" cy="86" r="1.3" />
+          </g>
+        </svg>
+      </div>
+      <div class="amb-card-body">
+        <h2>Fire</h2>
+        <p>A campfire in the dark, with crackling.</p>
+      </div>
+    </a>
+
+    <a class="amb-card" href="/storm">
+      <div class="amb-preview">
+        <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="pv-storm-bg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#0a101a" />
+              <stop offset=".6" stop-color="#1b2637" />
+              <stop offset="1" stop-color="#0c141e" />
+            </linearGradient>
+            <radialGradient id="pv-storm-flash" cx="0.5" cy="0.45" r="0.5">
+              <stop offset="0" stop-color="#bcd6ff" stop-opacity=".55" />
+              <stop offset="1" stop-color="#bcd6ff" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <rect width="320" height="180" fill="url(#pv-storm-bg)" />
+          <g fill="#2c3748">
+            <ellipse cx="52" cy="42" rx="60" ry="24" />
+            <ellipse cx="130" cy="30" rx="66" ry="28" />
+            <ellipse cx="214" cy="44" rx="74" ry="26" />
+            <ellipse cx="290" cy="34" rx="52" ry="22" />
+          </g>
+          <circle cx="186" cy="86" r="88" fill="url(#pv-storm-flash)" />
+          <path d="M0 142c46-8 74-2 112 4 54 8 88 2 130-4 30-4 52-2 78 0v38H0z" fill="#060b13" />
+          <g fill="none" stroke="#eef5ff" stroke-linejoin="round">
+            <path d="M190 22l-12 30 14 2-16 30 12 2-22 42" stroke-width="3.4" />
+            <path d="M180 84l-18 18 10 1-12 20" stroke-width="1.8" />
+            <path d="M187 60l20 12-8 4 14 18" stroke-width="1.8" />
+          </g>
+          <g stroke="#9cbce8" stroke-linecap="round" opacity=".3" stroke-width="1.2">
+            <path d="M20 20l-6 22M64 66l-6 22M104 16l-6 22M142 76l-6 22M244 18l-6 22M286 68l-6 22M38 116l-6 22M112 122l-6 22M262 116l-6 22M300 126l-6 22" />
+          </g>
+        </svg>
+      </div>
+      <div class="amb-card-body">
+        <h2>Storm</h2>
+        <p>Lightning over the hills, then thunder.</p>
+      </div>
+    </a>
+
+    <a class="amb-card" href="/stars">
+      <div class="amb-preview">
+        <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="pv-stars-bg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#04070f" />
+              <stop offset=".75" stop-color="#101a30" />
+              <stop offset="1" stop-color="#070c16" />
+            </linearGradient>
+            <linearGradient id="pv-stars-band" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#9aa4ff" stop-opacity="0" />
+              <stop offset=".5" stop-color="#bcc6ff" stop-opacity=".32" />
+              <stop offset="1" stop-color="#8f8fe0" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <rect width="320" height="180" fill="url(#pv-stars-bg)" />
+          <ellipse cx="150" cy="70" rx="160" ry="28" fill="url(#pv-stars-band)" transform="rotate(-28 150 70)" />
+          <ellipse cx="146" cy="66" rx="120" ry="12" fill="#cfd6ff" opacity=".12" transform="rotate(-28 146 66)" />
+          <g fill="#f6f8ff">
+            <circle cx="22" cy="30" r="1.1" /><circle cx="48" cy="72" r=".9" /><circle cx="70" cy="20" r="1.3" /><circle cx="96" cy="48" r=".8" /><circle cx="132" cy="26" r="1.2" /><circle cx="164" cy="56" r="1" /><circle cx="198" cy="24" r="1.4" /><circle cx="230" cy="62" r=".9" /><circle cx="262" cy="30" r="1.2" /><circle cx="296" cy="56" r="1" /><circle cx="38" cy="118" r=".8" /><circle cx="112" cy="100" r="1.1" /><circle cx="184" cy="108" r=".8" /><circle cx="244" cy="98" r="1.2" /><circle cx="284" cy="116" r=".9" /><circle cx="152" cy="82" r="1.3" /><circle cx="174" cy="38" r="1" /><circle cx="88" cy="84" r="1.1" /><circle cx="214" cy="84" r=".9" /><circle cx="14" cy="86" r="1" /><circle cx="128" cy="64" r=".8" /><circle cx="190" cy="74" r="1.1" /><circle cx="56" cy="42" r=".7" /><circle cx="308" cy="18" r="1.1" />
+          </g>
+          <g fill="#bcd0ff" opacity=".22">
+            <circle cx="70" cy="20" r="3.2" /><circle cx="198" cy="24" r="3.4" /><circle cx="152" cy="82" r="3.2" /><circle cx="244" cy="98" r="3" />
+          </g>
+          <path d="M0 156c44-20 76-10 112 4 40 15 78 10 116 2 34-7 62-14 92 0v18H0z" fill="#04070d" />
+          <g fill="#04070d">
+            <path d="M34 160l10-30 10 30zM40 146l10-26 10 26z" />
+            <path d="M264 162l11-34 11 34zM270 146l10-28 10 28z" />
+          </g>
+        </svg>
+      </div>
+      <div class="amb-card-body">
+        <h2>Stars</h2>
+        <p>The night sky turns slowly. Milky Way included.</p>
+      </div>
+    </a>
+
+    <a class="amb-card" href="/snow">
+      <div class="amb-preview">
+        <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="pv-snow-bg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#081120" />
+              <stop offset=".6" stop-color="#1b304c" />
+              <stop offset="1" stop-color="#243b55" />
+            </linearGradient>
+            <radialGradient id="pv-snow-moon" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stop-color="#dbe8fa" stop-opacity=".5" />
+              <stop offset="1" stop-color="#dbe8fa" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="pv-snow-ground" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#3e526b" />
+              <stop offset="1" stop-color="#1b2a40" />
+            </linearGradient>
+          </defs>
+          <rect width="320" height="180" fill="url(#pv-snow-bg)" />
+          <circle cx="248" cy="34" r="40" fill="url(#pv-snow-moon)" />
+          <circle cx="248" cy="34" r="9" fill="#e1ecf8" opacity=".7" />
+          <path d="M0 112c46-22 82-8 126 4 42 12 86 12 122-2 28-10 50-10 72-4v70H0z" fill="#101d32" />
+          <g fill="#081120">
+            <path d="M22 124l12-34 12 34zM28 108l12-32 12 32z" />
+            <path d="M258 120l13-38 13 38zM264 102l12-34 12 34z" />
+            <path d="M294 128l9-26 9 26z" />
+          </g>
+          <path d="M0 140c54-16 98-6 148 4 50 10 104 4 172-12v48H0z" fill="url(#pv-snow-ground)" />
+          <path d="M0 140c54-16 98-6 148 4 50 10 104 4 172-12" fill="none" stroke="#9db7d6" stroke-width="1.4" opacity=".4" />
+          <rect x="206" y="116" width="30" height="20" fill="#081120" />
+          <path d="M202 118l19-16 19 16z" fill="#081120" />
+          <rect x="219" y="122" width="8" height="8" fill="#ffc978" />
+          <circle cx="223" cy="126" r="18" fill="#ffc978" opacity=".14" />
+          <g fill="#eef6ff">
+            <circle cx="18" cy="24" r="1.6" /><circle cx="52" cy="56" r="1.1" /><circle cx="84" cy="26" r="2" /><circle cx="116" cy="64" r="1.3" /><circle cx="146" cy="22" r="1.6" /><circle cx="178" cy="48" r="1" /><circle cx="214" cy="74" r="1.5" /><circle cx="286" cy="82" r="1.8" /><circle cx="300" cy="34" r="1.1" /><circle cx="40" cy="94" r="1.2" /><circle cx="102" cy="108" r="1.6" /><circle cx="164" cy="92" r="1" /><circle cx="258" cy="104" r="1.3" /><circle cx="308" cy="120" r="1.1" /><circle cx="72" cy="132" r="1.4" /><circle cx="190" cy="138" r="1.2" /><circle cx="16" cy="162" r="1.5" /><circle cx="128" cy="158" r="1" /><circle cx="282" cy="158" r="1.6" opacity=".8" />
+          </g>
+        </svg>
+      </div>
+      <div class="amb-card-body">
+        <h2>Snow</h2>
+        <p>Flakes falling over a quiet dark valley.</p>
+      </div>
+    </a>
+
+    <a class="amb-card" href="/cafe">
+      <div class="amb-preview">
+        <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="pv-cafe-bg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#1e0f0a" />
+              <stop offset=".6" stop-color="#402315" />
+              <stop offset="1" stop-color="#1b0d08" />
+            </linearGradient>
+            <radialGradient id="pv-cafe-lamp" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stop-color="#ffbe6e" stop-opacity=".55" />
+              <stop offset="1" stop-color="#ff9a4a" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="pv-cafe-cup" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#e8d4ba" />
+              <stop offset=".6" stop-color="#f4e8d7" />
+              <stop offset="1" stop-color="#bda081" />
+            </linearGradient>
+          </defs>
+          <rect width="320" height="180" fill="url(#pv-cafe-bg)" />
+          <circle cx="72" cy="42" r="54" fill="url(#pv-cafe-lamp)" />
+          <circle cx="188" cy="36" r="64" fill="url(#pv-cafe-lamp)" />
+          <circle cx="272" cy="44" r="50" fill="url(#pv-cafe-lamp)" />
+          <g fill="#140a06">
+            <rect x="70" y="0" width="4" height="26" /><path d="M54 26h36l10 22H44z" />
+            <rect x="186" y="0" width="4" height="20" /><path d="M170 20h36l10 22h-56z" />
+            <rect x="270" y="0" width="4" height="28" /><path d="M254 28h36l10 22h-56z" />
+          </g>
+          <circle cx="72" cy="49" r="6" fill="#ffd18a" /><circle cx="188" cy="43" r="6" fill="#ffd18a" /><circle cx="272" cy="51" r="6" fill="#ffd18a" />
+          <rect x="0" y="122" width="320" height="58" fill="#2c170d" />
+          <rect x="0" y="122" width="320" height="2" fill="#7a4726" opacity=".7" />
+          <g>
+            <ellipse cx="86" cy="127" rx="38" ry="7" fill="#dcc6a8" opacity=".8" />
+            <path d="M62 88h48l-5 34H67z" fill="url(#pv-cafe-cup)" />
+            <path d="M110 96c14 0 14 16 0 16" fill="none" stroke="#d9c0a3" stroke-width="5" />
+            <ellipse cx="86" cy="89" rx="23" ry="5" fill="#2a140b" />
+            <path d="M78 76c-4-8 6-10 2-18M88 74c-4-8 6-10 2-18M98 78c-3-7 5-9 2-15" fill="none" stroke="#fff2e2" stroke-width="2" stroke-linecap="round" opacity=".28" />
+          </g>
+          <g>
+            <ellipse cx="174" cy="130" rx="34" ry="6" fill="#dcc6a8" opacity=".8" />
+            <path d="M153 98h42l-4 30h-34z" fill="url(#pv-cafe-cup)" />
+            <path d="M195 104c12 0 12 14 0 14" fill="none" stroke="#d9c0a3" stroke-width="4.6" />
+            <ellipse cx="174" cy="99" rx="20" ry="4.4" fill="#2a140b" />
+            <path d="M167 88c-3-7 5-9 2-15M177 86c-3-7 5-9 2-15" fill="none" stroke="#fff2e2" stroke-width="2" stroke-linecap="round" opacity=".26" />
+          </g>
+          <g>
+            <ellipse cx="258" cy="128" rx="36" ry="7" fill="#dcc6a8" opacity=".8" />
+            <path d="M235 92h46l-5 32h-36z" fill="url(#pv-cafe-cup)" />
+            <path d="M281 100c13 0 13 15 0 15" fill="none" stroke="#d9c0a3" stroke-width="5" />
+            <ellipse cx="258" cy="93" rx="22" ry="4.8" fill="#2a140b" />
+            <path d="M250 80c-4-8 6-10 2-18M260 78c-4-8 6-10 2-18M270 82c-3-7 5-9 2-15" fill="none" stroke="#fff2e2" stroke-width="2" stroke-linecap="round" opacity=".28" />
+          </g>
+          <g fill="#ffd9a8" opacity=".35">
+            <circle cx="122" cy="70" r="1.4" /><circle cx="218" cy="72" r="1.1" /><circle cx="38" cy="84" r="1.2" /><circle cx="300" cy="76" r="1.3" />
+          </g>
+        </svg>
+      </div>
+      <div class="amb-card-body">
+        <h2>Café</h2>
+        <p>Warm lamps, cups of coffee and soft talk.</p>
+      </div>
+    </a>
+
+    <a class="amb-card" href="/beach">
+      <div class="amb-preview">
+        <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="pv-beach-sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#12385a" />
+              <stop offset=".6" stop-color="#2f6f95" />
+              <stop offset="1" stop-color="#f0b67e" />
+            </linearGradient>
+            <radialGradient id="pv-beach-sun" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stop-color="#ffe3ae" stop-opacity=".75" />
+              <stop offset="1" stop-color="#ffc682" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="pv-beach-sea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#1d5878" />
+              <stop offset=".5" stop-color="#2f8498" />
+              <stop offset="1" stop-color="#3c99a3" />
+            </linearGradient>
+            <linearGradient id="pv-beach-sand" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#6f543b" />
+              <stop offset="1" stop-color="#35261b" />
+            </linearGradient>
+          </defs>
+          <rect width="320" height="76" fill="url(#pv-beach-sky)" />
+          <circle cx="230" cy="62" r="54" fill="url(#pv-beach-sun)" />
+          <circle cx="230" cy="62" r="7" fill="#ffedcc" />
+          <rect y="76" width="320" height="66" fill="url(#pv-beach-sea)" />
+          <path d="M0 76c18-8 30-4 44 0z" fill="#122b3c" />
+          <g fill="#ffd9a8" opacity=".35">
+            <ellipse cx="230" cy="84" rx="14" ry="2" /><ellipse cx="228" cy="92" rx="20" ry="2" /><ellipse cx="232" cy="101" rx="12" ry="2" /><ellipse cx="229" cy="110" rx="24" ry="2.4" />
+          </g>
+          <path d="M0 104c30-8 56 6 92 4 40-2 62-12 102-6 44 6 82 8 126-2v22H0z" fill="#4aa2ad" opacity=".45" />
+          <path d="M0 116c36-8 62 4 98 4 44 0 70-10 114-4 38 5 72 8 108 0v20H0z" fill="#7cc4c6" opacity=".35" />
+          <path d="M0 128c40-10 72 4 112 6 46 2 80-8 122-8 30 0 58 6 86 4v54H0z" fill="url(#pv-beach-sand)" />
+          <g fill="none" stroke-linecap="round">
+            <path d="M0 128c40-10 72 4 112 6 46 2 80-8 122-8 30 0 58 6 86 4" stroke="#f0fafd" stroke-width="2.2" opacity=".7" />
+            <path d="M0 136c40-8 74 6 114 6 44 0 78-8 120-6 32 2 58 8 86 8" stroke="#cfe8ee" stroke-width="1.4" opacity=".35" />
+            <path d="M0 112c36-8 62 4 98 4 44 0 70-10 114-4 38 5 72 8 108 0" stroke="#e8f7fa" stroke-width="1.2" opacity=".25" />
+          </g>
+          <g fill="#eef9fc">
+            <circle cx="44" cy="140" r="1.6" opacity=".5" /><circle cx="112" cy="146" r="1.3" opacity=".45" /><circle cx="172" cy="138" r="1.9" opacity=".45" /><circle cx="236" cy="144" r="1.4" opacity=".5" /><circle cx="286" cy="148" r="1.7" opacity=".4" />
+          </g>
+        </svg>
+      </div>
+      <div class="amb-card-body">
+        <h2>Beach</h2>
+        <p>Waves move up and down the sand.</p>
+      </div>
+    </a>
+
+    <a class="amb-card" href="/aquarium">
+      <div class="amb-preview">
+        <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="pv-aquabg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#0f5468" />
+              <stop offset=".55" stop-color="#0a3a52" />
+              <stop offset="1" stop-color="#051b2b" />
+            </linearGradient>
+            <linearGradient id="pv-aquaray" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#a8ecf2" stop-opacity=".28" />
+              <stop offset="1" stop-color="#a8ecf2" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <rect width="320" height="180" fill="url(#pv-aquabg)" />
+          <path d="M64 0h34l42 150H78z" fill="url(#pv-aquaray)" />
+          <path d="M148 0h30l58 150h-46z" fill="url(#pv-aquaray)" />
+          <path d="M238 0h26l34 150h-38z" fill="url(#pv-aquaray)" />
+          <path d="M0 162c52-10 92-4 142 2 58 8 114 4 178-8v24H0z" fill="#0a1d28" />
+          <g fill="none" stroke="#17635a" stroke-linecap="round">
+            <path d="M24 166c-6-24 12-34 4-58" stroke-width="6" />
+            <path d="M42 168c8-18-4-30 6-46" stroke-width="4" />
+            <path d="M278 168c8-22-10-36 0-64" stroke-width="7" />
+            <path d="M300 170c-8-18 4-28-4-42" stroke-width="4" />
+          </g>
+          <g>
+            <g transform="translate(104 74)">
+              <path d="M-20 0l-16-11v22z" fill="#ff9d5c" />
+              <ellipse rx="23" ry="11" fill="#ff9d5c" />
+              <circle cx="12" cy="-3" r="2.6" fill="#f4fbff" /><circle cx="13" cy="-3" r="1.2" fill="#08161d" />
+            </g>
+            <g transform="translate(212 98) scale(-1 1)">
+              <path d="M-16 0l-13-9v18z" fill="#8fd3ff" />
+              <ellipse rx="19" ry="9" fill="#8fd3ff" />
+              <circle cx="10" cy="-2.5" r="2.2" fill="#f4fbff" /><circle cx="11" cy="-2.5" r="1" fill="#08161d" />
+            </g>
+            <g transform="translate(238 48)">
+              <path d="M-11 0l-10-7v14z" fill="#ffd166" />
+              <ellipse rx="13" ry="6.5" fill="#ffd166" />
+              <circle cx="7" cy="-1.8" r="1.7" fill="#f4fbff" /><circle cx="7.8" cy="-1.8" r=".8" fill="#08161d" />
+            </g>
+            <g transform="translate(70 132)">
+              <path d="M-10 0l-9-6v12z" fill="#ff9db5" />
+              <ellipse rx="12" ry="6" fill="#ff9db5" />
+              <circle cx="6" cy="-1.6" r="1.5" fill="#f4fbff" /><circle cx="6.7" cy="-1.6" r=".7" fill="#08161d" />
+            </g>
+          </g>
+          <g fill="none" stroke="#c8eefa" stroke-width="1.2" opacity=".55">
+            <circle cx="58" cy="118" r="4" /><circle cx="66" cy="92" r="2.6" /><circle cx="150" cy="126" r="3.4" /><circle cx="156" cy="104" r="2" /><circle cx="184" cy="134" r="4.4" /><circle cx="192" cy="112" r="2.4" /><circle cx="270" cy="72" r="3.2" /><circle cx="264" cy="48" r="2" /><circle cx="286" cy="132" r="2.6" />
+          </g>
+          <g fill="#eaf8ff" opacity=".6">
+            <circle cx="56.8" cy="116.8" r="1" /><circle cx="148.9" cy="125" r=".9" /><circle cx="182.8" cy="132.8" r="1.1" /><circle cx="268.9" cy="71" r=".8" />
+          </g>
+        </svg>
+      </div>
+      <div class="amb-card-body">
+        <h2>Aquarium</h2>
+        <p>Calm fish, plants and rising bubbles.</p>
+      </div>
+    </a>
+  </div>
+
+  <footer>
+    <a href="/">Home</a>
+    <a href="/sky">Sky</a>
+    <a href="/press">Press kit</a>
+    <a href="https://www.instagram.com/loouis.xyz/" target="_blank" rel="noopener">Instagram</a>
+    <span>© 2026</span>
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rain — Scroll less. Study more.</title>
+<meta name="description" content="Animated rain on a night window, fullscreen, with a synthesized rain sound and an intensity setting." />
+<link rel="canonical" href="https://loouis.xyz/rain" />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#07111f" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1f1a'/%3E%3Cpath d='M10 23 14 9' stroke='%23cdf0e4' stroke-width='3'/%3E%3Cpath d='M16 23 20 9' stroke='%230f8f74' stroke-width='3'/%3E%3Cpath d='M22 23 26 9' stroke='%237bd3ba' stroke-width='3'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="/ambient/ambient.css" />
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<script src="/ambient/ambient.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  function createRainSound(ctx, master, api) {
+    var pink = Ambient.noiseBuffer(ctx, 3, 'pink');
+    var white = Ambient.noiseBuffer(ctx, 2.5, 'white');
+    var brown = Ambient.noiseBuffer(ctx, 3, 'brown');
+
+    var srcRain = Ambient.noiseSource(ctx, pink);
+    var hp = ctx.createBiquadFilter();
+    hp.type = 'highpass';
+    hp.frequency.value = 420;
+    var lp = ctx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.value = 3600;
+    var gRain = Ambient.gain(ctx, 0.18);
+    srcRain.connect(hp);
+    hp.connect(lp);
+    lp.connect(gRain);
+    gRain.connect(master);
+
+    var srcHiss = Ambient.noiseSource(ctx, white);
+    var bp = ctx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.value = 5600;
+    bp.Q.value = 0.7;
+    var gHiss = Ambient.gain(ctx, 0.04);
+    srcHiss.connect(bp);
+    bp.connect(gHiss);
+    gHiss.connect(master);
+
+    var srcLow = Ambient.noiseSource(ctx, brown);
+    var lpLow = ctx.createBiquadFilter();
+    lpLow.type = 'lowpass';
+    lpLow.frequency.value = 420;
+    var gLow = Ambient.gain(ctx, 0.1);
+    srcLow.connect(lpLow);
+    lpLow.connect(gLow);
+    gLow.connect(master);
+
+    function apply(v) {
+      var t = ctx.currentTime;
+      gRain.gain.setTargetAtTime(0.07 + 0.022 * v, t, 0.3);
+      gHiss.gain.setTargetAtTime(0.015 + 0.006 * v, t, 0.3);
+      gLow.gain.setTargetAtTime(0.035 + 0.013 * v, t, 0.3);
+      hp.frequency.setTargetAtTime(320 + 40 * v, t, 0.3);
+    }
+    apply(Number(api.control('intensity')) || 5);
+
+    var started = false;
+    var sources = [srcRain, srcHiss, srcLow];
+    return {
+      start: function () {
+        if (started) return;
+        started = true;
+        sources.forEach(function (s) { s.start(); });
+      },
+      dispose: function () {
+        sources.forEach(function (s) {
+          try { s.stop(); } catch (e) {}
+          try { s.disconnect(); } catch (e) {}
+        });
+        [hp, lp, gRain, bp, gHiss, lpLow, gLow].forEach(function (n) {
+          try { n.disconnect(); } catch (e) {}
+        });
+      },
+      setLevel: apply
+    };
+  }
+
+  Ambient.init({
+    title: 'Rain',
+    subtitle: 'Night rain on a window',
+    controls: [{
+      id: 'intensity',
+      label: 'Rain',
+      min: 1,
+      max: 10,
+      step: 1,
+      value: 5,
+      format: function (v) { return v + '/10'; }
+    }],
+    onControl: function (id, v, api) {
+      var e = api.sound();
+      if (id === 'intensity' && e && e.setLevel) e.setLevel(v);
+    },
+    sound: { create: createRainSound },
+    setup: function (env) {
+      var g = env.ctx;
+      var drops = [];
+      var bg = document.createElement('canvas');
+      var bgx = bg.getContext('2d');
+
+      function buildBackground(w, h, dpr) {
+        bg.width = Math.max(1, Math.round(w * dpr));
+        bg.height = Math.max(1, Math.round(h * dpr));
+        bgx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        var sky = bgx.createLinearGradient(0, 0, 0, h);
+        sky.addColorStop(0, '#07111f');
+        sky.addColorStop(0.55, '#0f2136');
+        sky.addColorStop(1, '#162b40');
+        bgx.fillStyle = sky;
+        bgx.fillRect(0, 0, w, h);
+
+        // Blurred city lights behind the wet window.
+        var colors = ['255,190,120', '255,220,160', '130,200,230', '255,150,110', '160,210,255'];
+        var count = Math.round(Math.max(9, Math.min(18, w / 70)));
+        for (var i = 0; i < count; i++) {
+          var x = Math.random() * w;
+          var y = h * (0.6 + Math.random() * 0.33);
+          var r = 16 + Math.random() * 52;
+          var c = colors[Math.floor(Math.random() * colors.length)];
+          var a = 0.05 + Math.random() * 0.1;
+          var grad = bgx.createRadialGradient(x, y, 0, x, y, r);
+          grad.addColorStop(0, 'rgba(' + c + ',' + a + ')');
+          grad.addColorStop(0.55, 'rgba(' + c + ',' + (a * 0.45) + ')');
+          grad.addColorStop(1, 'rgba(' + c + ',0)');
+          bgx.fillStyle = grad;
+          bgx.fillRect(x - r, y - r, r * 2, r * 2);
+        }
+
+        // Glass mist near the top.
+        var mist = bgx.createLinearGradient(0, 0, 0, h * 0.45);
+        mist.addColorStop(0, 'rgba(180,210,245,0.08)');
+        mist.addColorStop(1, 'rgba(180,210,245,0)');
+        bgx.fillStyle = mist;
+        bgx.fillRect(0, 0, w, h * 0.45);
+      }
+
+      function spawnDrop(w, h, atTop) {
+        var speed = 520 + Math.random() * 780;
+        return {
+          x: Math.random() * (w + 220) - 60,
+          y: atTop ? -20 - Math.random() * 80 : Math.random() * (h + 80) - 40,
+          len: 9 + Math.random() * 21,
+          speed: speed,
+          alpha: 0.12 + Math.random() * 0.4,
+          width: 0.7 + Math.random() * 1.1
+        };
+      }
+
+      function resize(w, h, dpr) {
+        buildBackground(w, h, dpr);
+        drops = [];
+        var initial = Math.round(Math.max(20, Math.min(420, (w * h) / 4200)));
+        for (var i = 0; i < initial; i++) drops.push(spawnDrop(w, h, false));
+      }
+
+      function frame(dt, t) {
+        var w = env.w, h = env.h;
+        var level = Number(env.control('intensity')) || 5;
+        var target = Math.round(Math.max(18, Math.min(420, (w * h) / 4200 * (0.4 + level * 0.12))));
+        while (drops.length < target) drops.push(spawnDrop(w, h, true));
+        if (drops.length > target) drops.length = target;
+
+        g.drawImage(bg, 0, 0, w, h);
+        g.lineCap = 'round';
+
+        for (var i = 0; i < drops.length; i++) {
+          var d = drops[i];
+          d.y += d.speed * dt;
+          d.x -= d.speed * 0.2 * dt;
+          if (d.y > h + 30 || d.x < -90) {
+            drops[i] = spawnDrop(w, h, true);
+            continue;
+          }
+          g.beginPath();
+          g.strokeStyle = 'rgba(186,218,255,' + d.alpha.toFixed(3) + ')';
+          g.lineWidth = d.width;
+          g.moveTo(d.x, d.y);
+          g.lineTo(d.x - d.len * 0.2, d.y + d.len);
+          g.stroke();
+        }
+      }
+
+      return { resize: resize, frame: frame };
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Aquarium — Scroll less. Study more.</title>
+<meta name="description" content="Calm fish, rising bubbles and swaying plants in a fullscreen aquarium, with a soft underwater sound." />
+<link rel="canonical" href="https://loouis.xyz/aquarium" />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#0a3246" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1f1a'/%3E%3Cpath d='M10 23 14 9' stroke='%23cdf0e4' stroke-width='3'/%3E%3Cpath d='M16 23 20 9' stroke='%230f8f74' stroke-width='3'/%3E%3Cpath d='M22 23 26 9' stroke='%237bd3ba' stroke-width='3'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="/ambient/ambient.css" />
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<script src="/ambient/ambient.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  function createAquariumSound(ctx, master) {
+    var brown = Ambient.noiseBuffer(ctx, 3, 'brown');
+    var srcWater = Ambient.noiseSource(ctx, brown);
+    var lp = ctx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.value = 280;
+    var gWater = Ambient.gain(ctx, 0.08);
+    srcWater.connect(lp);
+    lp.connect(gWater);
+    gWater.connect(master);
+
+    var lfo = ctx.createOscillator();
+    lfo.frequency.value = 0.09;
+    var lfoGain = Ambient.gain(ctx, 0.025);
+    lfo.connect(lfoGain);
+    lfoGain.connect(gWater.gain);
+
+    var drone = Ambient.gain(ctx, 0.016);
+    var osc1 = ctx.createOscillator();
+    osc1.type = 'sine';
+    osc1.frequency.value = 98;
+    var osc2 = ctx.createOscillator();
+    osc2.type = 'sine';
+    osc2.frequency.value = 147;
+    osc1.connect(drone);
+    osc2.connect(drone);
+    drone.connect(master);
+
+    var running = false;
+    var timers = [];
+
+    function bubble() {
+      if (!running) return;
+      var t = ctx.currentTime;
+      var f = 320 + Math.random() * 360;
+      var osc = ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(f, t);
+      osc.frequency.exponentialRampToValueAtTime(f * 1.7, t + 0.12);
+      var gn = ctx.createGain();
+      gn.gain.setValueAtTime(0.0001, t);
+      gn.gain.exponentialRampToValueAtTime(0.025 + Math.random() * 0.02, t + 0.015);
+      gn.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+      osc.connect(gn);
+      gn.connect(master);
+      osc.start(t);
+      osc.stop(t + 0.2);
+      timers.push(setTimeout(bubble, 500 + Math.random() * 1600));
+    }
+
+    return {
+      start: function () {
+        if (running) return;
+        running = true;
+        srcWater.start();
+        lfo.start();
+        osc1.start();
+        osc2.start();
+        timers.push(setTimeout(bubble, 500));
+      },
+      dispose: function () {
+        running = false;
+        timers.forEach(function (id) { clearTimeout(id); });
+        timers = [];
+        [srcWater, lfo, osc1, osc2].forEach(function (s) {
+          try { s.stop(); } catch (e) {}
+          try { s.disconnect(); } catch (e) {}
+        });
+        [lp, gWater, lfoGain, drone].forEach(function (n) { try { n.disconnect(); } catch (e) {} });
+      }
+    };
+  }
+
+  Ambient.init({
+    title: 'Aquarium',
+    subtitle: 'Calm fish and slow bubbles',
+    sound: { create: createAquariumSound },
+    setup: function (env) {
+      var g = env.ctx;
+      var bg = document.createElement('canvas');
+      var bgx = bg.getContext('2d');
+      var fish = [];
+      var bubbles = [];
+      var plants = [];
+      var frontPlants = [];
+
+      var colors = ['#ff9d5c', '#ffd166', '#8fd3ff', '#ff9db5', '#c9e4ec', '#f4a261', '#a8dadc'];
+
+      function build(w, h, dpr) {
+        bg.width = Math.max(1, Math.round(w * dpr));
+        bg.height = Math.max(1, Math.round(h * dpr));
+        bgx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        var water = bgx.createLinearGradient(0, 0, 0, h);
+        water.addColorStop(0, '#0f5468');
+        water.addColorStop(0.45, '#0a3a52');
+        water.addColorStop(1, '#051b2b');
+        bgx.fillStyle = water;
+        bgx.fillRect(0, 0, w, h);
+
+        // Soft light at the water surface.
+        var light = bgx.createLinearGradient(0, 0, 0, h * 0.35);
+        light.addColorStop(0, 'rgba(150,225,235,0.2)');
+        light.addColorStop(1, 'rgba(150,225,235,0)');
+        bgx.fillStyle = light;
+        bgx.fillRect(0, 0, w, h * 0.35);
+
+        // Sand floor.
+        var sand = bgx.createLinearGradient(0, h * 0.86, 0, h);
+        sand.addColorStop(0, '#1b3a45');
+        sand.addColorStop(1, '#0a1d28');
+        bgx.fillStyle = sand;
+        bgx.beginPath();
+        bgx.moveTo(0, h * 0.9);
+        bgx.quadraticCurveTo(w * 0.3, h * 0.86, w * 0.55, h * 0.9);
+        bgx.quadraticCurveTo(w * 0.8, h * 0.94, w, h * 0.88);
+        bgx.lineTo(w, h);
+        bgx.lineTo(0, h);
+        bgx.closePath();
+        bgx.fill();
+
+        // Dark rocks.
+        bgx.fillStyle = '#0a1f2b';
+        bgx.beginPath();
+        bgx.ellipse(w * 0.16, h * 0.92, w * 0.09, h * 0.035, -0.15, 0, 6.2832);
+        bgx.fill();
+        bgx.beginPath();
+        bgx.ellipse(w * 0.83, h * 0.93, w * 0.1, h * 0.04, 0.2, 0, 6.2832);
+        bgx.fill();
+
+        plants = [];
+        frontPlants = [];
+        var pScale = Math.max(0.7, Math.min(1.2, w / 900));
+        var backSpots = [0.08, 0.14, 0.2, 0.58, 0.72, 0.86, 0.92];
+        backSpots.forEach(function (fx, i) {
+          plants.push({
+            x: w * fx,
+            h: h * (0.14 + Math.random() * 0.16),
+            width: 4 + Math.random() * 4,
+            phase: Math.random() * 6.28,
+            color: i % 2 ? 'rgba(22,96,84,0.72)' : 'rgba(18,82,78,0.65)'
+          });
+        });
+        [0.03, 0.97].forEach(function (fx) {
+          frontPlants.push({
+            x: w * fx,
+            h: h * (0.26 + Math.random() * 0.1),
+            width: 7 * pScale,
+            phase: Math.random() * 6.28,
+            color: 'rgba(6,34,36,0.8)'
+          });
+        });
+
+        fish = [];
+        var fishCount = 7;
+        for (var i = 0; i < fishCount; i++) {
+          var dir = i % 2 === 0 ? 1 : -1;
+          var size = (22 + Math.random() * 26) * pScale;
+          fish.push({
+            x: Math.random() * w,
+            yFrac: 0.3 + Math.random() * 0.42,
+            amp: 10 + Math.random() * 20,
+            phase: Math.random() * 6.28,
+            speed: (16 + Math.random() * 22) * dir,
+            size: size,
+            color: colors[i % colors.length],
+            tailPhase: Math.random() * 6.28
+          });
+        }
+
+        bubbles = [];
+        var bCount = Math.round(Math.max(22, Math.min(70, (w * h) / 20000)));
+        for (i = 0; i < bCount; i++) {
+          bubbles.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: 1.1 + Math.random() * 3.8,
+            speed: 20 + Math.random() * 48,
+            phase: Math.random() * 6.28
+          });
+        }
+      }
+
+      function resize(w, h, dpr) {
+        build(w, h, dpr);
+      }
+
+      function drawPlant(p, t, w, h) {
+        var sway = Math.sin(t * 0.7 + p.phase) * p.h * 0.16;
+        var x0 = p.x;
+        var y0 = h * 0.93;
+        g.strokeStyle = p.color;
+        g.lineWidth = p.width;
+        g.lineCap = 'round';
+        g.beginPath();
+        g.moveTo(x0, y0);
+        g.quadraticCurveTo(x0 + sway * 0.35, y0 - p.h * 0.55, x0 + sway, y0 - p.h);
+        g.stroke();
+        g.lineWidth = p.width * 0.65;
+        g.beginPath();
+        g.moveTo(x0, y0);
+        g.quadraticCurveTo(x0 - sway * 0.3, y0 - p.h * 0.45, x0 - sway * 0.8, y0 - p.h * 0.75);
+        g.stroke();
+      }
+
+      function drawFish(f, t, w, h) {
+        var dir = f.speed >= 0 ? 1 : -1;
+        f.x += f.speed * 1;
+        if (f.x > w + f.size * 2) f.x = -f.size * 2;
+        if (f.x < -f.size * 2) f.x = w + f.size * 2;
+
+        var y = h * f.yFrac + Math.sin(t * 0.55 + f.phase) * f.amp + Math.sin(t * 0.23 + f.phase * 2) * f.amp * 0.4;
+        var size = f.size;
+        var tail = Math.sin(t * 1.7 + f.tailPhase) * size * 0.16;
+
+        g.save();
+        g.translate(f.x, y);
+        g.scale(dir, 1);
+        g.rotate(Math.sin(t * 0.55 + f.phase) * 0.07);
+
+        // Tail.
+        g.fillStyle = f.color;
+        g.globalAlpha = 0.85;
+        g.beginPath();
+        g.moveTo(-size * 0.48, 0);
+        g.lineTo(-size * 0.98, -size * 0.3 + tail);
+        g.lineTo(-size * 0.98, size * 0.3 + tail);
+        g.closePath();
+        g.fill();
+        g.globalAlpha = 1;
+
+        // Top fin.
+        g.beginPath();
+        g.moveTo(-size * 0.12, -size * 0.24);
+        g.quadraticCurveTo(0, -size * 0.46, size * 0.18, -size * 0.22);
+        g.closePath();
+        g.fill();
+
+        // Body.
+        g.beginPath();
+        g.ellipse(0, 0, size * 0.56, size * 0.27, 0, 0, 6.2832);
+        g.fill();
+
+        // Soft back highlight.
+        g.fillStyle = 'rgba(255,255,255,0.16)';
+        g.beginPath();
+        g.ellipse(size * 0.02, -size * 0.09, size * 0.36, size * 0.07, 0, 0, 6.2832);
+        g.fill();
+
+        // Eye.
+        g.fillStyle = '#f4fbff';
+        g.beginPath();
+        g.arc(size * 0.3, -size * 0.06, size * 0.07, 0, 6.2832);
+        g.fill();
+        g.fillStyle = '#08161d';
+        g.beginPath();
+        g.arc(size * 0.325, -size * 0.06, size * 0.035, 0, 6.2832);
+        g.fill();
+        g.restore();
+      }
+
+      function frame(dt, t) {
+        var w = env.w, h = env.h;
+        g.drawImage(bg, 0, 0, w, h);
+
+        // Slow light shafts from the surface.
+        g.save();
+        g.globalCompositeOperation = 'lighter';
+        for (var i = 0; i < 4; i++) {
+          var fx = w * (0.16 + i * 0.22) + Math.sin(t * 0.16 + i * 1.4) * w * 0.02;
+          var topHalf = w * (0.025 + (i % 2) * 0.012);
+          var botHalf = topHalf * 2.4;
+          var alpha = 0.055 + 0.02 * Math.sin(t * 0.25 + i * 1.9);
+          var rg = g.createLinearGradient(0, 0, 0, h * 0.8);
+          rg.addColorStop(0, 'rgba(150,230,240,' + alpha.toFixed(3) + ')');
+          rg.addColorStop(0.55, 'rgba(120,210,225,' + (alpha * 0.4).toFixed(3) + ')');
+          rg.addColorStop(1, 'rgba(120,210,225,0)');
+          g.fillStyle = rg;
+          g.beginPath();
+          g.moveTo(fx - topHalf, 0);
+          g.lineTo(fx + topHalf, 0);
+          g.lineTo(fx + botHalf + w * 0.04, h * 0.8);
+          g.lineTo(fx - botHalf + w * 0.04, h * 0.8);
+          g.closePath();
+          g.fill();
+        }
+        g.restore();
+
+        // Back plants.
+        for (i = 0; i < plants.length; i++) drawPlant(plants[i], t, w, h);
+
+        // Bubbles.
+        for (i = 0; i < bubbles.length; i++) {
+          var b = bubbles[i];
+          b.y -= b.speed * dt;
+          b.x += Math.sin(t * 1.4 + b.phase) * 9 * dt;
+          if (b.y < -8) {
+            b.y = h + 8;
+            b.x = Math.random() * w;
+          }
+          g.strokeStyle = 'rgba(200,238,250,0.42)';
+          g.lineWidth = 1;
+          g.fillStyle = 'rgba(200,238,250,0.07)';
+          g.beginPath();
+          g.arc(b.x, b.y, b.r, 0, 6.2832);
+          g.fill();
+          g.stroke();
+          if (b.r > 1.8) {
+            g.fillStyle = 'rgba(235,250,255,0.55)';
+            g.beginPath();
+            g.arc(b.x - b.r * 0.32, b.y - b.r * 0.35, Math.max(0.4, b.r * 0.2), 0, 6.2832);
+            g.fill();
+          }
+        }
+
+        // Fish.
+        for (i = 0; i < fish.length; i++) drawFish(fish[i], t, w, h);
+
+        // Front plants.
+        for (i = 0; i < frontPlants.length; i++) drawPlant(frontPlants[i], t, w, h);
+      }
+
+      return { resize: resize, frame: frame };
+    }
+  });
+})();
+</script>
+</body>
+</html>

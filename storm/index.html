@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Storm — Scroll less. Study more.</title>
+<meta name="description" content="A fullscreen thunderstorm: rain, drifting clouds, random lightning and thunder made in your browser." />
+<link rel="canonical" href="https://loouis.xyz/storm" />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#0b111b" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1f1a'/%3E%3Cpath d='M10 23 14 9' stroke='%23cdf0e4' stroke-width='3'/%3E%3Cpath d='M16 23 20 9' stroke='%230f8f74' stroke-width='3'/%3E%3Cpath d='M22 23 26 9' stroke='%237bd3ba' stroke-width='3'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="/ambient/ambient.css" />
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<script src="/ambient/ambient.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  function createStormSound(ctx, master) {
+    var white = Ambient.noiseBuffer(ctx, 2, 'white');
+    var pink = Ambient.noiseBuffer(ctx, 3, 'pink');
+    var brown = Ambient.noiseBuffer(ctx, 3, 'brown');
+
+    var srcRain = Ambient.noiseSource(ctx, pink);
+    var lpRain = ctx.createBiquadFilter();
+    lpRain.type = 'lowpass';
+    lpRain.frequency.value = 900;
+    var gRain = Ambient.gain(ctx, 0.07);
+    srcRain.connect(lpRain);
+    lpRain.connect(gRain);
+    gRain.connect(master);
+
+    var srcWind = Ambient.noiseSource(ctx, brown);
+    var lpWind = ctx.createBiquadFilter();
+    lpWind.type = 'lowpass';
+    lpWind.frequency.value = 250;
+    var gWind = Ambient.gain(ctx, 0.1);
+    srcWind.connect(lpWind);
+    lpWind.connect(gWind);
+    gWind.connect(master);
+
+    var running = false;
+    var timers = [];
+
+    function playThunder() {
+      if (!running) return;
+      var t = ctx.currentTime;
+
+      var crack = ctx.createBufferSource();
+      crack.buffer = white;
+      var bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.value = 520 + Math.random() * 500;
+      bp.Q.value = 0.6;
+      var gCrack = ctx.createGain();
+      gCrack.gain.setValueAtTime(0.0001, t);
+      gCrack.gain.exponentialRampToValueAtTime(0.2, t + 0.015);
+      gCrack.gain.exponentialRampToValueAtTime(0.0001, t + 0.55);
+      crack.connect(bp);
+      bp.connect(gCrack);
+      gCrack.connect(master);
+      crack.start(t, Math.random());
+      crack.stop(t + 0.6);
+
+      var rumble = ctx.createBufferSource();
+      rumble.buffer = brown;
+      var lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.value = 120 + Math.random() * 60;
+      var gRumble = ctx.createGain();
+      gRumble.gain.setValueAtTime(0.0001, t);
+      gRumble.gain.exponentialRampToValueAtTime(0.48, t + 0.12);
+      gRumble.gain.exponentialRampToValueAtTime(0.15, t + 0.9);
+      gRumble.gain.exponentialRampToValueAtTime(0.0001, t + 3.6);
+      rumble.connect(lp);
+      lp.connect(gRumble);
+      gRumble.connect(master);
+      rumble.start(t, Math.random());
+      rumble.stop(t + 3.8);
+    }
+
+    return {
+      start: function () {
+        if (running) return;
+        running = true;
+        srcRain.start();
+        srcWind.start();
+      },
+      dispose: function () {
+        running = false;
+        timers.forEach(function (id) { clearTimeout(id); });
+        timers = [];
+        [srcRain, srcWind].forEach(function (s) {
+          try { s.stop(); } catch (e) {}
+          try { s.disconnect(); } catch (e) {}
+        });
+        [lpRain, gRain, lpWind, gWind].forEach(function (n) { try { n.disconnect(); } catch (e) {} });
+      },
+      thunder: function (after) {
+        if (!running) return;
+        var id = setTimeout(function () { playThunder(); }, Math.max(0, after || 0) * 1000);
+        timers.push(id);
+      }
+    };
+  }
+
+  Ambient.init({
+    title: 'Storm',
+    subtitle: 'Lightning over the hills',
+    sound: { create: createStormSound },
+    setup: function (env) {
+      var g = env.ctx;
+      var clouds = document.createElement('canvas');
+      var cg = clouds.getContext('2d');
+      var skyGrad = null;
+      var rain = [];
+      var bolt = null;
+      var flashAge = 99;
+      var thunderSent = true;
+      var nextStrikeIn = 1.7;
+
+      function buildClouds(w, h, dpr) {
+        var cw = w + 360;
+        var ch = h * 0.72;
+        clouds.width = Math.max(1, Math.round(cw * dpr));
+        clouds.height = Math.max(1, Math.round(ch * dpr));
+        cg.setTransform(dpr, 0, 0, dpr, 0, 0);
+        cg.clearRect(0, 0, cw, ch);
+        var puffs = Math.round(Math.max(24, Math.min(56, w / 26)));
+        for (var i = 0; i < puffs; i++) {
+          var x = Math.random() * cw;
+          var y = ch * (0.1 + Math.random() * 0.64);
+          var rw = 55 + Math.random() * 125;
+          var rh = 28 + Math.random() * 55;
+          var rad = Math.max(rw, rh);
+          var shade = Math.random() < 0.5 ? '78,90,110' : '50,61,81';
+          var alpha = 0.46 + Math.random() * 0.3;
+          cg.save();
+          cg.translate(x, y);
+          cg.scale(1, rh / rad);
+          var grad = cg.createRadialGradient(0, 0, 0, 0, 0, rad);
+          grad.addColorStop(0, 'rgba(' + shade + ',' + alpha + ')');
+          grad.addColorStop(0.55, 'rgba(' + shade + ',' + (alpha * 0.55) + ')');
+          grad.addColorStop(1, 'rgba(' + shade + ',0)');
+          cg.fillStyle = grad;
+          cg.beginPath();
+          cg.arc(0, 0, rad, 0, 6.2832);
+          cg.fill();
+          cg.restore();
+        }
+      }
+
+      function spawnDrop(w, h, atTop) {
+        return {
+          x: Math.random() * (w + 220) - 40,
+          y: atTop ? -20 - Math.random() * 60 : Math.random() * h,
+          len: 10 + Math.random() * 18,
+          speed: 850 + Math.random() * 550,
+          alpha: 0.12 + Math.random() * 0.25
+        };
+      }
+
+      function makeBolt(w, h) {
+        var x = w * (0.14 + Math.random() * 0.72);
+        var endY = h * (0.72 + Math.random() * 0.1);
+        var points = [{ x: x, y: h * 0.1 }];
+        var steps = 10;
+        for (var i = 1; i <= steps; i++) {
+          x += (Math.random() - 0.5) * w * 0.11;
+          x = Math.max(w * 0.05, Math.min(w * 0.95, x));
+          points.push({ x: x, y: h * 0.1 + (endY - h * 0.1) * (i / steps) });
+        }
+        var branches = [];
+        for (var b = 0; b < 2; b++) {
+          var idx = 2 + Math.floor(Math.random() * (points.length - 4));
+          var bx = points[idx].x;
+          var by = points[idx].y;
+          var dir = Math.random() < 0.5 ? -1 : 1;
+          var bpts = [{ x: bx, y: by }];
+          for (var k = 0; k < 4; k++) {
+            bx += dir * w * (0.02 + Math.random() * 0.035);
+            by += h * 0.035;
+            bpts.push({ x: bx, y: by });
+          }
+          branches.push(bpts);
+        }
+        return { points: points, branches: branches };
+      }
+
+      function resize(w, h, dpr) {
+        buildClouds(w, h, dpr);
+        skyGrad = g.createLinearGradient(0, 0, 0, h);
+        skyGrad.addColorStop(0, '#0a101a');
+        skyGrad.addColorStop(0.55, '#182333');
+        skyGrad.addColorStop(0.82, '#263548');
+        skyGrad.addColorStop(1, '#0d151f');
+        rain = [];
+        var count = Math.round(Math.max(70, Math.min(230, (w * h) / 5400)));
+        for (var i = 0; i < count; i++) rain.push(spawnDrop(w, h, false));
+      }
+
+      function drawLandscape(w, h) {
+        g.fillStyle = '#070c14';
+        g.beginPath();
+        g.moveTo(0, h * 0.8);
+        g.quadraticCurveTo(w * 0.18, h * 0.73, w * 0.34, h * 0.79);
+        g.quadraticCurveTo(w * 0.52, h * 0.86, w * 0.7, h * 0.78);
+        g.quadraticCurveTo(w * 0.86, h * 0.73, w, h * 0.8);
+        g.lineTo(w, h);
+        g.lineTo(0, h);
+        g.closePath();
+        g.fill();
+      }
+
+      function drawBolt(b, alpha, w, h) {
+        g.save();
+        g.globalCompositeOperation = 'lighter';
+        g.lineCap = 'round';
+        g.lineJoin = 'round';
+        g.shadowColor = 'rgba(175,205,255,0.95)';
+        g.shadowBlur = 22;
+        g.strokeStyle = 'rgba(238,246,255,' + alpha.toFixed(3) + ')';
+        g.lineWidth = 2.6;
+        g.beginPath();
+        b.points.forEach(function (p, i) {
+          if (i === 0) g.moveTo(p.x, p.y);
+          else g.lineTo(p.x, p.y);
+        });
+        g.stroke();
+        g.lineWidth = 1.4;
+        b.branches.forEach(function (pts) {
+          g.beginPath();
+          pts.forEach(function (p, i) {
+            if (i === 0) g.moveTo(p.x, p.y);
+            else g.lineTo(p.x, p.y);
+          });
+          g.stroke();
+        });
+        g.restore();
+      }
+
+      function frame(dt, t) {
+        var w = env.w, h = env.h;
+
+        // Next lightning.
+        nextStrikeIn -= dt;
+        if (nextStrikeIn <= 0 && flashAge > 0.8) {
+          bolt = makeBolt(w, h);
+          flashAge = 0;
+          thunderSent = false;
+          nextStrikeIn = 3.4 + Math.random() * 5.2;
+        }
+
+        var flash = 0;
+        var boltAlpha = 0;
+        if (bolt) {
+          flashAge += dt;
+          if (flashAge < 0.09) { flash = 1; boltAlpha = 1; }
+          else if (flashAge < 0.15) { flash = 0.22; boltAlpha = 0.3; }
+          else if (flashAge < 0.25) { flash = 0.92; boltAlpha = 0.96; }
+          else if (flashAge < 0.34) { flash = 0.2; boltAlpha = 0.4; }
+          else if (flashAge < 0.56) { flash = 0.6 * (1 - (flashAge - 0.34) / 0.22); boltAlpha = 0; }
+          if (flashAge >= 0.34 && !thunderSent) {
+            thunderSent = true;
+            var e = env.sound();
+            if (e && e.thunder) e.thunder(0.35 + Math.random() * 1.1);
+          }
+          if (flashAge > 0.9) {
+            bolt = null;
+            flashAge = 99;
+          }
+        }
+
+        g.fillStyle = skyGrad;
+        g.fillRect(0, 0, w, h);
+
+        // Drifting cloud mass.
+        var driftX = Math.sin(t * 0.025) * 70;
+        g.globalAlpha = 0.95;
+        g.drawImage(clouds, -180 + driftX, -h * 0.03, w + 360, h * 0.72);
+        g.globalAlpha = 1;
+
+        drawLandscape(w, h);
+
+        // Rain.
+        g.lineCap = 'round';
+        for (var i = 0; i < rain.length; i++) {
+          var d = rain[i];
+          d.y += d.speed * dt;
+          d.x -= d.speed * 0.24 * dt;
+          if (d.y > h + 24 || d.x < -60) {
+            rain[i] = spawnDrop(w, h, true);
+            continue;
+          }
+          g.beginPath();
+          g.strokeStyle = 'rgba(170,200,235,' + d.alpha.toFixed(3) + ')';
+          g.lineWidth = 1;
+          g.moveTo(d.x, d.y);
+          g.lineTo(d.x - d.len * 0.24, d.y + d.len);
+          g.stroke();
+        }
+
+        // Flash lights the whole screen, then the bolt shows.
+        if (flash > 0.01) {
+          g.save();
+          g.globalCompositeOperation = 'lighter';
+          g.fillStyle = 'rgba(175,205,255,' + (flash * 0.42).toFixed(3) + ')';
+          g.fillRect(0, 0, w, h);
+          g.restore();
+        }
+        if (bolt && boltAlpha > 0.02) drawBolt(bolt, boltAlpha, w, h);
+      }
+
+      return { resize: resize, frame: frame };
+    }
+  });
+})();
+</script>
+</body>
+</html>

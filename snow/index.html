@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Snow — Scroll less. Study more.</title>
+<meta name="description" content="Snow falling over a quiet dark landscape, fullscreen, with a soft wind made in your browser." />
+<link rel="canonical" href="https://loouis.xyz/snow" />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#07101f" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1f1a'/%3E%3Cpath d='M10 23 14 9' stroke='%23cdf0e4' stroke-width='3'/%3E%3Cpath d='M16 23 20 9' stroke='%230f8f74' stroke-width='3'/%3E%3Cpath d='M22 23 26 9' stroke='%237bd3ba' stroke-width='3'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="/ambient/ambient.css" />
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<script src="/ambient/ambient.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  function createSnowSound(ctx, master) {
+    var pink = Ambient.noiseBuffer(ctx, 3, 'pink');
+    var brown = Ambient.noiseBuffer(ctx, 3, 'brown');
+
+    var srcWind = Ambient.noiseSource(ctx, brown);
+    var lp = ctx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.value = 480;
+    var gWind = Ambient.gain(ctx, 0.1);
+    srcWind.connect(lp);
+    lp.connect(gWind);
+    gWind.connect(master);
+
+    var lfo = ctx.createOscillator();
+    lfo.frequency.value = 0.08;
+    var lfoGain = Ambient.gain(ctx, 0.04);
+    lfo.connect(lfoGain);
+    lfoGain.connect(gWind.gain);
+
+    var srcAir = Ambient.noiseSource(ctx, pink);
+    var bp = ctx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.value = 1400;
+    bp.Q.value = 0.5;
+    var gAir = Ambient.gain(ctx, 0.018);
+    srcAir.connect(bp);
+    bp.connect(gAir);
+    gAir.connect(master);
+
+    var running = false;
+    return {
+      start: function () {
+        if (running) return;
+        running = true;
+        srcWind.start();
+        lfo.start();
+        srcAir.start();
+      },
+      dispose: function () {
+        running = false;
+        [srcWind, lfo, srcAir].forEach(function (s) {
+          try { s.stop(); } catch (e) {}
+          try { s.disconnect(); } catch (e) {}
+        });
+        [lp, gWind, lfoGain, bp, gAir].forEach(function (n) { try { n.disconnect(); } catch (e) {} });
+      }
+    };
+  }
+
+  Ambient.init({
+    title: 'Snow',
+    subtitle: 'Snow falling on a dark valley',
+    sound: { create: createSnowSound },
+    setup: function (env) {
+      var g = env.ctx;
+      var bg = document.createElement('canvas');
+      var bgx = bg.getContext('2d');
+      var flakes = [];
+      var flakeSprite = document.createElement('canvas');
+      flakeSprite.width = 32;
+      flakeSprite.height = 32;
+      (function () {
+        var sg = flakeSprite.getContext('2d');
+        var grad = sg.createRadialGradient(16, 16, 0, 16, 16, 16);
+        grad.addColorStop(0, 'rgba(255,255,255,1)');
+        grad.addColorStop(0.34, 'rgba(245,250,255,0.86)');
+        grad.addColorStop(0.68, 'rgba(240,248,255,0.26)');
+        grad.addColorStop(1, 'rgba(240,248,255,0)');
+        sg.fillStyle = grad;
+        sg.beginPath();
+        sg.arc(16, 16, 16, 0, 6.2832);
+        sg.fill();
+      })();
+
+      function pine(c, x, base, size, color) {
+        c.fillStyle = color;
+        for (var layer = 0; layer < 3; layer++) {
+          var y0 = base - size * (0.55 + layer * 0.42);
+          var half = size * (0.42 + layer * 0.09);
+          c.beginPath();
+          c.moveTo(x, y0 - size * 0.62);
+          c.lineTo(x - half, y0 + size * 0.36);
+          c.lineTo(x + half, y0 + size * 0.36);
+          c.closePath();
+          c.fill();
+        }
+        c.fillRect(x - size * 0.06, base - 2, size * 0.12, size * 0.36);
+      }
+
+      function build(w, h, dpr) {
+        bg.width = Math.max(1, Math.round(w * dpr));
+        bg.height = Math.max(1, Math.round(h * dpr));
+        bgx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        var sky = bgx.createLinearGradient(0, 0, 0, h);
+        sky.addColorStop(0, '#060e1c');
+        sky.addColorStop(0.5, '#12203a');
+        sky.addColorStop(0.78, '#263d5a');
+        sky.addColorStop(1, '#1a2b40');
+        bgx.fillStyle = sky;
+        bgx.fillRect(0, 0, w, h);
+
+        // Moon glow.
+        var mx = w * 0.76, my = h * 0.16;
+        var mr = Math.min(w, h) * 0.32;
+        var moon = bgx.createRadialGradient(mx, my, 0, mx, my, mr);
+        moon.addColorStop(0, 'rgba(215,230,250,0.2)');
+        moon.addColorStop(0.25, 'rgba(190,212,242,0.08)');
+        moon.addColorStop(1, 'rgba(190,212,242,0)');
+        bgx.fillStyle = moon;
+        bgx.fillRect(mx - mr, my - mr, mr * 2, mr * 2);
+        bgx.fillStyle = 'rgba(226,236,248,0.55)';
+        bgx.beginPath();
+        bgx.arc(mx, my, Math.min(w, h) * 0.028, 0, 6.2832);
+        bgx.fill();
+
+        // Far hills.
+        bgx.fillStyle = '#101c33';
+        bgx.beginPath();
+        bgx.moveTo(0, h * 0.64);
+        bgx.quadraticCurveTo(w * 0.18, h * 0.56, w * 0.4, h * 0.63);
+        bgx.quadraticCurveTo(w * 0.62, h * 0.7, w * 0.82, h * 0.6);
+        bgx.quadraticCurveTo(w * 0.93, h * 0.57, w, h * 0.62);
+        bgx.lineTo(w, h);
+        bgx.lineTo(0, h);
+        bgx.closePath();
+        bgx.fill();
+
+        // Mid hills with pines.
+        bgx.fillStyle = '#0c1729';
+        bgx.beginPath();
+        bgx.moveTo(0, h * 0.72);
+        bgx.quadraticCurveTo(w * 0.22, h * 0.66, w * 0.45, h * 0.73);
+        bgx.quadraticCurveTo(w * 0.7, h * 0.79, w, h * 0.7);
+        bgx.lineTo(w, h);
+        bgx.lineTo(0, h);
+        bgx.closePath();
+        bgx.fill();
+
+        var treeScale = Math.max(0.65, Math.min(1.3, Math.min(w, h) / 720));
+        var trees = [
+          [0.06, 0.715, 58], [0.12, 0.7, 76], [0.17, 0.708, 48], [0.24, 0.715, 66],
+          [0.31, 0.72, 42], [0.82, 0.705, 62], [0.88, 0.7, 80], [0.94, 0.71, 54]
+        ];
+        trees.forEach(function (tr) {
+          pine(bgx, tr[0] * w, tr[1] * h + 8, tr[2] * treeScale, '#071120');
+        });
+
+        // Snow ground.
+        var ground = bgx.createLinearGradient(0, h * 0.74, 0, h);
+        ground.addColorStop(0, '#3c5069');
+        ground.addColorStop(0.5, '#2a3c55');
+        ground.addColorStop(1, '#1b2a40');
+        bgx.fillStyle = ground;
+        bgx.beginPath();
+        bgx.moveTo(0, h * 0.77);
+        bgx.quadraticCurveTo(w * 0.25, h * 0.735, w * 0.5, h * 0.775);
+        bgx.quadraticCurveTo(w * 0.78, h * 0.815, w, h * 0.76);
+        bgx.lineTo(w, h);
+        bgx.lineTo(0, h);
+        bgx.closePath();
+        bgx.fill();
+        bgx.strokeStyle = 'rgba(170,196,226,0.35)';
+        bgx.lineWidth = 1.4;
+        bgx.beginPath();
+        bgx.moveTo(0, h * 0.77);
+        bgx.quadraticCurveTo(w * 0.25, h * 0.735, w * 0.5, h * 0.775);
+        bgx.quadraticCurveTo(w * 0.78, h * 0.815, w, h * 0.76);
+        bgx.stroke();
+
+        // Small cabin with a warm window.
+        var cs = treeScale;
+        var cx2 = w * 0.7, cy2 = h * 0.748;
+        bgx.fillStyle = '#08111e';
+        bgx.fillRect(cx2, cy2 - 34 * cs, 64 * cs, 38 * cs);
+        bgx.beginPath();
+        bgx.moveTo(cx2 - 8 * cs, cy2 - 32 * cs);
+        bgx.lineTo(cx2 + 32 * cs, cy2 - 62 * cs);
+        bgx.lineTo(cx2 + 72 * cs, cy2 - 32 * cs);
+        bgx.closePath();
+        bgx.fill();
+        var wg = bgx.createRadialGradient(cx2 + 32 * cs, cy2 - 18 * cs, 0, cx2 + 32 * cs, cy2 - 18 * cs, 80 * cs);
+        wg.addColorStop(0, 'rgba(255,190,105,0.28)');
+        wg.addColorStop(1, 'rgba(255,190,105,0)');
+        bgx.fillStyle = wg;
+        bgx.fillRect(cx2 - 50 * cs, cy2 - 100 * cs, 170 * cs, 170 * cs);
+        bgx.fillStyle = 'rgba(255,201,120,0.92)';
+        bgx.fillRect(cx2 + 22 * cs, cy2 - 24 * cs, 17 * cs, 15 * cs);
+        bgx.fillRect(cx2 + 43 * cs, cy2 - 24 * cs, 9 * cs, 23 * cs);
+      }
+
+      function spawn(w, h, atTop) {
+        var depth = Math.random();
+        return {
+          x: Math.random() * (w + 120) - 60,
+          y: atTop ? -10 - Math.random() * 40 : Math.random() * h,
+          r: 0.7 + depth * 3.4,
+          speed: 22 + depth * 95,
+          alpha: 0.32 + depth * 0.52,
+          sway: 8 + depth * 24,
+          swaySpeed: 0.4 + depth * 0.8,
+          phase: Math.random() * 6.28
+        };
+      }
+
+      function resize(w, h, dpr) {
+        build(w, h, dpr);
+        flakes = [];
+        var count = Math.round(Math.max(48, Math.min(250, (w * h) / 5200)));
+        for (var i = 0; i < count; i++) flakes.push(spawn(w, h, false));
+      }
+
+      function frame(dt, t) {
+        var w = env.w, h = env.h;
+        g.drawImage(bg, 0, 0, w, h);
+
+        for (var i = 0; i < flakes.length; i++) {
+          var f = flakes[i];
+          f.x += (Math.sin(t * f.swaySpeed + f.phase) * f.sway - 9) * dt;
+          f.y += f.speed * dt;
+          if (f.y > h + f.r + 4) {
+            flakes[i] = spawn(w, h, true);
+            continue;
+          }
+          if (f.x < -30) f.x = w + 30;
+          else if (f.x > w + 30) f.x = -30;
+          var s = f.r * 2.4;
+          g.globalAlpha = f.alpha;
+          g.drawImage(flakeSprite, f.x - s, f.y - s, s * 2, s * 2);
+        }
+        g.globalAlpha = 1;
+      }
+
+      return { resize: resize, frame: frame };
+    }
+  });
+})();
+</script>
+</body>
+</html>

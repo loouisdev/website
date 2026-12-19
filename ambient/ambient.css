@@ -1,0 +1,224 @@
+/* Shared fullscreen shell for the /ambient pages. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: #08111f;
+  color: #fff;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+[hidden] { display: none !important; }
+
+#scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #08111f;
+}
+
+.amb-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 26px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+  transition: opacity .8s ease;
+}
+
+.amb-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.amb-info {
+  max-width: 320px;
+  min-width: 0;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(4, 8, 20, .45), 0 2px 16px rgba(4, 8, 20, .35);
+}
+
+.amb-info h1 {
+  margin: 0 0 7px;
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: #fff;
+}
+
+.amb-sub {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.55;
+  font-weight: 400;
+  color: #fff;
+}
+
+.amb-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 13px;
+  text-shadow: none;
+  pointer-events: auto;
+}
+
+.amb-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 11px;
+  border: 1px solid rgba(255, 255, 255, .34);
+  border-radius: 999px;
+  background: rgba(10, 20, 40, .2);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #fff;
+}
+
+.amb-control label {
+  font-size: 11px;
+  font-weight: 500;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.amb-control input[type="range"] {
+  width: 96px;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  accent-color: #fff;
+  cursor: pointer;
+  background: transparent;
+}
+
+.amb-control output {
+  min-width: 30px;
+  text-align: right;
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.amb-sound {
+  pointer-events: auto;
+  flex: none;
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, .34);
+  border-radius: 999px;
+  background: rgba(10, 20, 40, .2);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.amb-sound:hover,
+.amb-sound:focus-visible {
+  background: rgba(10, 20, 40, .34);
+  border-color: rgba(255, 255, 255, .7);
+  outline: none;
+}
+
+.amb-sound.is-on {
+  background: rgba(255, 255, 255, .22);
+  border-color: rgba(255, 255, 255, .78);
+}
+
+.amb-sound:disabled {
+  opacity: .6;
+  cursor: default;
+}
+
+.amb-footer {
+  margin-top: auto;
+  padding-top: 48px;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(4, 8, 20, .45), 0 2px 16px rgba(4, 8, 20, .35);
+  display: grid;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+  max-width: 76ch;
+}
+
+.amb-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 2px;
+  pointer-events: auto;
+}
+
+.amb-links a {
+  color: inherit;
+  font-weight: 600;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.amb-links a:hover { text-decoration: underline; }
+
+.amb-links a:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, .8);
+  outline-offset: 3px;
+}
+
+/* Idle fade: same 4 s rule as /sky. */
+html.is-idle,
+html.is-idle body,
+html.is-idle * { cursor: none !important; }
+
+html.is-idle .amb-wrap {
+  opacity: 0;
+  pointer-events: none;
+}
+
+html.is-idle .amb-wrap * {
+  pointer-events: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .amb-wrap { transition-duration: .001ms; }
+}
+
+@media (max-width: 560px) {
+  .amb-wrap { padding: 22px 20px 20px; }
+  .amb-info { max-width: 236px; }
+  .amb-sound { height: 32px; }
+  .amb-control { height: 34px; }
+  .amb-control input[type="range"] { width: 92px; }
+}
