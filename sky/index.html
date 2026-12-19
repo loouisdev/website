@@ -294,7 +294,7 @@
   var STORAGE_KEY = 'loouis.sky.place.v1';
   var RAD = Math.PI / 180;
   var CLOUD_REFRESH_MS = 10 * 60 * 1000;
-  var IDLE_MS = 5000;
+  var IDLE_MS = 4000;
   var GEO_URL = 'https://geocoding-api.open-meteo.com/v1/search';
   var WEATHER_URL = 'https://api.open-meteo.com/v1/forecast';
   var REVERSE_URL = 'https://api.bigdatacloud.net/data/reverse-geocode-client';
@@ -698,7 +698,7 @@
 
   function clearNote() { showNote(''); }
 
-  // ----- Idle fade: hide the whole interface after 5 s with no activity -----
+  // ----- Idle fade: hide the whole interface after 4 s with no activity -----
 
   function shouldStayAwake() {
     return positionPending || searchPending || !suggestEl.hidden || document.activeElement === inputEl;
