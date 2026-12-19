@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Ambient — Scroll less. Study more.</title>
-<meta name="description" content="Eight quiet fullscreen scenes to leave on a screen: rain, fire, storm, stars, snow, café, beach and aquarium. Free, static, sound made in your browser." />
+<meta name="description" content="Nine quiet fullscreen scenes to leave on a screen: sky, rain, fire, storm, stars, snow, café, beach and aquarium. Free, static, sound made in your browser." />
 <link rel="canonical" href="https://loouis.xyz/ambient" />
 <meta name="robots" content="index, follow" />
 <meta name="theme-color" content="#f2faf7" />
@@ -81,9 +81,45 @@
 <main class="page">
   <a class="back" href="/">← Back</a>
   <h1>Ambient</h1>
-  <p class="lede">Eight quiet scenes to leave on a screen. Sound stays off until you ask for it, and every sound is made in your browser.</p>
+  <p class="lede">Nine quiet scenes to leave on a screen. Sound stays off until you ask for it, and every sound is made in your browser.</p>
 
   <div class="amb-grid">
+    <a class="amb-card" href="/sky">
+      <div class="amb-preview">
+        <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="pv-sky-bg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2f5f9e" />
+              <stop offset=".55" stop-color="#7fa3cc" />
+              <stop offset="1" stop-color="#d8c4ad" />
+            </linearGradient>
+            <radialGradient id="pv-sky-sun" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stop-color="#fff1d0" stop-opacity=".9" />
+              <stop offset=".5" stop-color="#ffd9a0" stop-opacity=".4" />
+              <stop offset="1" stop-color="#ffd9a0" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="pv-sky-cloud" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stop-color="#f7fbfa" stop-opacity=".5" />
+              <stop offset="1" stop-color="#f7fbfa" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <rect width="320" height="180" fill="url(#pv-sky-bg)" />
+          <circle cx="228" cy="132" r="66" fill="url(#pv-sky-sun)" />
+          <circle cx="228" cy="132" r="9" fill="#fff3d6" opacity=".85" />
+          <g fill="url(#pv-sky-cloud)">
+            <ellipse cx="78" cy="52" rx="56" ry="16" />
+            <ellipse cx="120" cy="66" rx="44" ry="12" />
+            <ellipse cx="262" cy="44" rx="48" ry="13" />
+          </g>
+          <path d="M0 156c40-14 72-10 108 0 44 12 86 10 124 2 30-6 58-8 88 2v20H0z" fill="#2a3f4f" opacity=".8" />
+        </svg>
+      </div>
+      <div class="amb-card-body">
+        <h2>Sky</h2>
+        <p>The sky follows the sun's position.</p>
+      </div>
+    </a>
+
     <a class="amb-card" href="/rain">
       <div class="amb-preview">
         <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
