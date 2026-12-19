@@ -153,7 +153,7 @@
       var TAU = Math.PI * 2;
 
       // Heat field grid: 0 = cold, 1.2 = white hot.
-      var GW = 176, GH = 152, N = GW * GH;
+      var GW = 232, GH = 200, N = GW * GH;
       var field = new Float32Array(N);
       var nextField = new Float32Array(N);
       var VX = new Float32Array(N), VY = new Float32Array(N);
@@ -163,11 +163,11 @@
       var i;
 
       for (i = 0; i < GW; i++) {
-        var ex = Math.min(i, GW - 1 - i) / 24;
+        var ex = Math.min(i, GW - 1 - i) / 32;
         colMask[i] = ex >= 1 ? 1 : ex * ex * (3 - 2 * ex);
       }
       for (i = 0; i < GH; i++) {
-        var ey = i / 20;
+        var ey = i / 26;
         rowMask[i] = ey >= 1 ? 1 : ey * ey * (3 - 2 * ey);
         // Wind bends the upper part of the flames; the base stays anchored.
         var hgt = (GH - 1 - i) / (GH * 0.30);
@@ -190,17 +190,18 @@
       (function () {
         var stops = [
           [0.00, 0, 0, 0, 0],
-          [0.03, 44, 4, 1, 0],
-          [0.08, 100, 10, 2, 0.36],
-          [0.15, 162, 26, 4, 0.66],
-          [0.26, 220, 58, 8, 0.86],
-          [0.39, 252, 98, 14, 0.96],
-          [0.53, 255, 140, 28, 1],
-          [0.67, 255, 184, 58, 1],
-          [0.81, 255, 218, 112, 1],
-          [0.92, 255, 240, 180, 1],
-          [1.05, 255, 250, 224, 1],
-          [1.20, 255, 254, 242, 1]
+          [0.03, 40, 4, 1, 0],
+          [0.075, 96, 8, 2, 0.30],
+          [0.14, 158, 22, 4, 0.60],
+          [0.24, 214, 48, 6, 0.82],
+          [0.36, 248, 84, 10, 0.94],
+          [0.48, 255, 118, 18, 1],
+          [0.60, 255, 150, 30, 1],
+          [0.72, 255, 182, 56, 1],
+          [0.83, 255, 208, 96, 1],
+          [0.93, 255, 230, 146, 1],
+          [1.02, 255, 244, 196, 1],
+          [1.20, 255, 251, 228, 1]
         ];
         for (var k = 0; k < 256; k++) {
           var v = k / 255 * 1.2;
@@ -243,24 +244,25 @@
 
       // Turbulence: four curl-noise octaves (divergence free).
       var octs = [
-        { fx: 1.0 + Math.random() * 0.4, fy: 1.2 + Math.random() * 0.4, amp: 78, k: 0, phx: Math.random() * TAU, phy: Math.random() * TAU, wx: 0.55 + Math.random() * 0.5, wy: -(0.35 + Math.random() * 0.4) },
-        { fx: 2.0 + Math.random() * 0.6, fy: 2.4 + Math.random() * 0.6, amp: 61, k: 0, phx: Math.random() * TAU, phy: Math.random() * TAU, wx: -(0.8 + Math.random() * 0.7), wy: 0.7 + Math.random() * 0.6 },
-        { fx: 3.6 + Math.random() * 1.0, fy: 4.2 + Math.random() * 1.0, amp: 42, k: 0, phx: Math.random() * TAU, phy: Math.random() * TAU, wx: 1.3 + Math.random() * 0.9, wy: -(1.0 + Math.random() * 0.8) },
-        { fx: 6.2 + Math.random() * 1.8, fy: 7.0 + Math.random() * 1.8, amp: 29, k: 0, phx: Math.random() * TAU, phy: Math.random() * TAU, wx: -(1.9 + Math.random() * 1.3), wy: 1.6 + Math.random() * 1.2 }
+        { fx: 1.0 + Math.random() * 0.4, fy: 1.2 + Math.random() * 0.4, amp: 101, k: 0, phx: Math.random() * TAU, phy: Math.random() * TAU, wx: 0.55 + Math.random() * 0.5, wy: -(0.35 + Math.random() * 0.4) },
+        { fx: 2.0 + Math.random() * 0.6, fy: 2.4 + Math.random() * 0.6, amp: 79, k: 0, phx: Math.random() * TAU, phy: Math.random() * TAU, wx: -(0.8 + Math.random() * 0.7), wy: 0.7 + Math.random() * 0.6 },
+        { fx: 3.6 + Math.random() * 1.0, fy: 4.2 + Math.random() * 1.0, amp: 55, k: 0, phx: Math.random() * TAU, phy: Math.random() * TAU, wx: 1.3 + Math.random() * 0.9, wy: -(1.0 + Math.random() * 0.8) },
+        { fx: 6.2 + Math.random() * 1.8, fy: 7.0 + Math.random() * 1.8, amp: 37, k: 0, phx: Math.random() * TAU, phy: Math.random() * TAU, wx: -(1.9 + Math.random() * 1.3), wy: 1.6 + Math.random() * 1.2 },
+        { fx: 10.5 + Math.random() * 2.6, fy: 11.5 + Math.random() * 2.8, amp: 24, k: 0, phx: Math.random() * TAU, phy: Math.random() * TAU, wx: 2.6 + Math.random() * 1.8, wy: -(2.2 + Math.random() * 1.6) }
       ];
       octs.forEach(function (o) { o.k = (o.fx * GH) / (o.fy * GW); });
 
       // Flame tongues at the base: they wander, breathe and fade randomly.
       var tongues = [];
-      for (i = 0; i < 5; i++) {
-        var tu = i === 0 ? 0 : (Math.random() * 2 - 1) * 0.36;
+      for (i = 0; i < 7; i++) {
+        var tu = i === 0 ? 0 : (Math.random() * 2 - 1) * 0.42;
         tongues.push({
           u0: tu, target: tu, jumpAt: 2 + Math.random() * 4,
           f1: 0.6 + Math.random() * 0.9, p1: Math.random() * TAU,
           f2: 1.5 + Math.random() * 1.4, p2: Math.random() * TAU,
           fw: 1.4 + Math.random() * 1.6, pw: Math.random() * TAU,
           fa: 3 + Math.random() * 4, pa: Math.random() * TAU,
-          w0: 0.055 + Math.random() * 0.06, x: tu, w: 0.08, a: 0.8
+          w0: 0.032 + Math.random() * 0.045, x: tu, w: 0.06, a: 0.8
         });
       }
 
@@ -478,7 +480,7 @@
         if (gustNext === null) gustNext = t + 3 + Math.random() * 4;
         if (age0 > 1.5 && t > gustNext) {
           gustDir = Math.random() < 0.5 ? -1 : 1;
-          gustAmp = 58 + Math.random() * 92;
+          gustAmp = 76 + Math.random() * 120;
           gustAttack = 0.10 + Math.random() * 0.08;
           gustTau = 0.25 + Math.random() * 0.20;
           gustStart = t;
@@ -491,7 +493,7 @@
         if (gustEnv < 0.004) gustEnv = 0;
 
         var w = 0.52 * Math.sin(t * 0.31 + wp1) + 0.30 * Math.sin(t * 0.73 + wp2) + 0.18 * Math.sin(t * 1.41 + wp3);
-        windCells = w * 63 + gustDir * gustAmp * gustEnv;
+        windCells = w * 82 + gustDir * gustAmp * gustEnv;
         windPx = windCells * (rectW / GW);
       }
 
@@ -531,10 +533,10 @@
         }
 
         // 2. Semi-Lagrangian advection with buoyancy and cooling.
-        var buoy = 356;
+        var buoy = 463;
         var coolF = Math.exp(-2.0 * dt);
         // Gentle air inflow below the flames keeps a strong convection column.
-        var baseUpK = 82 * (0.22 + 0.78 * Math.pow(level, 1.25));
+        var baseUpK = 107 * (0.22 + 0.78 * Math.pow(level, 1.25));
         var baseY0 = (GH * 0.62) | 0;
         var invHalf = 1 / (GW * 0.5);
         for (y = 0; y < GH; y++) {
@@ -589,8 +591,8 @@
           tg.a = 0.72 + 0.28 * Math.sin(t * tg.fa + tg.pa);
         }
         var windShift = Math.max(-0.14, Math.min(0.14, windCells * 0.0006));
-        var amp = (0.22 + 0.92 * Math.pow(level, 1.6)) * (1 + 0.05 * Math.sin(t * 9.1 + pA) + 0.035 * Math.sin(t * 15.7 + pB));
-        var envW = 0.37 * (0.62 + 0.38 * level);
+        var amp = (0.20 + 0.84 * Math.pow(level, 1.6)) * (1 + 0.05 * Math.sin(t * 9.1 + pA) + 0.035 * Math.sin(t * 15.7 + pB));
+        var envW = 0.39 * (0.62 + 0.38 * level);
         var posMul = 0.65 + 0.35 * level;
         var rowB = (GH - 1) * GW, rowB2 = (GH - 2) * GW;
         for (x = 0; x < GW; x++) {
@@ -598,14 +600,14 @@
           var env = 1 - (X * X) / (envW * envW);
           if (env <= 0) continue;
           env = Math.sqrt(env);
-          var s = 0.14 * Math.exp(-(X * X) / (0.30 * 0.30));
+          var s = 0.10 * Math.exp(-(X * X) / (0.26 * 0.26));
           for (o = 0; o < tongues.length; o++) {
             var tg2 = tongues[o];
             var d = (X - tg2.x * posMul - windShift) / tg2.w;
             if (d * d < 9) s += tg2.a * Math.exp(-d * d);
           }
           var srcV = s * env * amp;
-          if (srcV > 1.18) srcV = 1.18;
+          if (srcV > 1.1) srcV = 1.1;
           if (srcV > field[rowB + x]) field[rowB + x] = srcV;
           var topV = srcV * 0.86;
           if (topV > field[rowB2 + x]) field[rowB2 + x] = topV;
@@ -1004,7 +1006,7 @@
         g.globalAlpha = 1;
         g.drawImage(offC, rectX, rectY, rectW, rectH);
         g.globalCompositeOperation = 'lighter';
-        g.globalAlpha = 0.22;
+        g.globalAlpha = 0.14;
         g.drawImage(offC, rectX, rectY, rectW, rectH);
         g.globalAlpha = 1;
         g.globalCompositeOperation = 'source-over';
