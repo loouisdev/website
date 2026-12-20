@@ -3,7 +3,7 @@
   const apps = [
     { name:'Freebuff', category:'Intelligence artificielle', description:'Assistant de développement IA pour créer et modifier des projets web directement dans le navigateur.', href:'https://freebuff.com/?ref=ref-d1acc5d5-3b89-473f-ba1f-b55ec445ada8&via=rewards_link', devExternal:true },
     { name:'MeetCheck', category:'Sport', description:'Prépare ta compétition d’athlétisme : dossard, licence, pointes, checklist et chronologie avant le départ.', href:'/meetcheck/' },
-    { name:'Itinerip', category:'Voyage', description:'Ready-made travel plans, day by day. Pick a destination, get a full itinerary.', href:'https://itinerip.vercel.app/', icon:'/loouistools/logo-itinerip/icon.svg' }
+    { name:'Itinerip', category:'Voyage', description:'Ready-made travel plans, day by day. Pick a destination, get a full itinerary.', href:'https://itinerip.loouis.xyz/', icon:'/loouistools/logo-itinerip/icon.svg' }
   ];
 
   const grid = document.querySelector('#appGrid');
