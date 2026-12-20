@@ -2,7 +2,8 @@
   'use strict';
   const apps = [
     { name:'Freebuff', category:'Intelligence artificielle', description:'Assistant de développement IA pour créer et modifier des projets web directement dans le navigateur.', href:'https://freebuff.com/?ref=ref-d1acc5d5-3b89-473f-ba1f-b55ec445ada8&via=rewards_link', devExternal:true },
-    { name:'MeetCheck', category:'Sport', description:'Prépare ta compétition d’athlétisme : dossard, licence, pointes, checklist et chronologie avant le départ.', href:'/meetcheck/' }
+    { name:'MeetCheck', category:'Sport', description:'Prépare ta compétition d’athlétisme : dossard, licence, pointes, checklist et chronologie avant le départ.', href:'/meetcheck/' },
+    { name:'Itinerip', category:'Voyage', description:'Ready-made travel plans, day by day. Pick a destination, get a full itinerary.', href:'https://itinerip.vercel.app/', icon:'/loouistools/logo-itinerip/icon.svg' }
   ];
 
   const grid = document.querySelector('#appGrid');
@@ -65,7 +66,7 @@
     'Stopwatch+':'stopwatch','Counter':'percent','Clipboard Pad':'file','Date Calculator':'calendarClock',
     'Aspect Ratio':'ruler','File Info':'fileSearch','Decision Maker':'shuffle','FontPair':'type','TipCalc':'percent','DiscountCalc':'percent','TimeZoneCalc':'clock','RecipeScaler':'basket','TextDiff':'type','ColorPicker':'palette','ScreenTest':'monitor','KeyboardTest':'keyboard','MouseTest':'mouse','AudioTest':'audio-lines','ImageConverter':'image','QRScanner':'scan-qr','MetadataViewer':'file-search','HTMLPreview':'code','ReactionTest':'timer','Projet de jeu':'gamepad'
   };
-  const iconMarkup = () => '<span class="tile-icon" aria-hidden="true"><img src="/logo.png" alt="" width="62" height="62" loading="lazy" decoding="async"></span>';
+  const iconMarkup = (app) => `<span class="tile-icon" aria-hidden="true"><img src="${escapeHtml(app && app.icon ? app.icon : '/loouistools/logo.png')}" alt="" width="62" height="62" loading="lazy" decoding="async"></span>`;
   const categoryList = ['Tout', ...new Set(apps.map((app) => app.category))];
 
   function renderCategories() {
@@ -90,7 +91,7 @@
       const action = app.href
         ? `<a class="open-app" href="${escapeHtml(app.href)}" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir ${escapeHtml(app.name)}">${escapeHtml(app.name)}</a>`
         : '<span class="project-coming-soon">Bientôt disponible</span>';
-      return `<article class="app-card ai-card"><div class="card-main">${iconMarkup(app)}<div class="app-copy"><p class="app-category">INTELLIGENCE ARTIFICIELLE</p><h2 class="ai-card-title">${escapeHtml(app.name)}</h2></div></div><p class="app-description">${escapeHtml(app.description)}</p><a class="open-app ai-open-button" href="${escapeHtml(app.href)}" aria-label="Accéder à ${escapeHtml(app.name)}">Accéder à l’app</a></article>`;
+      return `<article class="app-card ai-card"><div class="card-main">${iconMarkup(app)}<div class="app-copy"><p class="app-category">${escapeHtml(app.category)}</p><h2 class="ai-card-title">${escapeHtml(app.name)}</h2></div></div><p class="app-description">${escapeHtml(app.description)}</p><a class="open-app ai-open-button" href="${escapeHtml(app.href)}" aria-label="Accéder à ${escapeHtml(app.name)}">Accéder à l’app</a></article>`;
     }).join('');
     empty.hidden = visible.length !== 0;
     appCount.textContent = `${visible.length} ${visible.length > 1 ? 'applications' : 'application'}`;
